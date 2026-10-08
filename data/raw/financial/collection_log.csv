@@ -1,0 +1,5 @@
+ticker,provider,retrieved_at_utc,download_start,download_end,interval,auto_adjust,actions,rows,status
+AAPL,Yahoo Finance via yfinance,2026-10-08T13:30:29.602378+00:00,2022-11-01,2026-01-10,1d,False,True,800,success
+MSFT,Yahoo Finance via yfinance,2026-10-08T13:30:30.246001+00:00,2022-11-01,2026-01-10,1d,False,True,800,success
+NVDA,Yahoo Finance via yfinance,2026-10-08T13:30:30.564664+00:00,2022-11-01,2026-01-10,1d,False,True,800,success
+SPY,Yahoo Finance via yfinance,2026-10-08T13:30:31.120883+00:00,2022-11-01,2026-01-10,1d,False,True,800,success
