@@ -1,0 +1,35 @@
+file,column,type,allowed_values,unit,description
+crypto_daily_clean.csv,asset,string,BTC or ETH,-,Asset code
+crypto_daily_clean.csv,symbol,string,BTCUSDT or ETHUSDT,-,Binance trading pair
+crypto_daily_clean.csv,quote_currency,string,USDT,-,"Currency prices are quoted in. USDT, not USD"
+crypto_daily_clean.csv,candle_open_utc,timestamp UTC,,-,Start of the daily candle (00:00 UTC)
+crypto_daily_clean.csv,period_end_utc,timestamp UTC,,-,Start of the following day; exclusive end of the candle. The candle's values are only known from this moment
+crypto_daily_clean.csv,source_close_time_utc,timestamp UTC,,-,"Close timestamp as supplied by Binance (23:59:59.999 before 2025, 23:59:59.999999 from 2025)"
+crypto_daily_clean.csv,open,float,> 0,USDT,First trade price of the day
+crypto_daily_clean.csv,high,float,> 0,USDT,Highest trade price of the day
+crypto_daily_clean.csv,low,float,> 0,USDT,Lowest trade price of the day
+crypto_daily_clean.csv,close,float,> 0,USDT,Last trade price of the day
+crypto_daily_clean.csv,volume_base,float,>= 0,BTC or ETH,Quantity of the base asset traded
+crypto_daily_clean.csv,volume_quote,float,>= 0,USDT,Value traded in USDT
+crypto_daily_clean.csv,trade_count,integer,>= 0,trades,Number of trades during the day
+crypto_daily_clean.csv,source_file,string,,-,Original Binance archive filename the row came from
+crypto_targets.csv,asset,string,BTC or ETH,-,Asset code
+crypto_targets.csv,symbol,string,BTCUSDT or ETHUSDT,-,Binance trading pair
+crypto_targets.csv,prediction_time_utc,timestamp UTC,2023-01-01..2025-12-31,-,Prediction boundary t at 00:00 UTC
+crypto_targets.csv,reference_price,float,> 0,USDT,P(t): close of the candle ending at t (the previous day's candle)
+crypto_targets.csv,target_end_1d_utc,timestamp UTC,t + 1 day,-,Boundary at which the 1-day target is measured. AUDIT ONLY
+crypto_targets.csv,target_end_7d_utc,timestamp UTC,t + 7 days,-,Boundary at which the 7-day target is measured. AUDIT ONLY
+crypto_targets.csv,target_end_30d_utc,timestamp UTC,t + 30 days,-,Boundary at which the 30-day target is measured. AUDIT ONLY
+crypto_targets.csv,future_price_1d,float,> 0,USDT,Close of the candle ending at t + 1 day. OUTCOME - never a model input
+crypto_targets.csv,future_price_7d,float,> 0,USDT,Close of the candle ending at t + 7 days. OUTCOME - never a model input
+crypto_targets.csv,future_price_30d,float,> 0,USDT,Close of the candle ending at t + 30 days. OUTCOME - never a model input
+crypto_targets.csv,target_1d,float,decimal return,fraction,future_price_1d / reference_price - 1 (0.05 = +5%). OUTCOME; blank if a price is missing
+crypto_targets.csv,target_7d,float,decimal return,fraction,future_price_7d / reference_price - 1. OUTCOME; blank if a price is missing
+crypto_targets.csv,target_30d,float,decimal return,fraction,future_price_30d / reference_price - 1. OUTCOME; blank if a price is missing
+collection_log.csv,symbol,string,BTCUSDT or ETHUSDT,-,Pair downloaded
+collection_log.csv,archive_month,string,YYYY-MM,-,Month the archive covers
+collection_log.csv,source_url,string,,-,Exact URL downloaded
+collection_log.csv,retrieved_at_utc,timestamp UTC,,-,When the file was retrieved or re-verified
+collection_log.csv,local_filename,string,,-,Path of the saved ZIP relative to the repository root
+collection_log.csv,checksum_verified,boolean,,-,True if the ZIP's SHA-256 matched Binance's .CHECKSUM
+collection_log.csv,download_status,string,,-,"downloaded, already_present_verified, or the error encountered"
