@@ -1,0 +1,16 @@
+{
+  "label": "trump_stilesdata_s3",
+  "url": "https://stilesdata.com/trump-truth-social-archive/truth_archive.json",
+  "http_status": 200,
+  "response_headers": {
+    "Content-Type": "application/json",
+    "Content-Length": "15519887",
+    "Last-Modified": "Sun, 26 Oct 2025 12:58:01 GMT",
+    "ETag": "\"bec065ecef27fa3340cc2a94dbe3c952-2\""
+  },
+  "retrieved_at_utc": "2026-10-31T10:51:39.112200Z",
+  "file": "truth_archive.json",
+  "bytes": 15519887,
+  "sha256": "cce15e9d3af9d72bd88fe88c0313f7d0694a689451f03c6341c5318d04373dac",
+  "note": "Third-party copy as served at retrieval time. Server Last-Modified is the publisher's update time, not a publication time for any post."
+}

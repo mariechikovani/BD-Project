@@ -1,0 +1,861 @@
+[
+  {
+    "url": "https://arstechnica.com/sitemap.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:08:41.710291Z"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:08:45.510662Z",
+    "error": null,
+    "sha256": "f7ae92d13552d20e9d9b0dfd5509004a71f991c733963d6afb4fc2d4bb203af6"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap2.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:08:47.858019Z",
+    "error": null,
+    "sha256": "5f3afc8338e4e3f82d862bb76756e3b758cd279b33970227d70e7cc3c2b878da"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap3.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:08:50.184531Z",
+    "error": null,
+    "sha256": "c09725ec9299b22f19ce0dfbc6f4c1de6272b85621206f1782c9e16a604037b1"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap4.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:08:54.100495Z",
+    "error": null,
+    "sha256": "b0a161e16aad6f939fdc7ff2bb6925955220f155b2e31af85f524ec5843dffaa"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap5.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:08:56.423831Z",
+    "error": null,
+    "sha256": "202d5badc887687c680846702ccaf70b94437d187bcf06b9ab85a525759f79a3"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap6.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:08:58.758482Z",
+    "error": null,
+    "sha256": "6edb6b6758b4e3bb9a9d5db3dc11538f8814103d89f5bc79543e66aedb260796"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap7.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:09:01.059517Z",
+    "error": null,
+    "sha256": "6749f3672129733f6a7359b1d0894d3754a1635e4e5331a5376e35f8e5ec4c19"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap8.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:09:04.683211Z",
+    "error": null,
+    "sha256": "6bb6471ae0ea9ece9e39383d1f23c675b916b2facc684fddac7c14987ba8a5be"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap9.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:09:06.990860Z",
+    "error": null,
+    "sha256": "1a03f30be050ad6b01fdae6eb863ca7b3a937b86e2c2c0b7080e6d1d99dbe26f"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap10.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:09:09.290262Z",
+    "error": null,
+    "sha256": "582bf11af9a6f593e2d86e0a1cf6ce28689cc632afc6a6a037efb2bb30132d54"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap11.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:09:11.601362Z",
+    "error": null,
+    "sha256": "c730f2537bab2c4d48f9a925fa05d88813b45366a75ada322b72e0f49356993a"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap12.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:09:13.923239Z",
+    "error": null,
+    "sha256": "c7cbd263c89da713de6e151e55d7bf7b5516e84ecb762307d0398011bbadfa70"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap13.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:09:16.225124Z",
+    "error": null,
+    "sha256": "8fd4286c402b485ffb36d6225eeba16cf564328d13fb8f0610444ddbe22b1047"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap14.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:09:29.739475Z",
+    "error": null,
+    "sha256": "6d606d8c41bf771544cb7719260439248dc7485ccc7407be78128198a9b227eb"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap15.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:09:35.106615Z",
+    "error": null,
+    "sha256": "f307dd115bead58c4030af5d16c89e04b2e3e36cbdf7726984b9a99d371d0b4d"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap16.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:09:38.904909Z",
+    "error": null,
+    "sha256": "3f4bcf0fe8a73a46db17c3e9abc5ccc4d16c7694aefc41533f067b7346dd0709"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap17.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:09:42.864434Z",
+    "error": null,
+    "sha256": "2b3795f7af729f64b6286e3d04ac301d3a27c5bb257238a135d06d8fe89e5870"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap18.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:09:45.358338Z",
+    "error": null,
+    "sha256": "55ea841c3db68b75781dc073e36f668216f6bfc5d08532b6839832e61f3efcdf"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap19.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:09:48.088443Z",
+    "error": null,
+    "sha256": "3d34fb2c2f30f6326a7ec5a44a239cb84cc7d20a362fbf54028635897320d0d4"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap20.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:09:50.593705Z",
+    "error": null,
+    "sha256": "e8c2f8187500aeee407059b17baf7749d86df4985ce3121f4b2fa38581ba3d85"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap21.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:09:54.613508Z",
+    "error": null,
+    "sha256": "0f6668d6024cb9d5c3033ce3ffa853e6c498c60b21dbe397383239f6ac378521"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap22.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:09:57.636730Z",
+    "error": null,
+    "sha256": "2cc34b26395f2a3a9d59ce66d45f1e814311ab5a7686e6250ec1766ed43d3d6a"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap23.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:10:00.159685Z",
+    "error": null,
+    "sha256": "86d5910ca52f8fb026067ced697fc10cb7d8344d1ab34234731ee747afe73a5d"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap24.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:10:02.768872Z",
+    "error": null,
+    "sha256": "567945094e6af91e98b9f603b437e05917647fff533986613dd2b059b536ddf9"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap25.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:10:05.268728Z",
+    "error": null,
+    "sha256": "aca226880204c5aefbbe3a7c6ec58f842b4bc7e1be53283251d6ba9ec295ca7d"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap26.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:10:07.907658Z",
+    "error": null,
+    "sha256": "2e9c85b1212c2c2c31c52bd240adec5091b14360845fa13cb6f24c9750ab5c07"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap27.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:10:11.942255Z",
+    "error": null,
+    "sha256": "ea9135a9c3d29cc08b15720cbe5dfa30636774271163db7516a1fb2403b8dc7c"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap28.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:10:16.807050Z",
+    "error": null,
+    "sha256": "9d3f93e483e13e1845aad19ec24a7b359471dfa7b674239425b338aba930a991"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap29.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:10:22.406173Z",
+    "error": null,
+    "sha256": "fe99d91669c647a683296b781201f9b4f24d9f82e60438363b25ba43018e704c"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap30.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:10:28.863072Z",
+    "error": null,
+    "sha256": "fc5427a04938416673559985d06066da157761fd543e3ec52cae49934fcbfd08"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap31.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:10:34.329159Z",
+    "error": null,
+    "sha256": "0d5e3533f57e56fea4bfea8579265f516387ee8593fb1dd6ad91bafcd46a93dd"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap32.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:10:38.301993Z",
+    "error": null,
+    "sha256": "bfa3919f3f489ff79346a84e97176e4f5f3956258843a808e8ff7bace7122920"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap33.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:10:43.663886Z",
+    "error": null,
+    "sha256": "1468cb34e1d367f7ee85225400bb35941a8ef62a1aff489d05937badd7105d5a"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap34.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:10:53.502617Z",
+    "error": null,
+    "sha256": "00f7bf17e54c5b0803edc24c8db94c83a64426d1d2e00c3a71df4abfbf369d2c"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap35.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:10:59.795301Z",
+    "error": null,
+    "sha256": "18f8e404eabf3232aad1af2f376a94db2136a3431c557634c7d4babb668e8dee"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap36.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:11:05.784458Z",
+    "error": null,
+    "sha256": "a4745bbb93586e2dedc7a51cdcfa167a0975b2457883a4f5c8e1e40a2eae9d6e"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap37.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:11:10.280166Z",
+    "error": null,
+    "sha256": "dfa2e1e8363fc7d9b99ed594ad2d0d0006046f9329359fa0fa425db4622e2d25"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap38.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:11:13.428496Z",
+    "error": null,
+    "sha256": "7a5bfaa13c57d467d16ec354002a2e931cb8317e99378632049708f90326a8d0"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap39.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:11:18.143096Z",
+    "error": null,
+    "sha256": "c1f1ac0aeb4c88820cf6de5571e3d803a990a185d29f0353311fed90addce611"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap40.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:11:21.289274Z",
+    "error": null,
+    "sha256": "f7316539de1dd7b29e6021d608251483d80c07ec9852a465aa0c511102c1ea4d"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap41.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:11:26.008403Z",
+    "error": null,
+    "sha256": "1a26814834c2101998eefd4eba789ba00cb96ef52f7a2cba0ddedfd13107e37d"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap42.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:11:32.300052Z",
+    "error": null,
+    "sha256": "385bd5286a7e04720caecddc2f4dcbd23d1c3b373074ae5b6e055c8afcf4f467"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap43.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:11:38.332416Z",
+    "error": null,
+    "sha256": "9fcf546d4b77fd66d09cd7aa64e0f767c558c0608103872798f8ea5f20e8794f"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap44.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:11:42.902737Z",
+    "error": null,
+    "sha256": "ba03bac504f88d33abdeb1b01d43d96e6d812ba2f967782984f0076d4bfcb2f1"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap45.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:11:49.716878Z",
+    "error": null,
+    "sha256": "3e7db945e1aced2b4491b9c6838320b0c8d3c0acea825d93d3f217e6b734effc"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap46.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:11:53.176742Z",
+    "error": null,
+    "sha256": "92d8284e0338c05621ba618db45d4ec4ee10c65911944e42af543c59cbe3e171"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap47.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:11:56.755616Z",
+    "error": null,
+    "sha256": "b4525c76b0c1ccb0da0480c4fcb1aa891a75ebbcc07f323fb9602db4673ef359"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap48.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:12:01.658583Z",
+    "error": null,
+    "sha256": "7b20995bba2dc4dbe395798ddcb81e31dfab868c6ffd963e25d32f2720241d21"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap49.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:12:05.327656Z",
+    "error": null,
+    "sha256": "81596828b0cfae4df779122a01b6b28e7a4cf2f5418c1bd25ffdadc2c923093c"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap50.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:12:09.127043Z",
+    "error": null,
+    "sha256": "d4a1edad760f7d4b220c978ca0f8fbfb62b373c2da90d531aeea135d1ffe66ca"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap51.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:12:15.633865Z",
+    "error": null,
+    "sha256": "9fcbddc9619ceb6c8aa6e7af915998a4398867894d7facd28c738b02e11587d2"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap52.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:12:19.600420Z",
+    "error": null,
+    "sha256": "e73b4c3d80546a30cfe6f8e1d3c249e37190d889d4c5718eb9d2fb271490b9f6"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap53.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:12:23.155423Z",
+    "error": null,
+    "sha256": "5e2dfc173edef93ba96590641f74fb6b3e56e76b290a4318f2394fb0ca7fd5db"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap54.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:12:29.968204Z",
+    "error": null,
+    "sha256": "9a72503a1b40c0991f9d65d069ac08e3d194e0fca004e08c4e7bbdeb7bd1a2bf"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap55.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:12:33.763759Z",
+    "error": null,
+    "sha256": "16bcfba69922e1c866dfb9db9770c410785ca4c908f9692e1db725006e1fba23"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap56.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:12:37.685535Z",
+    "error": null,
+    "sha256": "cd3f9e8b3a615788e3c00bad1222c5bac199b4323c62ef78095d7ece90436b73"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap57.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:12:41.313619Z",
+    "error": null,
+    "sha256": "27d0a77ae68de6a0d6d75683eff2ee9cdc176d6d83431ce8b6f8034af1cd1c0c"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap58.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:12:44.879045Z",
+    "error": null,
+    "sha256": "8612f8b2c221c07b9c37c157b94b6bdab7b0c54d434d13b5a5a259504b0c7be0"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap59.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:12:48.700780Z",
+    "error": null,
+    "sha256": "84a11fe60245b19d7ace95f0fe27a854a90759c3536eb3d40cbe3611836e0fb8"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap60.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:12:55.463172Z",
+    "error": null,
+    "sha256": "99668007855243b76057f6c16c152bac936a5fad73871ef5a20ada1660edebce"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap61.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:13:02.223787Z",
+    "error": null,
+    "sha256": "52cdf11bc577ab249b28406c920390a21c9f292a3138652125d95e398d3ecf26"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap62.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:13:05.844754Z",
+    "error": null,
+    "sha256": "bde64925cb72724887f1219079d9d5a8950589eab2e90a118e51bb278431c32c"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap63.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:13:09.628319Z",
+    "error": null,
+    "sha256": "cfdb8d6d65283feb50ef2217876da7e793649b10883c86c31bc427dc111d9f27"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap64.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:13:14.530803Z",
+    "error": null,
+    "sha256": "440ce14c16c056307bc1e514790b7622c825765f85d996d710634032b3c528f9"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap65.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:13:21.579340Z",
+    "error": null,
+    "sha256": "52443d325e75a134c6de9554dc8953951a2d9ee2f46d5a803a216d9529b30425"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap66.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:13:25.247564Z",
+    "error": null,
+    "sha256": "6d88965b425ae4b6a4d6af6b5d9c3499f7a402fd20ebe7e2240fe1afed5758f3"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap67.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:13:32.464821Z",
+    "error": null,
+    "sha256": "595af5abfa97e8fc5e1990af9620d4cd688ef033b7d74399c578658f304843ea"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap68.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:13:36.141778Z",
+    "error": null,
+    "sha256": "3fc35f67f325ad957c717ab46d2eb39c1bf02dd679beb55432bdaf3a514f3058"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap69.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:13:39.926145Z",
+    "error": null,
+    "sha256": "b487a562dbc9e421955430159b5b00339a82e747a1d3ee054298d48960d6b143"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap70.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:13:44.935703Z",
+    "error": null,
+    "sha256": "0802a0fa47254399a2b401f855b7fdfb1e14754820486b5cb35288372bf5edb0"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap71.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:13:50.293731Z",
+    "error": null,
+    "sha256": "832e4b89774b1df2a5899e706b7bcfce8496d85d1331771925b4246b454a13ba"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap72.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:13:55.536944Z",
+    "error": null,
+    "sha256": "ca0c19957b85481362702bdec4a953405473797e046fe888b6c40f4a70a328bd"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap73.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:14:01.536313Z",
+    "error": null,
+    "sha256": "ae1b5a81aea23c6594043d146b26f6b40fb5d3931c71bd79b230d8f119175942"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap74.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:14:05.209573Z",
+    "error": null,
+    "sha256": "fa701840b32a321d37d3495d0ed3778b586ed6ee0f5188989ba9f70cbbb512c5"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap75.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:14:10.331264Z",
+    "error": null,
+    "sha256": "f594fa9115dbd92099d4928e3ee8f6d9659e69634420e530910911147e1ece86"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap76.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:14:17.138737Z",
+    "error": null,
+    "sha256": "4dd2405ef951506e02c72a42133b6cbbfbebbe320212b6917bb2998f011f3bd6"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap77.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:14:20.703426Z",
+    "error": null,
+    "sha256": "bdc86da421d9b66cb5ae270b64fd30cc80a70c95ce1e2415c0b9a52bff5c0d1d"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap78.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:14:24.370211Z",
+    "error": null,
+    "sha256": "70e1b71efcaefd3b4c59516eb840ee872ae73edcbe524b6816f40ee4ee00e719"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap79.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:14:30.371005Z",
+    "error": null,
+    "sha256": "c3ca0348feb3b139900ab46e4e87360a5bd0030b341a4fa6481a0658ff681982"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap80.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:14:37.204716Z",
+    "error": null,
+    "sha256": "3018749afc877b7556149a82e63e1bddcfc3ef04463ee6c8dbdef50390c05e32"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap81.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:14:40.882416Z",
+    "error": null,
+    "sha256": "b8d1eaac37d874c439344bc05b63ce57f42eb372291000358c175ee2c925aff7"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap82.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:14:44.548115Z",
+    "error": null,
+    "sha256": "b43eaf641829af4a2a51089e71f60946d110b1666e0719903ab9a4b61c6533d5"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap83.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:14:51.375691Z",
+    "error": null,
+    "sha256": "9087f2ff139a58bed5dd5e7f088902835824441e105dfddf701835c330bf3d26"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap84.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:14:56.762356Z",
+    "error": null,
+    "sha256": "0cc10676e109e0b8a2192001d3ba97eec877910c1cf74aee371ff6dbc67f3180"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap85.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:15:02.011252Z",
+    "error": null,
+    "sha256": "1860783888aa499e748783b24d1c58591f2b05dff33807dc73a60cda4b677961"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap86.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:15:08.942429Z",
+    "error": null,
+    "sha256": "fa5e45dc0d16794f234d28d9d678af588af135d55a2cba0eb10ccd842992921b"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap87.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:15:12.485487Z",
+    "error": null,
+    "sha256": "ad88a22960f85e27572be09ba400b3401a878e561ad3504fedc0471b22779ec0"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap88.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:15:16.160985Z",
+    "error": null,
+    "sha256": "c7199a2ebc43ece82c333cbcb8b415e80c3eb83208f13bb24f4b178c2da96920"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap89.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:15:23.652629Z",
+    "error": null,
+    "sha256": "ca9ef0f791546730b56951cb77263d6e38ecb7710ff97fe493b033d24d044bab"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap90.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:15:27.302639Z",
+    "error": null,
+    "sha256": "6cd3cc78ff704a859dcadb4f34692dfec1b6977ddacbdaf5c804ad5cf82d7bf1"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap91.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:15:34.016533Z",
+    "error": null,
+    "sha256": "4fde5efaae356bd48017c741fd4641bf3edb1ae7b7a8745a514293dd7a40379a"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap92.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:15:37.668632Z",
+    "error": null,
+    "sha256": "956ef83f94d41d2785a0e946a83e6ab37a5c96b3a995dda4e3b71afb30833a22"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap93.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:15:42.897795Z",
+    "error": null,
+    "sha256": "524000e34e9ff37f26601f3e6e18d32e8ea28c9140ced2fca68838300107ce2a"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap94.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:15:48.391162Z",
+    "error": null,
+    "sha256": "b7a851a8e209b6ec0f45dc68780a4211fff21b80c1d96d065ae2e920b69a6901"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap95.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:15:55.831118Z",
+    "error": null,
+    "sha256": "e1dc914bcbe7f7a5666c6af1f5a4970869aff49f3ab6ed7efded42d4141b9605"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap96.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:16:02.651620Z",
+    "error": null,
+    "sha256": "7995daa5c27450cd7e1180cda537f92aca3659958c02e8400379d23cac34e062"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap97.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:16:10.683051Z",
+    "error": null,
+    "sha256": "e7795473924473c3925e555e372cada53aaedc02b5a0110b25753f1caaa13516"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap98.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:16:15.924433Z",
+    "error": null,
+    "sha256": "a887de58f439b3d8ca1ab396025c309d39e86ad6eef48d7cd6f4c9bde36ab4da"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap99.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:16:22.444073Z",
+    "error": null,
+    "sha256": "57511af9b1cd2ec2b55c2c57c61e7ac1d10ed8203b151ba1fb9bb438080faac4"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap100.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:16:28.026837Z",
+    "error": null,
+    "sha256": "58099b4b84c489413737c21bf9562f7723b02ef17c50fb51857e2ea96308b127"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap101.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:16:31.352992Z",
+    "error": null,
+    "sha256": "df4448e4d5d523b43f089b203e63b600d29ea9c77f036c9bd2c583d5e93d5311"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap102.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:16:34.796558Z",
+    "error": null,
+    "sha256": "55153a3e72a1cc6fdaee2ed1a57a40fc5f2b95f451426b807a9a0e113ec8bc05"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap103.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:16:38.868466Z",
+    "error": null,
+    "sha256": "ffba3f2cdec12b073e6b56c5b66eae6ba8a1993c1172195cd5a4eb8657812fbc"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap104.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:16:42.382827Z",
+    "error": null,
+    "sha256": "6e842fb0baa1b9f79a5108b84c63c6c671c4cffd1852be480fa28c54a7a8b3c8"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap105.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:16:45.925015Z",
+    "error": null,
+    "sha256": "7d1287fc4f431f068bfdb1c4fc0be89ba723d6862bb33622e5bd4fa69ae6aa64"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap106.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:16:49.375728Z",
+    "error": null,
+    "sha256": "85d5d74ca1f149cc29fcd8358460e0df9c56244dfa1a784713b797e16e5d442a"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap107.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:16:52.870778Z",
+    "error": null,
+    "sha256": "c37d5dadcab34179abd0ff4f10cd8144ffc7a3cd166c6c4a887918321b042663"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap108.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:16:57.677376Z",
+    "error": null,
+    "sha256": "5458ee50459d16d9475a316d0ec72342888095bf2029b9a2f4dba784779c8c7d"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap109.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:17:01.368984Z",
+    "error": null,
+    "sha256": "5a39ced9a6b7b2c660755a4dc1d6bdc718cbcadd1daaa7e69d036acbaed2bd68"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap110.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:17:05.069037Z",
+    "error": null,
+    "sha256": "43fdca3710f1bfaf975dcf7a7e6e67b5069bbc2555dfd0d457f438ed7105993d"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap111.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:17:08.738525Z",
+    "error": null,
+    "sha256": "3386699e19e316d2e2661ddc9a305d8c71b543fac323d9cc1acdb1ec4fae2092"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap112.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:17:12.367535Z",
+    "error": null,
+    "sha256": "58f7514e022a060d6001d3f09898cdd275f85858d4a31baa53fc543dcbfcb397"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap113.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:17:16.855961Z",
+    "error": null,
+    "sha256": "44c1e6ae2e7a8df249edd20b4454488bc85102e7b00ad878423bb5625652ffd5"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap114.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:17:22.318654Z",
+    "error": null,
+    "sha256": "47783b3a133494e114459c821f69efbbc7d1bc3824c955f62b4757fe77c732ff"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap115.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:17:25.878021Z",
+    "error": null,
+    "sha256": "393b6624b97a89f1aee44a5699321c688927f7a42d12dee0c7f08f74dd9dd452"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap116.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:17:30.189098Z",
+    "error": null,
+    "sha256": "a82360e16c2e616dc102cc92dd829c692cf064a6856febfa157a0cf248771de3"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap117.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:17:34.429222Z",
+    "error": null,
+    "sha256": "5f3b5ce16279efe89f95107193073a024638dde3c8f8cf458daa5b1cc8093668"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap118.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:17:37.931756Z",
+    "error": null,
+    "sha256": "5c00b6b73b359af3e2cc20c535df1fa4c4f33220c54a85271fe47cc734dbb2ab"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap119.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:17:43.071336Z",
+    "error": null,
+    "sha256": "d17a0ca5fe16e10ebe476b20bf0796901ecdb70a887ddae895e9299681083e7b"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap120.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:17:47.388910Z",
+    "error": null,
+    "sha256": "f7fd10d861791703b3f30b833e3458ee2b826d5d072c86bf9a704f77a3e479ed"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap121.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:17:51.194881Z",
+    "error": null,
+    "sha256": "4605929303fdcc5644190ae5fec3f59019aca1fa2c617ae2dbfcd1b1b24540dc"
+  },
+  {
+    "url": "https://arstechnica.com/post-sitemap122.xml",
+    "status": 200,
+    "retrieved_at_utc": "2026-10-31T11:17:56.178179Z",
+    "error": null,
+    "sha256": "c9b45e2d64738ec143699023f05a7b4a8657f45cd0305d0e497d048ee046a32c"
+  }
+]

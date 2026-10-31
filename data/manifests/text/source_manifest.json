@@ -1,0 +1,112 @@
+{
+  "manifest_version": "1",
+  "processing_version": "text-pipeline-1.0.0",
+  "sources": [
+    {
+      "source_key": "musk_x",
+      "file": "data/raw/social/elonmusk-all-tweets.csv",
+      "format": "csv",
+      "bytes": 25113481,
+      "sha256": "2742866d843ff8417ad150a88c948d07786c43878d77a70d224945611cc6d567",
+      "recorded_sha256": "2742866d843ff8417ad150a88c948d07786c43878d77a70d224945611cc6d567",
+      "checksum_matches_recorded": true,
+      "collection": "third-party archive: github.com/cmj/elontweets",
+      "collection_url": "https://github.com/cmj/elontweets",
+      "platform": "X (formerly Twitter)",
+      "actor": "Elon Musk",
+      "retrieval_time_utc": null,
+      "retrieval_time_note": "Original download time not recorded; file modification time on the Mac is not treated as retrieval time.",
+      "coverage_claim": "Third-party archive as downloaded. Observed records only; not a verified complete history of the account.",
+      "records_total": 108634,
+      "unique_source_ids": 108551,
+      "duplicate_id_groups": 83,
+      "duplicate_id_group_types": {
+        "conflicting_text_or_time": 6,
+        "identical_text_and_time": 77
+      },
+      "timestamp_parse_failures": 0,
+      "earliest_published_utc": "2010-06-04T18:31:57Z",
+      "latest_published_utc": "2026-10-16T06:58:44Z",
+      "records_by_period": {
+        "development": 42016,
+        "holdout_2025": 27893,
+        "outside_study_period": 38725
+      },
+      "fields_present": {
+        "Id": 108634,
+        "Date": 108634,
+        "Text": 108634,
+        "Replies": 108634,
+        "ReTweets": 108634,
+        "Likes": 108634,
+        "Views": 108634,
+        "Source": 108634,
+        "Birdwatch": 108634,
+        "Url": 108634
+      }
+    },
+    {
+      "source_key": "trump_truthsocial",
+      "file": "data/raw/social/truth_archive.json",
+      "format": "json",
+      "bytes": 15568111,
+      "sha256": "97a45b0f6756729279a189e0eb606368b0e9c0beb20a5a52868241cf4f6555e3",
+      "recorded_sha256": "97a45b0f6756729279a189e0eb606368b0e9c0beb20a5a52868241cf4f6555e3",
+      "checksum_matches_recorded": true,
+      "collection": "third-party archive: github.com/stiles/trump-truth-social-archive",
+      "collection_url": "https://github.com/stiles/trump-truth-social-archive",
+      "platform": "Truth Social",
+      "actor": "Donald Trump",
+      "retrieval_time_utc": null,
+      "retrieval_time_note": "Original download time not recorded; file modification time on the Mac is not treated as retrieval time.",
+      "coverage_claim": "Third-party archive as downloaded. Observed records only; not a verified complete history of the account.",
+      "records_total": 29469,
+      "unique_source_ids": 29469,
+      "duplicate_id_groups": 0,
+      "duplicate_id_group_types": {},
+      "timestamp_parse_failures": 0,
+      "earliest_published_utc": "2022-02-14T15:54:32.528000Z",
+      "latest_published_utc": "2026-05-02T23:12:54.339000Z",
+      "records_by_period": {
+        "development": 20492,
+        "holdout_2025": 5028,
+        "outside_study_period": 3949
+      },
+      "fields_present": {
+        "id": 29469,
+        "created_at": 29469,
+        "content": 29469,
+        "url": 29469,
+        "media": 29469,
+        "replies_count": 29460,
+        "reblogs_count": 29460,
+        "favourites_count": 29460
+      }
+    }
+  ],
+  "news_pilot": {
+    "source_key": "news_pilot",
+    "file": "sentiment_pilot/data/approved_labels.csv",
+    "format": "csv",
+    "bytes": 82024,
+    "sha256": "1079b76d03f75888a213ade0144e10da4643bdaa3afab42ef2c9b04d562f12e2",
+    "collection": "News pilot: company-headline observations (The Guardian, Ars Technica)",
+    "records_total": 177,
+    "unique_item_ids": 177,
+    "unique_articles": 176,
+    "unique_story_groups": 168,
+    "by_publisher": {
+      "Ars Technica": 96,
+      "The Guardian": 81
+    },
+    "by_ticker": {
+      "AAPL": 64,
+      "MSFT": 64,
+      "NVDA": 49
+    },
+    "earliest_publication_date": "2023-01-03",
+    "latest_publication_date": "2024-12-17",
+    "timestamp_precision": "date (no time of day or timezone in source)",
+    "coverage_claim": "Pilot sample drawn from a larger candidate pool that is not currently available; not a complete population of articles."
+  }
+}

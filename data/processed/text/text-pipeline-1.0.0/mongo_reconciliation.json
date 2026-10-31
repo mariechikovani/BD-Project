@@ -1,0 +1,140 @@
+{
+  "verified_at_utc": "2026-10-31T10:57:37.597138+00:00",
+  "database": "bd_text_pipeline",
+  "processing_version": "text-pipeline-1.0.0",
+  "checks": [
+    {
+      "check": "raw musk_x development records -> processed",
+      "expected": 42016,
+      "actual": 42016,
+      "ok": true
+    },
+    {
+      "check": "raw musk_x 2025 records -> processed holdout",
+      "expected": 27893,
+      "actual": 27893,
+      "ok": true
+    },
+    {
+      "check": "processed musk_x development -> MongoDB documents",
+      "expected": 42016,
+      "actual": 42016,
+      "ok": true
+    },
+    {
+      "check": "processed musk_x 2025 -> MongoDB holdout",
+      "expected": 27893,
+      "actual": 27893,
+      "ok": true
+    },
+    {
+      "check": "raw trump_truthsocial development records -> processed",
+      "expected": 20492,
+      "actual": 20492,
+      "ok": true
+    },
+    {
+      "check": "raw trump_truthsocial 2025 records -> processed holdout",
+      "expected": 5028,
+      "actual": 5028,
+      "ok": true
+    },
+    {
+      "check": "processed trump_truthsocial development -> MongoDB documents",
+      "expected": 20492,
+      "actual": 20492,
+      "ok": true
+    },
+    {
+      "check": "processed trump_truthsocial 2025 -> MongoDB holdout",
+      "expected": 5028,
+      "actual": 5028,
+      "ok": true
+    },
+    {
+      "check": "news pilot unique articles -> MongoDB documents",
+      "expected": 176,
+      "actual": 176,
+      "ok": true
+    },
+    {
+      "check": "news pilot observations -> MongoDB document_targets",
+      "expected": 177,
+      "actual": 177,
+      "ok": true
+    },
+    {
+      "check": "annotations keyword_screen",
+      "expected": 62508,
+      "actual": 62508,
+      "ok": true
+    },
+    {
+      "check": "annotations news_pilot_ai_draft",
+      "expected": 177,
+      "actual": 177,
+      "ok": true
+    },
+    {
+      "check": "annotations news_pilot_bulk_approval",
+      "expected": 177,
+      "actual": 177,
+      "ok": true
+    },
+    {
+      "check": "documents with another processing_version",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "v1 keyword candidates in MongoDB",
+      "expected": 157,
+      "actual": 157,
+      "ok": true
+    },
+    {
+      "check": "v1 nonmatch audit sample in MongoDB",
+      "expected": 80,
+      "actual": 80,
+      "ok": true
+    },
+    {
+      "check": "events created",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "news page-metadata rows -> MongoDB",
+      "expected": 176,
+      "actual": 176,
+      "ok": true
+    },
+    {
+      "check": "annotations whose stored content differs from processed file",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "documents whose original text/record differs from processed file",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "unique index on (source_key, source_record_id)",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "check": "latest ingestion run status",
+      "expected": "completed",
+      "actual": "completed",
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

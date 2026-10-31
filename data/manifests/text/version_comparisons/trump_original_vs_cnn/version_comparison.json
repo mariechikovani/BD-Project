@@ -1,0 +1,45 @@
+{
+  "old_file": "../data/raw/social/truth_archive.json",
+  "new_file": "../data/raw/social/versions/20261031T105138Z_trump_cnn_feed/truth_archive.json",
+  "old_records": 29469,
+  "new_records": 37496,
+  "old_duplicate_ids": 0,
+  "new_duplicate_ids": 0,
+  "shared_ids": 29469,
+  "only_in_old": 0,
+  "only_in_new": 8027,
+  "only_in_old_by_period": {},
+  "only_in_new_by_period": {
+    "outside_study_period": 6826,
+    "holdout_2025": 1201
+  },
+  "shared_records_with_field_changes": {
+    "favourites_count": 1481,
+    "reblogs_count": 1466,
+    "replies_count": 1466,
+    "content": 558
+  },
+  "shared_records_with_content_time_url_or_media_changes": 558,
+  "fields_old": [
+    "content",
+    "created_at",
+    "favourites_count",
+    "id",
+    "media",
+    "reblogs_count",
+    "replies_count",
+    "url"
+  ],
+  "fields_new": [
+    "content",
+    "created_at",
+    "favourites_count",
+    "id",
+    "media",
+    "reblogs_count",
+    "replies_count",
+    "url"
+  ],
+  "new_min_created_at": "2022-02-14T15:54:32.528Z",
+  "new_max_created_at": "2026-10-31T04:37:40.157Z"
+}

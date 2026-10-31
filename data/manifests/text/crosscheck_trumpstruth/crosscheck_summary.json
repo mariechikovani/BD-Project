@@ -1,0 +1,43 @@
+{
+  "run": "20261031T111027Z",
+  "requests": 105,
+  "failed_requests": 0,
+  "windows_at_cap": 0,
+  "trumpstruth_items_all_dates": 20720,
+  "trumpstruth_items_dev": 20671,
+  "our_records_dev": 20492,
+  "shared": 20492,
+  "only_in_our_archive": 0,
+  "only_in_trumpstruth": 179,
+  "ours_dev_but_trumpstruth_outside_dev": 0,
+  "only_in_trumpstruth_removed_flag": {
+    "true": 171,
+    "false": 8
+  },
+  "only_in_trumpstruth_post_type": {
+    "original": 75,
+    "quote": 9,
+    "repost": 95
+  },
+  "text_comparison": {
+    "identical_raw": 14583,
+    "trumpstruth_appends_quoted_or_reposted_post": 4110,
+    "identical_after_our_cleaning": 586,
+    "same_start_differs_later": 860,
+    "different": 205,
+    "same_after_quote_url_space_normalisation": 144,
+    "one_side_blank": 4
+  },
+  "timestamp_abs_diff_seconds": {
+    "exact_0": 31,
+    "under_1": 20492,
+    "under_60": 20492,
+    "max": 0.999
+  },
+  "shared_records_with_same_mojibake": 0,
+  "trumpstruth_media_hosts": {
+    "truth-archive.us-iad-1.linodeobjects.com": 8148,
+    "static-assets-1.truthsocial.com": 2
+  },
+  "trumpstruth_text_has_c1_mojibake": 0
+}

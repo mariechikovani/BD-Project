@@ -1,0 +1,6 @@
+# Raw news collections stay local (large; publisher content)
+*
+!.gitignore
+!*/
+!**/fetch_log.json
+!**/fetch_log.jsonl

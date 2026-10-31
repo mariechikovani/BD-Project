@@ -1,0 +1,237 @@
+{
+  "per_collection": [
+    {
+      "collection": "annotations",
+      "records": 190832,
+      "what_a_record_is": "Relevance/sentiment decisions with origin, method and review status."
+    },
+    {
+      "collection": "document_targets",
+      "records": 1252,
+      "what_a_record_is": "Links from a document to the company/asset/topic it concerns."
+    },
+    {
+      "collection": "documents",
+      "records": 64007,
+      "what_a_record_is": "Standardised source documents for the 2023-2024 development period."
+    },
+    {
+      "collection": "documents_holdout_2025",
+      "records": 34587,
+      "what_a_record_is": "2025 documents, stored separately; not used for development."
+    },
+    {
+      "collection": "events",
+      "records": 0,
+      "what_a_record_is": "Underlying public statements/announcements (none created yet)."
+    },
+    {
+      "collection": "ingestion_runs",
+      "records": 6,
+      "what_a_record_is": "Log of every load: inputs, counts, outcome, failures."
+    },
+    {
+      "collection": "news_metadata_observations",
+      "records": 176,
+      "what_a_record_is": "Publication metadata retrieved from current article pages."
+    },
+    {
+      "collection": "source_manifests",
+      "records": 3,
+      "what_a_record_is": "One record per archive file version (keyed by checksum)."
+    }
+  ],
+  "unique_social_posts_dev_plus_2025": 96630,
+  "verified_at_utc": "2026-10-31T16:05:26.086250+00:00",
+  "database": "bd_text_pipeline",
+  "processing_version": "text-pipeline-1.1.0",
+  "checks": [
+    {
+      "check": "raw musk_x development records -> processed",
+      "expected": 42016,
+      "actual": 42016,
+      "ok": true
+    },
+    {
+      "check": "raw musk_x 2025 records (+0 only in approved newer version) -> processed holdout",
+      "expected": 27893,
+      "actual": 27893,
+      "ok": true
+    },
+    {
+      "check": "processed musk_x development -> MongoDB documents",
+      "expected": 42016,
+      "actual": 42016,
+      "ok": true
+    },
+    {
+      "check": "processed musk_x 2025 -> MongoDB holdout",
+      "expected": 27893,
+      "actual": 27893,
+      "ok": true
+    },
+    {
+      "check": "raw trump_truthsocial development records -> processed",
+      "expected": 20492,
+      "actual": 20492,
+      "ok": true
+    },
+    {
+      "check": "raw trump_truthsocial 2025 records (+1201 only in approved newer version) -> processed holdout",
+      "expected": 6229,
+      "actual": 6229,
+      "ok": true
+    },
+    {
+      "check": "processed trump_truthsocial development -> MongoDB documents",
+      "expected": 20492,
+      "actual": 20492,
+      "ok": true
+    },
+    {
+      "check": "processed trump_truthsocial 2025 -> MongoDB holdout",
+      "expected": 6229,
+      "actual": 6229,
+      "ok": true
+    },
+    {
+      "check": "processed news_ars_sitemap development -> MongoDB documents",
+      "expected": 1323,
+      "actual": 1323,
+      "ok": true
+    },
+    {
+      "check": "processed news_ars_sitemap 2025 -> MongoDB holdout",
+      "expected": 465,
+      "actual": 465,
+      "ok": true
+    },
+    {
+      "check": "processed document_targets -> MongoDB",
+      "expected": 1252,
+      "actual": 1252,
+      "ok": true
+    },
+    {
+      "check": "model sentiment/polarity annotations (this build) -> MongoDB",
+      "expected": 1076,
+      "actual": 1076,
+      "ok": true
+    },
+    {
+      "check": "model annotations with a label outside the allowed set",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "company-sentiment annotations without a matching document-target link",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "VADER annotations claiming a specific target",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "news pilot unique articles -> MongoDB documents",
+      "expected": 176,
+      "actual": 176,
+      "ok": true
+    },
+    {
+      "check": "news pilot observations -> MongoDB document_targets",
+      "expected": 177,
+      "actual": 177,
+      "ok": true
+    },
+    {
+      "check": "annotations crypto_relevance_routing 2.1",
+      "expected": 62508,
+      "actual": 62508,
+      "ok": true
+    },
+    {
+      "check": "annotations keyword_screen 1.0",
+      "expected": 62508,
+      "actual": 62508,
+      "ok": true
+    },
+    {
+      "check": "annotations news_pilot_ai_draft 2026-10",
+      "expected": 177,
+      "actual": 177,
+      "ok": true
+    },
+    {
+      "check": "annotations news_headline_eligibility 1.0",
+      "expected": 1788,
+      "actual": 1788,
+      "ok": true
+    },
+    {
+      "check": "annotations news_pilot_bulk_approval 2026-10-15",
+      "expected": 177,
+      "actual": 177,
+      "ok": true
+    },
+    {
+      "check": "documents with another processing_version",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "v1 keyword candidates in MongoDB",
+      "expected": 157,
+      "actual": 157,
+      "ok": true
+    },
+    {
+      "check": "v1 nonmatch audit sample in MongoDB",
+      "expected": 80,
+      "actual": 80,
+      "ok": true
+    },
+    {
+      "check": "events created",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "news page-metadata rows -> MongoDB",
+      "expected": 176,
+      "actual": 176,
+      "ok": true
+    },
+    {
+      "check": "annotations whose stored content differs from processed file",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "documents whose original text/record differs from processed file",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "unique index on (source_key, source_record_id)",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "check": "latest ingestion run status",
+      "expected": "completed",
+      "actual": "completed",
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

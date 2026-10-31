@@ -1,0 +1,100 @@
+collection_or_file,field,type,description,missing_value_meaning
+documents,_id / document_id,string,"Stable ID: '<platform>:<source_record_id>' (x:, truthsocial:) or 'news:<article_id>'. Same across reruns.",never missing
+documents,doc_type,string,social_post | news_article,never missing
+documents,source.source_key,string,musk_x | trump_truthsocial | news_pilot,never missing
+documents,source.collection / collection_url,string,Who collected the archive (third-party archive or pilot file),
+documents,source.archive_file / archive_sha256,string,Input file and its SHA-256 at build time,
+documents,source.source_row / source_rows,int / list,1-based record position in the input file,
+documents,source.duplicate_rows,list,Later rows with the same source ID (kept as variants; nothing deleted),empty = no duplicate
+documents,source_record_id,string,Original platform/article ID as a string (no numeric precision loss),never missing
+documents,source_url,string,URL given by the source,null = source gave none
+documents,actor.actor_id / name / account_handle / role,string,Author account (social) or publisher (news),
+documents,title,string,Headline (news only),null for posts
+documents,text_original,string,Exact text as in the source file,"'' = source text blank; null = field absent"
+documents,text_clean,string,"Separate cleaned copy: Latin-1 mojibake repaired where it decodes as valid UTF-8, HTML entities decoded, NBSP to space, outer whitespace trimmed. Emojis, hashtags, punctuation and negation kept.",
+documents,text_clean_steps,list,Each transformation applied (with counts for repairs),empty = no change
+documents,text_scope,string,full_post_text_as_archived | headline_only_as_recorded_in_pilot,
+documents,timestamp.original,string,Timestamp exactly as in the source,
+documents,timestamp.published_at_utc,string ISO-8601 Z,Publication time in UTC; only set when the source states the timezone,null = date-only or unknown
+documents,timestamp.published_at,BSON date,Same instant as a MongoDB date (database only),null as above
+documents,timestamp.published_date,string YYYY-MM-DD,"UTC date for social posts; source calendar date for news (timezone unknown)",
+documents,timestamp.precision,string,second | millisecond | date,
+documents,timestamp.timezone_basis,string,explicit_utc_in_source | explicit_offset_in_source | unknown,
+documents,timestamp.verification,string,How far the timestamp is verified (archive-reported or pilot-recorded; not independently verified),
+documents,timestamp.modified_at_utc,string,Source modification time if the source provides one,null = not provided by this source
+documents,timestamp.retrieved_at_utc,string,Genuine retrieval time of the archive,null = not recorded (file dates are not used as a substitute)
+documents,period,string,development (2023-01-01 to 2024-12-31) | holdout_2025,
+documents,daily.boundary_utc,string YYYY-MM-DD,Boundary t (00:00 UTC) such that published_at_utc is in [t-1 day; t),null = not assigned (date-only)
+documents,daily.status,string,assigned_from_precise_utc_timestamp | excluded_date_only_precision,
+documents,relationship.post_type,string,repost | reply_or_mention | original_or_unidentified | article (text-pattern heuristic),
+documents,relationship.basis,string,text_pattern_heuristic_unverified for social posts,
+documents,relationship.reposted_handle / reposted_handle_certain,string / bool,Handle after 'RT @'; uncertain when the archive joins handle and text without a separator,
+documents,relationship.parent_document_id,string,Parent post ID when the repost text contains the original status URL (Truth Social only),null = not identifiable
+documents,media.status / count,string / int,present | none_listed (Truth Social) | unknown_not_in_archive (Musk CSV) | not_collected (news),
+documents,engagement.*,int,"Replies/reposts/likes/views as archived; measured at an unknown collection time; predictor_eligible = false",null = blank in source (not zero)
+documents,quality_flags.*,bool,"blank_text, media_only, blank_without_listed_media, url_only, handles_or_urls_only, possible_encoding_issue, encoding_repair_applied, encoding_issue_remaining, ends_with_ellipsis (descriptive), suspected_truncation (repost ending in …; NOT confirmed), truncation_confirmed (null unless confirmed by source comparison/documentation), trailing_null_token, context_missing, url_domain_differs_from_publisher, republished_partner_story, body_missing",
+documents,related_groups.story_group_id,string,News pilot story group (from pilot),null for posts
+documents,related_groups.exact_text_group_id,string,Same actor posted identical cleaned text (>=20 chars) more than once; flag only,null = unique text
+documents,legacy_ids.screen_v1_observation_id,string,ID used in the 2026-10-18 screening outputs (e.g. 'X:123'),
+documents,source_record,object,The complete original record (all source fields and values),
+documents,schema_version / processing_version,string,text-schema-1.0 / text-pipeline-1.0.0,
+documents,content_sha1 / first_ingestion_run_id,string,Database only: content hash and the run that first inserted the record,
+documents_holdout_2025,(same as documents),,2025 records stored separately; not used for development,
+document_targets,_id / target_link_id,string,'tgt:<pilot item_id>',
+document_targets,document_id / target_type / target_id,string,"Document -> company (AAPL, MSFT, NVDA); later also asset (BTC, ETH) or crypto_topic",
+document_targets,category,string,company_news (pilot); crypto categories to be added only after approved relevance review,
+annotations,_id / annotation_id,string,"Deterministic hash of document, target, task, method, version and annotator",
+annotations,task,string,crypto_keyword_screen | sentiment_toward_target,
+annotations,origin,string,rule | ai_assisted | human_bulk_acceptance | human_independent | human_adjudicated | model,
+annotations,annotator / method_id / method_version,string,Who or what produced the decision,
+annotations,label,string,"keyword_candidate | no_keyword_match; or positive | negative | neutral | unclear",
+annotations,matched_terms / reason / confidence,list / string,Evidence for the decision,
+annotations,samples,list,Sample memberships (e.g. v1_nonmatch_audit),
+annotations,review_status,string,"not_reviewed | draft | accepted_in_bulk_not_independent (later: independent | adjudicated)",
+annotations,independent,bool,True only for blind independent human ratings,
+annotations,based_on_annotation_id,string,Links an acceptance decision to the AI draft it accepted,
+annotations,annotated_at,string,When the decision was made,null = not recorded
+news_metadata_observations,_id,string,'newsmeta:<article_id>:<run_id>' (one per fetch run),
+news_metadata_observations,retrieved_at_utc,string,Genuine time this page was fetched,
+news_metadata_observations,page_published_original / page_published_utc / page_published_source,string,Publication time stated by the current page (meta tag or JSON-LD),null = page gave none
+news_metadata_observations,page_modified_original / page_modified_utc,string,Modification time stated by the current page,
+news_metadata_observations,current_headline / headline_matches_pilot,string / bool,Current page headline and whether it equals the pilot headline,
+news_metadata_observations,pilot_date_matches_utc_date / _stated_offset_date,bool,Whether the pilot date equals the page date,
+news_metadata_observations,html_sha256 / html_file,string,Checksum and local path of the saved page HTML,
+news_metadata_observations,historical_version_note,string,Current-page metadata does not prove the original wording,
+source_manifests,(manifest fields),,One record per input file version (key = source_key:sha256),
+ingestion_runs,run_id / started_at / finished_at / status,,"Each load: inputs (build_info), per-collection input/inserted/modified/unchanged/conflicts/count_after, failures",
+events,event_id / event_type / document_ids / basis / review_status,,Planned: one underlying statement may link several documents. Empty until rules are approved.,
+exports/daily_actor_text_coverage.csv,boundary_utc,date,Boundary t; counts cover [interval_start_utc; interval_end_utc_exclusive),
+exports/daily_actor_text_coverage.csv,coverage_status,string,records_observed | no_records_observed_in_archive | outside_archive_date_range,
+exports/daily_actor_text_coverage.csv,n_posts / n_with_text / n_media_only / n_reposts_heuristic / n_replies_or_mentions_heuristic / n_v1_keyword_candidates,int,Counts of archived posts in the interval,
+exports/daily_actor_text_coverage.csv,n_crypto_relevant_confirmed / events_counted,int,Blank until relevance review and event rules are approved,blank = not yet determined (not zero)
+exports/daily_actor_text_coverage.csv,crypto_relevance_status / sentiment_status / event_dedup_status,string,not_reviewed / not_available / no_events_defined,
+exports/company_news_observations.csv,observation_id ... population_status,,"177 company-headline rows; daily_boundary_utc blank because dates are date-only; sentiment label with origin and review status",
+exports/text_documents.csv,(document fields without text),,One row per development document for joining,
+documents,timestamp.page_metadata,object,"News pilot: current-page publication/modification times with metadata_run_id, retrieved_at_utc, publication_time_source, modification_timestamp_after_publication, text_change_confirmed (null), current_headline_equals_pilot, pilot_date_equals_page_utc_date, historical_wording_verified (false), date_conflict",null = no page metadata
+documents,timestamp.publication_time_source / historical_wording_verified,string / bool,"Expanded news: where the time came from (current page or API); wording never verified historically",
+documents,daily.exploratory_boundary_utc / exploratory_status,string,"Boundary from current-page time, for EXPLORATORY news features only; strict analyses use daily.boundary_utc (null for news)",null = excluded from exploratory features
+documents,source.version_selection / source_versions,object / list,"Trump 2025: which archive version supplies the record and why; other versions' text kept as variants",empty = single version
+documents,description / body_text / body_source,string,"Expanded news: standfirst/description and full article body as retrieved (body kept local, not committed)",null = not available
+documents,related_groups.same_article_as_pilot_document,string,Expanded-news article that is also in the pilot (populations kept separate),null = not in pilot
+annotations (crypto_relevance_routing 2.0),label,string,"Review route: explicit_crypto_text | doge_government_wording | doge_government_handle_only | doge_token_unresolved | crypto_cue_only_in_handle_or_url | context_dependent_term | no_crypto_cue. Routing only, not relevance.",
+annotations (crypto_relevance_routing 2.0),target_candidates,list,"BTC | ETH | DOGE_COIN | NFT_COLLECTIBLES | crypto_general (rule-based suggestion for review)",empty = no named crypto target
+annotations (news_headline_eligibility 1.0),label,string,company_news | crypto_news | company_and_crypto | not_eligible,
+annotations (provisional sentiment),method_id / review_status,string,"headline_classifier_transfer or vader_lexicon; provisional_unvalidated",
+exports/daily_social_crypto_routing.csv,n_route_*,int,Counts of posts per v2 route in [t-1 day; t); routing only,
+exports/social_sentiment_provisional_unvalidated.csv,label,string,Provisional method output per post and target; NOT validated,
+exports/daily_news_exploratory.csv,n_articles / population / timestamp_basis / leakage_status,,"Exploratory counts by boundary, target and population (pilot_sample vs systematic_collection); current-page timestamps; not shown free of leakage",
+annotations (headline_classifier baseline-2026-10-15),label / population / in_classifier_training_data / input_sha256,,"Company-news sentiment toward target_id (AAPL/MSFT/NVDA): positive|negative|neutral|unclear|not_processed_no_text; pilot_sample vs systematic_collection; true when the article was in the 177 training headlines",
+annotations (vader_overall_polarity vaderSentiment-3.3.2|t0.05),label / score / target_id / flags,,"Overall-text polarity of a social post (target_id = none_overall_text): positive|negative|neutral|not_processed_no_text; VADER scores; flags: ambiguous_target, authorship, pure_repost, context_missing, suspected_truncation, media_not_seen. NOT target-specific",
+documents,relationship.authorship / quoted_context_available,string / bool,"own_text | own_text_unverified | repost_of_other_account | quote_with_own_comment; whether another source supplies quoted/reposted text (kept in source_versions, never attributed to the author)",null = unknown
+documents,source_versions[label=trumpstruth_rss],object,"trumpstruth.org copy: text, own_text_part, appended_context_type/text, supplied_removed_flag, supplied_post_type (values supplied by trumpstruth.org, unverified), retrieved_at_utc",
+exports/daily_social_crypto_features.csv,coverage_status / n_explicit_crypto_posts / polarity_denominator / n_polarity_* / share_* / mean_vader_compound / polarity_status,,"Per boundary x actor; polarity only for explicit-crypto posts; shares computed over polarity_denominator; blank when the denominator is 0",blank share = no scored posts (not zero)
+exports/daily_news_features.csv (SUPERSEDED by daily_news_systematic.csv + daily_news_pilot.csv),coverage_status / sentiment_denominator / n_positive..n_unclear / n_in_classifier_training_data / population,,"Per boundary x target x population; systematic rows form a full grid (no_eligible_articles_observed_in_collection on empty days); crypto_topic rows have no sentiment",blank = not applicable
+exports/export_validation.json,checks,,Daily aggregation and timing checks (consistency only),
+exports/* (all daily files),modelling_period,string,"development (boundary < 2025-01-01) | holdout_2025_exclude_from_development_modelling (boundary 2025-01-01 ... 2025-12-31). Boundary 2025-01-01 covers text from 2024-12-31 but is a 2025 prediction date",
+exports/daily_news_systematic.csv,(news handover),,"Systematic Ars population only, full boundary x target grid; n_pair_in_classifier_training / n_headline_in_classifier_training; supersedes daily_news_features.csv",
+exports/daily_news_pilot.csv,(pilot),,"Pilot sample only (not a population), incl. n_pilot_ai_bulk_label_*",
+exports/company_news_observations_systematic.csv,observation_id ... validation_status,,"One row per systematic article-company observation (2023-2025): provenance (url, wp_post_id, publisher, original_publisher, syndication_status, published/modified/retrieved times, html_sha256, collection_version, url_selection, eligibility_rule), sentiment_label, sentiment_method, model_sha256, model_input_sha256, headline_in_classifier_training, pair_in_classifier_training, pilot_item_id, pilot_ai_bulk_label",sentiment_label = not_annotated_holdout_2025 for 2025
+exports/daily_social_crypto_features.csv,n_explicit_own_or_comment_text / n_explicit_pure_repost / own_text_* / reposted_text_*,,"Explicit-crypto posts split by attribution; polarity counts, shares, mean compound and denominators separately. reposted_text_* = another account's words, NOT the actor's own sentiment (replaces the combined polarity columns)",blank share = denominator 0
+exports/social_crypto_polarity_records.csv,text_attribution,string,actor_own_or_comment_text | reposted_text_of_another_account,

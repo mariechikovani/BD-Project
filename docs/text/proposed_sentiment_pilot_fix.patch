@@ -1,0 +1,119 @@
+diff -ru a/sentiment_pilot/predict.py b/sentiment_pilot/predict.py
+--- a/sentiment_pilot/predict.py	2026-10-31 11:56:42
++++ b/sentiment_pilot/predict.py	2026-10-31 11:56:43
+@@ -1,14 +1,30 @@
+-"""Try the trained baseline on a company-specific headline."""
++"""Try a trained baseline on a company-specific headline.
++
++The input text is prepared the same way as during training: original or
++masked company names. Newer models record this in the saved bundle; for the
++two saved October 2026 models (which do not) pass --preprocessing.
++"""
+ import argparse
+ from pathlib import Path
+ import joblib
+-from train import TARGETS, text_input
++from train import TARGETS, text_input as original_input
++from train_masked import text_input as masked_input
+ 
++PREPARE = {'original': original_input, 'masked': masked_input}
++
+ parser = argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('--target', required=True, choices=list(TARGETS))
+ parser.add_argument('--headline', required=True)
+ parser.add_argument('--model', type=Path,
+                     default=Path(__file__).resolve().parent / 'artifacts' / 'sentiment_baseline.joblib')
++parser.add_argument('--preprocessing', choices=list(PREPARE),
++                    help='Required if the saved model does not record its preprocessing.')
+ args = parser.parse_args()
+ bundle = joblib.load(args.model)
+-print(bundle['pipeline'].predict([text_input(args.headline, args.target)])[0])
++recorded = bundle.get('preprocessing')
++if recorded and args.preprocessing and recorded != args.preprocessing:
++    parser.error(f'Model was trained with {recorded!r} preprocessing, not {args.preprocessing!r}.')
++mode = recorded or args.preprocessing
++if mode is None:
++    parser.error('This model does not record its preprocessing; pass --preprocessing original or masked.')
++print(bundle['pipeline'].predict([PREPARE[mode](args.headline, args.target)])[0])
+diff -ru a/sentiment_pilot/train.py b/sentiment_pilot/train.py
+--- a/sentiment_pilot/train.py	2026-10-31 11:56:42
++++ b/sentiment_pilot/train.py	2026-10-31 11:56:43
+@@ -21,6 +21,10 @@
+ ROOT = Path(__file__).resolve().parent
+ LABELS = ['positive', 'negative', 'neutral', 'unclear']
+ TARGETS = {'AAPL': 'Apple', 'MSFT': 'Microsoft', 'NVDA': 'Nvidia'}
++EXPERIMENT = 'original_company_names'
++PREPROCESSING = 'original'
++TEXT_FORMAT = 'Target company: {company}. Headline: {headline}'
++DEFAULT_OUTPUT = 'artifacts'
+ SEED = 42
+ 
+ 
+@@ -54,7 +58,7 @@
+ def main() -> None:
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--data', type=Path, default=ROOT / 'data' / 'approved_labels.csv')
+-    parser.add_argument('--output', type=Path, default=ROOT / 'artifacts')
++    parser.add_argument('--output', type=Path, default=ROOT / DEFAULT_OUTPUT)
+     args = parser.parse_args()
+     df = pd.read_csv(args.data, keep_default_na=False)
+     needed = ['item_id', 'article_id', 'story_group_id', 'ticker', 'headline', 'accepted_label']
+@@ -107,6 +111,8 @@
+         'meaning': 'Exploratory agreement with AI-generated labels accepted by Jade; '
+                    'not independent human sentiment accuracy or financial prediction accuracy.',
+         'design': 'Fixed baseline, five-fold stratified group cross-validation, no tuning.',
++        'experiment': EXPERIMENT,
++        'preprocessing': PREPROCESSING,
+         'sample': {'observations': len(df), 'articles': int(df.article_id.nunique()),
+                    'story_groups': int(df.story_group_id.nunique()),
+                    'label_counts': df.accepted_label.value_counts().to_dict()},
+@@ -141,7 +147,7 @@
+     joblib.dump({'pipeline': final_model, 'target_names': TARGETS, 'labels': LABELS,
+                  'training_rows': len(df), 'input_sha256': metrics['input_sha256'],
+                  'label_origin': 'AI-generated; accepted in bulk by Jade',
+-                 'text_format': 'Target company: {company}. Headline: {headline}',
++                 'text_format': TEXT_FORMAT, 'preprocessing': PREPROCESSING, 'experiment': EXPERIMENT,
+                  'versions': metrics['versions']}, args.output / 'sentiment_baseline.joblib')
+     a, b = metrics['baseline'], metrics['most_frequent_dummy']
+     report = f'''# Sentiment baseline: first run
+diff -ru a/sentiment_pilot/train_masked.py b/sentiment_pilot/train_masked.py
+--- a/sentiment_pilot/train_masked.py	2026-10-31 11:56:42
++++ b/sentiment_pilot/train_masked.py	2026-10-31 11:56:43
+@@ -21,6 +21,10 @@
+ ROOT = Path(__file__).resolve().parent
+ LABELS = ['positive', 'negative', 'neutral', 'unclear']
+ TARGETS = {'AAPL': 'Apple', 'MSFT': 'Microsoft', 'NVDA': 'Nvidia'}
++EXPERIMENT = 'company_names_masked'
++PREPROCESSING = 'masked'
++TEXT_FORMAT = 'Target company: TARGET_COMPANY. Headline: {headline with company name/ticker replaced by TARGET_COMPANY}'
++DEFAULT_OUTPUT = 'artifacts_masked'
+ SEED = 42
+ 
+ 
+@@ -57,7 +61,7 @@
+ def main() -> None:
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--data', type=Path, default=ROOT / 'data' / 'approved_labels.csv')
+-    parser.add_argument('--output', type=Path, default=ROOT / 'artifacts')
++    parser.add_argument('--output', type=Path, default=ROOT / DEFAULT_OUTPUT)
+     args = parser.parse_args()
+     df = pd.read_csv(args.data, keep_default_na=False)
+     needed = ['item_id', 'article_id', 'story_group_id', 'ticker', 'headline', 'accepted_label']
+@@ -110,6 +114,8 @@
+         'meaning': 'Exploratory agreement with AI-generated labels accepted by Jade; '
+                    'not independent human sentiment accuracy or financial prediction accuracy.',
+         'design': 'Fixed baseline, five-fold stratified group cross-validation, no tuning.',
++        'experiment': EXPERIMENT,
++        'preprocessing': PREPROCESSING,
+         'sample': {'observations': len(df), 'articles': int(df.article_id.nunique()),
+                    'story_groups': int(df.story_group_id.nunique()),
+                    'label_counts': df.accepted_label.value_counts().to_dict()},
+@@ -144,7 +150,7 @@
+     joblib.dump({'pipeline': final_model, 'target_names': TARGETS, 'labels': LABELS,
+                  'training_rows': len(df), 'input_sha256': metrics['input_sha256'],
+                  'label_origin': 'AI-generated; accepted in bulk by Jade',
+-                 'text_format': 'Target company: {company}. Headline: {headline}',
++                 'text_format': TEXT_FORMAT, 'preprocessing': PREPROCESSING, 'experiment': EXPERIMENT,
+                  'versions': metrics['versions']}, args.output / 'sentiment_baseline.joblib')
+     a, b = metrics['baseline'], metrics['most_frequent_dummy']
+     report = f'''# Sentiment baseline: first run

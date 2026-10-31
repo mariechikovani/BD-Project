@@ -1,0 +1,15 @@
+{
+  "status": "provisional_unvalidated",
+  "eligible_posts": 44,
+  "annotations": 90,
+  "by_method_label": {
+    "headline_classifier_transfer|negative": 10,
+    "headline_classifier_transfer|neutral": 30,
+    "headline_classifier_transfer|positive": 5,
+    "vader_lexicon|negative": 6,
+    "vader_lexicon|neutral": 6,
+    "vader_lexicon|positive": 33
+  },
+  "agreement_M0_M1": 0.2,
+  "note": "Agreement between two unvalidated methods is not accuracy."
+}

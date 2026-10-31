@@ -1,0 +1,79 @@
+{
+  "collection_version": "ars-sitemap-1.0",
+  "fetched_ok": 1788,
+  "failed": 0,
+  "selected_fetched": 1608,
+  "audit_fetched": 180,
+  "eligible_company_by_period": {
+    "development": 696,
+    "holdout_2025": 241
+  },
+  "eligible_company_by_ticker_period": {
+    "MSFT|development": 237,
+    "AAPL|development": 403,
+    "NVDA|development": 63,
+    "MSFT|holdout_2025": 77,
+    "NVDA|holdout_2025": 41,
+    "AAPL|holdout_2025": 124
+  },
+  "eligible_crypto_by_period": {
+    "holdout_2025": 31,
+    "development": 99
+  },
+  "audit_misses_company_in_headline": 0,
+  "audit_misses_crypto": 0,
+  "audit_miss_examples": [],
+  "missing_published_time": 0,
+  "missing_body": 0,
+  "syndicated_notes": 2,
+  "republished_partner_articles": {
+    "WIRED": 36,
+    "Financial Times": 72,
+    "Knowable Magazine": 1,
+    "Inside Climate News": 6,
+    "The Conversation": 1
+  },
+  "missing_wp_post_id": 0,
+  "redirected_off_site": 0,
+  "miss_audit": {
+    "seed": 20261031,
+    "per_year": 60,
+    "frame": "URLs from post sitemaps, 2023-2025 paths, not pre-selected",
+    "by_year": {
+      "2023": {
+        "non_selected_urls": 3652,
+        "audited": 60,
+        "eligible_found": 0,
+        "est_missed": 0.0,
+        "ci95_missed": [
+          0,
+          218
+        ],
+        "found": []
+      },
+      "2024": {
+        "non_selected_urls": 3513,
+        "audited": 60,
+        "eligible_found": 0,
+        "est_missed": 0.0,
+        "ci95_missed": [
+          0,
+          209
+        ],
+        "found": []
+      },
+      "2025": {
+        "non_selected_urls": 3298,
+        "audited": 60,
+        "eligible_found": 0,
+        "est_missed": 0.0,
+        "ci95_missed": [
+          0,
+          197
+        ],
+        "found": []
+      }
+    }
+  },
+  "population_statement": "Sitemap-discovered Ars Technica article URLs (2023-2025) that passed the documented URL pre-selection and headline eligibility rules; not all Ars reporting."
+}

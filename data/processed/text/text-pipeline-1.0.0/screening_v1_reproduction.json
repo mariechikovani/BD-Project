@@ -1,0 +1,59 @@
+{
+  "original_script_rerun": {
+    "stdout": [
+      "Saved four files to: /private/var/folders/66/sq4hdq61127146xmxj_62chh0000gn/T/screen_v1_repro_p9djltn8/data/processed/social/screen_20261031T104630518920Z",
+      "Elon Musk: 42016 pilot archive rows; 119 keyword candidates",
+      "Donald Trump: 20492 pilot archive rows; 38 keyword candidates",
+      "Nonmatching posts selected for recall audit: 80",
+      "No relevance or sentiment labels have been assigned. 2025 was excluded."
+    ],
+    "files": {
+      "keyword_candidates.csv": {
+        "byte_identical": true,
+        "rows_original": 158,
+        "rows_rerun": 158
+      },
+      "nonmatch_audit.csv": {
+        "byte_identical": true,
+        "rows_original": 81,
+        "rows_rerun": 81
+      },
+      "monthly_coverage.csv": {
+        "byte_identical": true,
+        "rows_original": 49,
+        "rows_rerun": 49
+      },
+      "screening_manifest.json": {
+        "identical_except_run_utc": true
+      }
+    }
+  },
+  "pipeline_vs_original": {
+    "documents_screened": 62508,
+    "candidates_original": 157,
+    "candidates_pipeline": 157,
+    "candidates_identical": true,
+    "candidates_only_in_original": [],
+    "candidates_only_in_pipeline": [],
+    "audit_original": 80,
+    "audit_pipeline": 80,
+    "audit_identical": true
+  },
+  "doge_proposal": {
+    "status": "proposal_not_adopted",
+    "records_with_doge_cue": 115,
+    "by_category": {
+      "explicit_government_wording": 7,
+      "doge_token_only_unresolved": 27,
+      "explicit_dogecoin": 3,
+      "doge_with_other_crypto_term_unresolved": 1,
+      "government_handle_only_unresolved": 77
+    },
+    "v1_candidates_matching_only_doge": 111,
+    "v1_doge_only_by_category": {
+      "explicit_government_wording": 7,
+      "doge_token_only_unresolved": 27,
+      "government_handle_only_unresolved": 77
+    }
+  }
+}

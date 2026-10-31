@@ -1,0 +1,5 @@
+# Raw cross-check responses stay local
+*
+!.gitignore
+!*/
+!**/fetch_log.jsonl

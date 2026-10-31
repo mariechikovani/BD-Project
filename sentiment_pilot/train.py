@@ -21,6 +21,10 @@ from sklearn.pipeline import Pipeline
 ROOT = Path(__file__).resolve().parent
 LABELS = ['positive', 'negative', 'neutral', 'unclear']
 TARGETS = {'AAPL': 'Apple', 'MSFT': 'Microsoft', 'NVDA': 'Nvidia'}
+EXPERIMENT = 'original_company_names'
+PREPROCESSING = 'original'
+TEXT_FORMAT = 'Target company: {company}. Headline: {headline}'
+DEFAULT_OUTPUT = 'artifacts'
 SEED = 42
 
 
@@ -54,7 +58,7 @@ def scores(y_true, y_pred) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, default=ROOT / 'data' / 'approved_labels.csv')
-    parser.add_argument('--output', type=Path, default=ROOT / 'artifacts')
+    parser.add_argument('--output', type=Path, default=ROOT / DEFAULT_OUTPUT)
     args = parser.parse_args()
     df = pd.read_csv(args.data, keep_default_na=False)
     needed = ['item_id', 'article_id', 'story_group_id', 'ticker', 'headline', 'accepted_label']
@@ -107,6 +111,8 @@ def main() -> None:
         'meaning': 'Exploratory agreement with AI-generated labels accepted by Jade; '
                    'not independent human sentiment accuracy or financial prediction accuracy.',
         'design': 'Fixed baseline, five-fold stratified group cross-validation, no tuning.',
+        'experiment': EXPERIMENT,
+        'preprocessing': PREPROCESSING,
         'sample': {'observations': len(df), 'articles': int(df.article_id.nunique()),
                    'story_groups': int(df.story_group_id.nunique()),
                    'label_counts': df.accepted_label.value_counts().to_dict()},
@@ -141,7 +147,7 @@ def main() -> None:
     joblib.dump({'pipeline': final_model, 'target_names': TARGETS, 'labels': LABELS,
                  'training_rows': len(df), 'input_sha256': metrics['input_sha256'],
                  'label_origin': 'AI-generated; accepted in bulk by Jade',
-                 'text_format': 'Target company: {company}. Headline: {headline}',
+                 'text_format': TEXT_FORMAT, 'preprocessing': PREPROCESSING, 'experiment': EXPERIMENT,
                  'versions': metrics['versions']}, args.output / 'sentiment_baseline.joblib')
     a, b = metrics['baseline'], metrics['most_frequent_dummy']
     report = f'''# Sentiment baseline: first run
