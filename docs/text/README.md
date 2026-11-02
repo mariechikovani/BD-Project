@@ -61,6 +61,7 @@ python src/run_text_pipeline.py mongo-verify
 python src/run_text_pipeline.py expansion-out mongo-load
 python src/run_text_pipeline.py expansion-out mongo-verify
 python src/run_text_pipeline.py handover-export
+python src/run_text_pipeline.py mongo-queries
 python -m pytest tests -q
 ```
 
@@ -90,6 +91,8 @@ counted as neutral; see `n_not_processed` and `coverage_status`.
 ## 5. MongoDB: open, back up, share
 
 - **Look at it:** open MongoDB Compass, connect to `mongodb://127.0.0.1:27017`, and open `bd_text_pipeline`.
+- **Example queries:** `docs/text/mongodb_queries.js` holds 7 read-only queries with their expected results (collection counts, labels by target, current labels, one day's sources, one document's label, a week of daily BTC tone, duplicate check). Run them with `mongosh mongodb://127.0.0.1:27017/bd_text_pipeline docs/text/mongodb_queries.js`, paste them into the Compass shell, or run `python src/run_text_pipeline.py mongo-queries` (results saved to `data/processed/text/mongo_query_results.json`).
+- **Why the database file is not in Git:** the backup is 92 MB, close to GitHub's 100 MB file limit, and every rebuild would add another copy to the history. It is on the team drive instead; everything it holds is also in the handover ZIP on `main`.
 - **Back up the whole database:**
   ```bash
   mongodump --db=bd_text_pipeline --archive=bd_text_pipeline.archive.gz --gzip
