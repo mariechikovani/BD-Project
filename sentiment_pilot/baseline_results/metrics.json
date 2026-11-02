@@ -1,0 +1,261 @@
+{
+  "meaning": "Exploratory agreement with AI-generated labels accepted by Jade; not independent human sentiment accuracy or financial prediction accuracy.",
+  "design": "Fixed baseline, five-fold stratified group cross-validation, no tuning.",
+  "sample": {
+    "observations": 177,
+    "articles": 176,
+    "story_groups": 168,
+    "label_counts": {
+      "negative": 74,
+      "neutral": 48,
+      "positive": 38,
+      "unclear": 17
+    }
+  },
+  "random_seed": 42,
+  "input_sha256": "1079b76d03f75888a213ade0144e10da4643bdaa3afab42ef2c9b04d562f12e2",
+  "versions": {
+    "python": "3.12.15",
+    "scikit_learn": "1.8.0",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "joblib": "1.5.3"
+  },
+  "baseline": {
+    "accuracy": 0.4689265536723164,
+    "macro_f1": 0.39162627225831226,
+    "classification_report": {
+      "positive": {
+        "precision": 0.41304347826086957,
+        "recall": 0.5,
+        "f1-score": 0.4523809523809524,
+        "support": 38.0
+      },
+      "negative": {
+        "precision": 0.5373134328358209,
+        "recall": 0.4864864864864865,
+        "f1-score": 0.5106382978723404,
+        "support": 74.0
+      },
+      "neutral": {
+        "precision": 0.5,
+        "recall": 0.5625,
+        "f1-score": 0.5294117647058824,
+        "support": 48.0
+      },
+      "unclear": {
+        "precision": 0.1,
+        "recall": 0.058823529411764705,
+        "f1-score": 0.07407407407407407,
+        "support": 17.0
+      },
+      "accuracy": 0.4689265536723164,
+      "macro avg": {
+        "precision": 0.38758922777417265,
+        "recall": 0.4019525039745628,
+        "f1-score": 0.39162627225831226,
+        "support": 177.0
+      },
+      "weighted avg": {
+        "precision": 0.458513255388496,
+        "recall": 0.4689265536723164,
+        "f1-score": 0.4612922836054858,
+        "support": 177.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        19,
+        9,
+        9,
+        1
+      ],
+      [
+        17,
+        36,
+        14,
+        7
+      ],
+      [
+        7,
+        13,
+        27,
+        1
+      ],
+      [
+        3,
+        9,
+        4,
+        1
+      ]
+    ],
+    "confusion_matrix_order": [
+      "positive",
+      "negative",
+      "neutral",
+      "unclear"
+    ]
+  },
+  "most_frequent_dummy": {
+    "accuracy": 0.4180790960451977,
+    "macro_f1": 0.14741035856573706,
+    "classification_report": {
+      "positive": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 38.0
+      },
+      "negative": {
+        "precision": 0.4180790960451977,
+        "recall": 1.0,
+        "f1-score": 0.5896414342629482,
+        "support": 74.0
+      },
+      "neutral": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 48.0
+      },
+      "unclear": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 17.0
+      },
+      "accuracy": 0.4180790960451977,
+      "macro avg": {
+        "precision": 0.10451977401129943,
+        "recall": 0.25,
+        "f1-score": 0.14741035856573706,
+        "support": 177.0
+      },
+      "weighted avg": {
+        "precision": 0.17479013054996967,
+        "recall": 0.4180790960451977,
+        "f1-score": 0.2465167578274473,
+        "support": 177.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        38,
+        0,
+        0
+      ],
+      [
+        0,
+        74,
+        0,
+        0
+      ],
+      [
+        0,
+        48,
+        0,
+        0
+      ],
+      [
+        0,
+        17,
+        0,
+        0
+      ]
+    ],
+    "confusion_matrix_order": [
+      "positive",
+      "negative",
+      "neutral",
+      "unclear"
+    ]
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "train_rows": 141,
+      "validation_rows": 36,
+      "train_story_groups": 134,
+      "validation_story_groups": 34,
+      "overlapping_story_groups": 0,
+      "validation_label_counts": {
+        "negative": 15,
+        "neutral": 10,
+        "positive": 8,
+        "unclear": 3
+      },
+      "macro_f1": 0.23531640773020085
+    },
+    {
+      "fold": 2,
+      "train_rows": 141,
+      "validation_rows": 36,
+      "train_story_groups": 134,
+      "validation_story_groups": 34,
+      "overlapping_story_groups": 0,
+      "validation_label_counts": {
+        "negative": 15,
+        "neutral": 10,
+        "positive": 8,
+        "unclear": 3
+      },
+      "macro_f1": 0.4133459835547122
+    },
+    {
+      "fold": 3,
+      "train_rows": 142,
+      "validation_rows": 35,
+      "train_story_groups": 135,
+      "validation_story_groups": 33,
+      "overlapping_story_groups": 0,
+      "validation_label_counts": {
+        "negative": 14,
+        "neutral": 9,
+        "positive": 8,
+        "unclear": 4
+      },
+      "macro_f1": 0.4441176470588235
+    },
+    {
+      "fold": 4,
+      "train_rows": 142,
+      "validation_rows": 35,
+      "train_story_groups": 134,
+      "validation_story_groups": 34,
+      "overlapping_story_groups": 0,
+      "validation_label_counts": {
+        "negative": 15,
+        "neutral": 9,
+        "positive": 7,
+        "unclear": 4
+      },
+      "macro_f1": 0.43245332883490784
+    },
+    {
+      "fold": 5,
+      "train_rows": 142,
+      "validation_rows": 35,
+      "train_story_groups": 135,
+      "validation_story_groups": 33,
+      "overlapping_story_groups": 0,
+      "validation_label_counts": {
+        "negative": 15,
+        "neutral": 10,
+        "positive": 7,
+        "unclear": 3
+      },
+      "macro_f1": 0.4070588235294118
+    }
+  ],
+  "limitations": [
+    "Labels are AI-generated and bulk-approved, not blind independent human annotations.",
+    "177 observations give uncertain estimates, especially for the unclear class.",
+    "Related-story grouping may miss semantic links.",
+    "This is grouped cross-validation across 2023\u20132024, not a chronological test.",
+    "TF-IDF does not reliably understand sarcasm, negation or which company an event favours.",
+    "Unweighted results describe the selected pilot, not all news or investor sentiment.",
+    "Publication-time headline wording is unverified; no financial forecasting claim is made.",
+    "Any later tuning using these scores requires a separate untouched final test."
+  ]
+}

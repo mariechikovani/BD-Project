@@ -1,0 +1,16 @@
+{
+  "sitemap_run": "20261031T110841Z",
+  "article_urls_2023_2025": 12071,
+  "by_year": {
+    "2023": 4304,
+    "2024": 4064,
+    "2025": 3703
+  },
+  "selection": {
+    "not_selected": 10283,
+    "slug_match": 1608,
+    "random_audit_of_not_selected": 180
+  },
+  "audit_seed": 20261031,
+  "audit_per_year": 60
+}

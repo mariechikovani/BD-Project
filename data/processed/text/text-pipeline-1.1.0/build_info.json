@@ -1,0 +1,86 @@
+{
+  "processing_version": "text-pipeline-1.1.0",
+  "schema_version": "text-schema-1.0",
+  "inputs": {
+    "musk_x": {
+      "file": "data/input/social_musk_x_2023_2025.csv",
+      "sha256": "da3adeaee70cc0a54523fcc78d00b0ad32e4a54a14c4007ee60cc270dadcf8cf"
+    },
+    "trump_truthsocial": {
+      "file": "data/input/social_trump_truthsocial_2023_2025.csv",
+      "sha256": "42d87e8d59726a8a34c5faa3edce9061351b53f4634535851581fb4d5fd2b38f"
+    },
+    "news_pilot": {
+      "file": "sentiment_pilot/data/approved_labels.csv",
+      "sha256": "1079b76d03f75888a213ade0144e10da4643bdaa3afab42ef2c9b04d562f12e2"
+    }
+  },
+  "counts": {
+    "documents_development": 64007,
+    "documents_development_by_source": {
+      "news_ars_sitemap": 1323,
+      "news_pilot": 176,
+      "trump_truthsocial": 20492,
+      "musk_x": 42016
+    },
+    "documents_holdout_2025": 34587,
+    "documents_holdout_2025_by_source": {
+      "news_ars_sitemap": 465,
+      "trump_truthsocial": 6229,
+      "musk_x": 27893
+    },
+    "social_records_outside_study_not_standardised": 0,
+    "document_targets": 1252,
+    "annotations": 127158,
+    "annotations_by_method": {
+      "crypto_relevance_routing": 62508,
+      "keyword_screen": 62508,
+      "news_pilot_ai_draft": 177,
+      "news_headline_eligibility": 1788,
+      "news_pilot_bulk_approval": 177
+    },
+    "annotations_by_method_version": {
+      "crypto_relevance_routing|2.1": 62508,
+      "keyword_screen|1.0": 62508,
+      "news_pilot_ai_draft|2026-10": 177,
+      "news_headline_eligibility|1.0": 1788,
+      "news_pilot_bulk_approval|2026-10-15": 177
+    },
+    "exact_text_groups_development": 967,
+    "news_page_metadata": {
+      "exploratory_included": 175,
+      "excluded_date_conflict": 1
+    },
+    "archive_version_merge": {
+      "file": "data/input/social_trump_truthsocial_cnn_copy_2025.csv",
+      "sha256": "f530837905f6295e3e5e55761c4b6195b2a775f92f7a2c854676978dc3415201",
+      "retrieved_at_utc": "2026-10-31T10:51:38.539574Z",
+      "added_from_newer_version": 1201,
+      "shared_ids": 5028,
+      "shared_with_text_change": 523
+    },
+    "expanded_news": {
+      "news_ars_sitemap|development": 1323,
+      "news_ars_sitemap|holdout_2025": 465,
+      "news_guardian_api|not_collected": 1
+    },
+    "trumpstruth_versions": {
+      "run": "trumpstruth-rss-20261031T111027Z",
+      "authorship|own_text": 15596,
+      "appended|None": 15599,
+      "authorship|repost_of_other_account": 4030,
+      "appended|reposted_post": 4030,
+      "authorship|quote_with_own_comment": 866,
+      "appended|quoted_post": 863
+    },
+    "expanded_news_outside_study": 0
+  },
+  "files": {
+    "annotations.jsonl": "d0ac8eb08bdd05af1f38c9454c1996165a64d5dcc2c5a18fb1274ec9e96b3712",
+    "annotations_model.jsonl": "c01d6cfb507d49439f9d703914d19a5e14a8f99bf24ba8a4ca73d6b3d5f23d3f",
+    "document_targets.jsonl": "fd149f3c61ca624529b7f1039c91fa10914fb4783343e56520816859bdffa750",
+    "documents_development.jsonl": "8e8a53a518217956d739ac2e3e7cbf61b9b0e9ed4bc0f5f9a0fc5bdb591b5318",
+    "documents_holdout_2025.jsonl": "efa944e575c562adb703d4edca61a46eb320d5b61886a300c6440b6081026240",
+    "sentiment_provisional_superseded.jsonl": "c1beef153c8d3c5e00b9a1654058e1bb7ced2411fbd7325ee589568b37c0e5f6"
+  }
+}

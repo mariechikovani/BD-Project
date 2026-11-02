@@ -1,0 +1,49 @@
+actor,platform,month,archive_rows,keyword_candidates,blank_text_rows,media_metadata_rows,archive_completeness
+Elon Musk,X,2023-01,610,1,0,0,unknown
+Elon Musk,X,2023-02,760,2,0,0,unknown
+Elon Musk,X,2023-03,807,2,0,0,unknown
+Elon Musk,X,2023-04,1103,2,0,0,unknown
+Elon Musk,X,2023-05,1054,1,0,0,unknown
+Elon Musk,X,2023-06,1043,2,0,0,unknown
+Elon Musk,X,2023-07,1332,0,0,0,unknown
+Elon Musk,X,2023-08,1284,1,0,0,unknown
+Elon Musk,X,2023-09,1303,0,0,0,unknown
+Elon Musk,X,2023-10,1167,0,0,0,unknown
+Elon Musk,X,2023-11,1389,1,0,0,unknown
+Elon Musk,X,2023-12,1289,1,0,0,unknown
+Elon Musk,X,2024-01,1504,0,0,0,unknown
+Elon Musk,X,2024-02,1887,0,0,0,unknown
+Elon Musk,X,2024-03,2575,1,0,0,unknown
+Elon Musk,X,2024-04,1946,0,0,0,unknown
+Elon Musk,X,2024-05,1557,2,0,0,unknown
+Elon Musk,X,2024-06,1342,0,0,0,unknown
+Elon Musk,X,2024-07,2155,0,0,0,unknown
+Elon Musk,X,2024-08,1959,0,0,0,unknown
+Elon Musk,X,2024-09,2455,1,0,0,unknown
+Elon Musk,X,2024-10,3423,1,0,0,unknown
+Elon Musk,X,2024-11,4499,58,0,0,unknown
+Elon Musk,X,2024-12,3573,43,0,0,unknown
+Donald Trump,Truth Social,2023-01,655,0,96,126,unknown
+Donald Trump,Truth Social,2023-02,563,1,47,81,unknown
+Donald Trump,Truth Social,2023-03,792,0,204,275,unknown
+Donald Trump,Truth Social,2023-04,593,3,115,183,unknown
+Donald Trump,Truth Social,2023-05,649,0,123,187,unknown
+Donald Trump,Truth Social,2023-06,768,0,84,236,unknown
+Donald Trump,Truth Social,2023-07,907,1,93,175,unknown
+Donald Trump,Truth Social,2023-08,1109,0,170,354,unknown
+Donald Trump,Truth Social,2023-09,983,0,163,275,unknown
+Donald Trump,Truth Social,2023-10,929,0,169,333,unknown
+Donald Trump,Truth Social,2023-11,899,0,179,360,unknown
+Donald Trump,Truth Social,2023-12,1058,4,252,445,unknown
+Donald Trump,Truth Social,2024-01,1351,0,275,490,unknown
+Donald Trump,Truth Social,2024-02,920,0,261,424,unknown
+Donald Trump,Truth Social,2024-03,1038,0,160,373,unknown
+Donald Trump,Truth Social,2024-04,877,0,134,368,unknown
+Donald Trump,Truth Social,2024-05,1012,1,134,377,unknown
+Donald Trump,Truth Social,2024-06,809,1,90,336,unknown
+Donald Trump,Truth Social,2024-07,695,5,136,274,unknown
+Donald Trump,Truth Social,2024-08,1167,3,165,479,unknown
+Donald Trump,Truth Social,2024-09,959,7,165,392,unknown
+Donald Trump,Truth Social,2024-10,974,3,132,444,unknown
+Donald Trump,Truth Social,2024-11,359,1,86,186,unknown
+Donald Trump,Truth Social,2024-12,426,8,77,111,unknown

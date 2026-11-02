@@ -1,0 +1,6 @@
+# Only the bundled ZIP is kept in Git; the loose CSVs are its unzipped copies.
+# Regenerate with: python src/run_text_pipeline.py handover-export
+*
+!.gitignore
+!counts.json
+!sentiment_handover.zip

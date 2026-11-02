@@ -1,0 +1,63 @@
+{
+  "statement": "Sentiment annotations were generated automatically and were not independently validated against human labels for the midterm. Pipeline checks establish processing consistency, not semantic accuracy. Any financial findings using these annotations are exploratory.",
+  "annotations": 1076,
+  "verified_inputs": {
+    "headline_classifier": {
+      "model_path": "sentiment_pilot/artifacts/sentiment_baseline.joblib",
+      "model_sha256": "c774d9b7082ce06e3e4611065296edb39e740df7d68e96b5e705bd0ca34892f3",
+      "training_input_sha256": "1079b76d03f75888a213ade0144e10da4643bdaa3afab42ef2c9b04d562f12e2",
+      "text_format": "Target company: {company}. Headline: {headline}",
+      "preprocessing": "original",
+      "training_rows": 177,
+      "library_versions": {
+        "python": "3.12.15",
+        "scikit_learn": "1.8.0",
+        "pandas": "2.2.3",
+        "numpy": "2.3.5",
+        "joblib": "1.5.3"
+      }
+    },
+    "vader": {
+      "package": "vaderSentiment",
+      "version": "3.3.2",
+      "thresholds": "+/-0.05 on compound"
+    }
+  },
+  "methods": {
+    "headline_classifier": {
+      "method_id": "headline_classifier",
+      "method_version": "baseline-2026-10-15",
+      "annotator": "sentiment_pilot/artifacts/sentiment_baseline.joblib"
+    },
+    "vader_overall_polarity": {
+      "method_id": "vader_overall_polarity",
+      "method_version": "vaderSentiment-3.3.2|t0.05",
+      "annotator": "vaderSentiment.SentimentIntensityAnalyzer"
+    }
+  },
+  "counts": {
+    "news|pilot_sample|negative": 74,
+    "news|pilot_sample|neutral": 48,
+    "news|pilot_sample|positive": 38,
+    "news|pilot_sample|unclear": 17,
+    "news|systematic_collection|negative": 281,
+    "news|systematic_collection|neutral": 324,
+    "news|systematic_collection|positive": 54,
+    "news|systematic_collection|unclear": 44,
+    "social|context_dependent_term|negative": 8,
+    "social|context_dependent_term|neutral": 13,
+    "social|context_dependent_term|positive": 15,
+    "social|crypto_cue_only_in_handle_or_url|neutral": 4,
+    "social|crypto_cue_only_in_handle_or_url|positive": 2,
+    "social|doge_government_handle_only|negative": 11,
+    "social|doge_government_handle_only|neutral": 33,
+    "social|doge_government_handle_only|positive": 33,
+    "social|doge_government_wording|positive": 7,
+    "social|doge_token_unresolved|negative": 4,
+    "social|doge_token_unresolved|neutral": 14,
+    "social|doge_token_unresolved|positive": 8,
+    "social|explicit_crypto_text|negative": 6,
+    "social|explicit_crypto_text|neutral": 6,
+    "social|explicit_crypto_text|positive": 32
+  }
+}

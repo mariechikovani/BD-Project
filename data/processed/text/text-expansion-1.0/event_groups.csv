@@ -1,0 +1,106 @@
+event_group_id,document_id,source_key,published_date,method,certainty,title
+evt:cftc_press_releases:8680-23,cftc_press_releases:8680-23,cftc_press_releases,2023-03-27,official_document_anchor,anchor,"CFTC Charges Binance and Its Founder, Changpeng Zhao, with Willful Evasion of Federal Law and Operating an Illegal Digit"
+evt:cftc_press_releases:8805-23,cftc_press_releases:8805-23,cftc_press_releases,2023-10-12,official_document_anchor,anchor,CFTC Charges Former Chief Executive Officer of Digital Asset Platform with Fraud in Massive Commodity Pool Scheme
+evt:kraken_blog:23219,kraken_blog:23219,kraken_blog,2023-08-07,official_document_anchor,anchor,BRICK and MOON trading starts today on spot and futures!
+evt:kraken_blog:26403,kraken_blog:26403,kraken_blog,2024-10-30,official_document_anchor,anchor,A new day for Kraken
+evt:newsbtc:517163,newsbtc:517163,newsbtc,2023-01-23,official_document_anchor,anchor,Vitalik Buterin Proposes A Privacy Fix for Ethereum
+evt:cftc_press_releases:8680-23,newsbtc:525883,newsbtc,2023-04-06,explicit_link_to_official_document,certain,BNB Remains Under Pressure As Regulators Crack Down On Binance
+evt:cftc_press_releases:8680-23,newsbtc:526253,newsbtc,2023-04-10,explicit_link_to_official_document,certain,"Analyst That Predicted 2022 Crypto Bottom Says Ethereum Will Hit $10,000"
+evt:vitalik_blog:e02ea7ffe7133ad4,newsbtc:534840,newsbtc,2023-05-24,explicit_link_to_official_document,certain,Ethereum Staking Hits Over $40 Billion After Shanghai Upgrade: What It Means For ETH
+evt:vitalik_blog:e02ea7ffe7133ad4,newsbtc:540556,newsbtc,2023-06-30,explicit_link_to_official_document,certain,Ethereum Continues Uptrend As Staked ETH Soars To New High
+evt:kraken_blog:23219,newsbtc:546323,newsbtc,2023-08-09,explicit_link_to_official_document,certain,Trader Who Placed $10 Million Bet Against LUNA Loading Up Reddit’s Moons
+evt:newsbtc:549141,newsbtc:549141,newsbtc,2023-08-28,official_document_anchor,anchor,Is Vitalik Buterin Selling His ETH Stash? Let’s Take A Look At His Transactions
+evt:newsbtc:549141,newsbtc:549413,newsbtc,2023-08-30,explicit_link_to_official_document,certain,Grayscale Victory Sends Bitcoin Open Interest Surging After Hitting One-Year Lows
+evt:newsbtc:549141,newsbtc:549596,newsbtc,2023-08-31,explicit_link_to_official_document,certain,"Bitcoin Cash Traders Move Into Profit, But Can The Rally Continue?"
+evt:newsbtc:549141,newsbtc:549741,newsbtc,2023-09-01,explicit_link_to_official_document,certain,On-chain Sleuth Potentially Unveils Shiba Inu Founder With Shocking Affiliates
+evt:newsbtc:549996,newsbtc:549996,newsbtc,2023-09-04,official_document_anchor,anchor,"No Vitalik, No Problem: Whale Sells Ethereum (ETH) For Maker (MKR)"
+evt:newsbtc:549996,newsbtc:550021,newsbtc,2023-09-05,explicit_link_to_official_document,certain,Altcoin Watchlist: Analyst Shares What’s Hot In Crypto This Week
+evt:newsbtc:552737,newsbtc:552737,newsbtc,2023-09-25,official_document_anchor,anchor,Ethereum Founder Vitalik Buterin Reveals The Challenges Of The Network
+evt:newsbtc:552737,newsbtc:552760,newsbtc,2023-09-25,explicit_link_to_official_document,certain,Crypto Analyst Says Prepare For 100% Increase In Bitcoin Price As Historical Pattern Forms
+evt:newsbtc:552737,newsbtc:552774,newsbtc,2023-09-25,explicit_link_to_official_document,certain,Number Of Ethereum Addresses Losing Money Just Reached A New All-Time High
+evt:cftc_press_releases:8805-23,newsbtc:555218,newsbtc,2023-10-13,explicit_link_to_official_document,certain,CFTC Files Lawsuit Against Voyager Digital And Former CEO For Fraud
+evt:vitalik_blog:2e29677404649c05,newsbtc:555510,newsbtc,2023-10-16,explicit_link_to_official_document,certain,RPCh Beta: A Glimmer of Hope for Privacy in Web3
+evt:newsbtc:552737,newsbtc:555867,newsbtc,2023-10-18,explicit_link_to_official_document,certain,Real Reason Behind Ethereum Founder’s Massive ETH ‘Sales’ Exposed
+evt:newsbtc:552737,newsbtc:559285,newsbtc,2023-11-06,explicit_link_to_official_document,certain,"Did Ethereum Founder Vitalik Buterin Short Ethereum? Unraveling A 70,000 ETH Sale"
+evt:newsbtc:560798,newsbtc:560798,newsbtc,2023-11-15,official_document_anchor,anchor,‘Vitalik Slept On My Couch & Copied My Inventions’ Ethereum Insider Says
+evt:newsbtc:560798,newsbtc:560957,newsbtc,2023-11-16,explicit_link_to_official_document,certain,"Bitcoin Price Is Up Despite SEC Delay, Is The Spot ETF Decision Priced In Already?"
+evt:newsbtc:560798,newsbtc:560968,newsbtc,2023-11-16,explicit_link_to_official_document,certain,Polygon Network Metrics Explode: Is It Time For MATIC Price To Reach $2?
+evt:newsbtc:560798,newsbtc:560999,newsbtc,2023-11-17,explicit_link_to_official_document,certain,Dogecoin Is Literally Going To The Moon: 100% DOGE Price Blast Expected
+evt:newsbtc:568001,newsbtc:568001,newsbtc,2024-01-04,official_document_anchor,anchor,Vitalik Buterin Blessing Boosts ENS Price: Token Soars On ‘Super Important’ Label
+evt:newsbtc:568001,newsbtc:568030,newsbtc,2024-01-04,explicit_link_to_official_document,certain,Is This The End Of Dogecoin? Whales Dump 600 Million Coins As Price Crumbles
+evt:newsbtc:568001,newsbtc:568201,newsbtc,2024-01-05,explicit_link_to_official_document,certain,Celestia Adds 35% More To Its Value As TIA Guns For $20
+evt:newsbtc:568001,newsbtc:596721,newsbtc,2024-03-07,explicit_link_to_official_document,certain,"Crypto Analyst Identifies 8 Altcoins To Turn $1,000 Into $1 Million"
+evt:newsbtc:568001,newsbtc:603543,newsbtc,2024-04-16,explicit_link_to_official_document,certain,Arkham Releases Top 5 Crypto Rich List – You Won’t Believe How Much Is Inaccessible
+evt:sec_press_releases:2024-111,newsbtc:639654,newsbtc,2024-09-03,explicit_link_to_official_document,certain,Crypto Firm Galois Capital Faces $200K Fine From US SEC For ‘Investor Violations’
+evt:newsbtc:640768,newsbtc:640768,newsbtc,2024-09-10,official_document_anchor,anchor,Vitalik Buterin Withdraws 760 ETH As Market Turmoil Strikes Ethereum
+evt:newsbtc:640768,newsbtc:640894,newsbtc,2024-09-10,explicit_link_to_official_document,certain,Major Bitcoin Addresses See 5% Holding Boost – What’s Driving The Accumulation?
+evt:newsbtc:640768,newsbtc:640917,newsbtc,2024-09-10,explicit_link_to_official_document,certain,Ethereum In 3 Months: Legendary Analyst Reveals Prediction For December
+evt:newsbtc:640768,newsbtc:640960,newsbtc,2024-09-11,explicit_link_to_official_document,certain,BNB Weekly Active Addresses Surge Over 6% – Is A Rally On The Way?
+evt:newsbtc:640768,newsbtc:641062,newsbtc,2024-09-11,explicit_link_to_official_document,certain,Bullish Signals Emerge For Ethereum: Price Rises Above Downward Trendline And Key MA Levels
+evt:newsbtc:640768,newsbtc:641088,newsbtc,2024-09-11,explicit_link_to_official_document,certain,Analyst Eyes 7% Dogecoin Jump—Will It Smash The $0.15 Barrier?
+evt:newsbtc:640768,newsbtc:641100,newsbtc,2024-09-11,explicit_link_to_official_document,certain,AAVE Excites Investors With 20% Gain As Developments Roll Out
+evt:newsbtc:646141,newsbtc:646141,newsbtc,2024-10-04,official_document_anchor,anchor,Ethereum Solo Staking Made Easier? Vitalik Buterin Supports Lower Entry Requirements
+evt:newsbtc:646141,newsbtc:646305,newsbtc,2024-10-05,explicit_link_to_official_document,certain,Ethereum Inflation Surge Casts Doubt On “Ultrasound Money” Claim: Report
+evt:newsbtc:646141,newsbtc:646752,newsbtc,2024-10-08,explicit_link_to_official_document,certain,Ethereum Proposal EIP-7781 Promises Network Performance Boost – Here’s What To Expect
+evt:sec_press_releases:2024-169,newsbtc:647371,newsbtc,2024-10-10,explicit_link_to_official_document,certain,SEC Strikes Again: Cumberland DRW Charged For ‘Unregistered Crypto Operations’
+evt:newsbtc:646141,newsbtc:648745,newsbtc,2024-10-19,explicit_link_to_official_document,certain,Survey Finds Almost 70% Of Ethereum Institutional Investors Engaged In ETH Staking
+evt:sec_press_releases:2024-73,newsbtc:649475,newsbtc,2024-10-23,explicit_link_to_official_document,certain,Brace For Impact: Court Orders Massive LUNC Burn As Part Of $4.5 Billion Settlement For Terraform Labs
+evt:newsbtc:646141,newsbtc:649707,newsbtc,2024-10-25,explicit_link_to_official_document,certain,Ethereum ‘Verge’ Upgrade To Simplify Running Nodes On Phones And Wearables
+evt:sec_press_releases:2024-182,newsbtc:654344,newsbtc,2024-11-22,explicit_link_to_official_document,certain,$99K And Climbing: Bitcoin Reacts To Gensler’s SEC Departure Announcement
+evt:newsbtc:646141,newsbtc:657588,newsbtc,2024-12-05,explicit_link_to_official_document,certain,"Ethereum Crosses $3,800: Is The ‘God Candle’ Nearing? Analysts Weigh In"
+evt:sec_press_releases:2024-111,sec_press_releases:2024-111,sec_press_releases,2024-09-03,official_document_anchor,anchor,SEC Charges Crypto-Focused Advisory Firm Galois Capital for Custody Failures
+evt:sec_press_releases:2024-169,sec_press_releases:2024-169,sec_press_releases,2024-10-10,official_document_anchor,anchor,SEC Charges Cumberland DRW for Operating as an Unregistered Dealer in the Crypto Asset Markets
+evt:sec_press_releases:2024-182,sec_press_releases:2024-182,sec_press_releases,2024-11-21,official_document_anchor,anchor,SEC Chair Gensler to Depart Agency on January 20
+evt:sec_press_releases:2024-73,sec_press_releases:2024-73,sec_press_releases,2024-06-13,official_document_anchor,anchor,Terraform and Kwon to Pay $4.5 Billion Following Fraud Verdict
+evt:sec_speeches_statements:gensler-statement-spot-bitcoin-011023,sec_speeches_statements:gensler-statement-spot-bitcoin-011023,sec_speeches_statements,2024-01-10,official_document_anchor,anchor,Statement on the Approval of Spot Bitcoin Exchange-Traded Products
+evt:vitalik_blog:2e29677404649c05,vitalik_blog:2e29677404649c05,vitalik_blog,2023-06-09,official_document_anchor,anchor,The Three Transitions
+evt:vitalik_blog:b344a09c0ed955f9,vitalik_blog:b344a09c0ed955f9,vitalik_blog,2023-01-20,official_document_anchor,anchor,An incomplete guide to stealth addresses
+evt:vitalik_blog:e02ea7ffe7133ad4,vitalik_blog:e02ea7ffe7133ad4,vitalik_blog,2023-05-21,official_document_anchor,anchor,Don't overload Ethereum's consensus
+evt:cftc_press_releases:9105-25,cftc_press_releases:9105-25,cftc_press_releases,2025-08-04,official_document_anchor,anchor,Acting Chairman Pham Launches Listed Spot Crypto Trading Initiative
+evt:cftc_press_releases:9112-25,cftc_press_releases:9112-25,cftc_press_releases,2025-09-02,official_document_anchor,anchor,CFTC and SEC Staff Issue Joint Statement on Trading of Certain Spot Crypto Asset Products
+evt:cftc_press_releases:9145-25,cftc_press_releases:9145-25,cftc_press_releases,2025-12-04,official_document_anchor,anchor,Acting Chairman Pham Announces First-Ever Listed Spot Crypto Trading on U.S. Regulated Exchanges
+evt:cftc_press_releases:9146-25,cftc_press_releases:9146-25,cftc_press_releases,2025-12-08,official_document_anchor,anchor,Acting Chairman Pham Announces Launch of Digital Assets Pilot Program for Tokenized Collateral in Derivatives Markets
+evt:kraken_blog:27285,kraken_blog:27285,kraken_blog,2025-01-30,official_document_anchor,anchor,Kraken launches new onchain staking product for U.S. clients
+evt:kraken_blog:28518,kraken_blog:28518,kraken_blog,2025-05-22,official_document_anchor,anchor,Coming soon: Kraken takes Wall Street onchain with tokenized equities
+evt:kraken_blog:28975,kraken_blog:28975,kraken_blog,2025-07-01,official_document_anchor,anchor,Kraken rising: #2 in Kaiko’s Q2 2025 Exchange Ranking
+evt:kraken_blog:30343,kraken_blog:30343,kraken_blog,2025-10-16,official_document_anchor,anchor,"Kraken acquires a CFTC-regulated Designated Contract Market, expanding derivatives footprint in the U.S. market"
+evt:kraken_blog:30847,kraken_blog:30847,kraken_blog,2025-11-18,official_document_anchor,anchor,Kraken raises $800 million to advance strategic roadmap
+evt:sec_press_releases:2025-30,newsbtc:684554,newsbtc,2025-01-28,explicit_link_to_official_document,certain,"MAGA, TRUMP, Solaxy, Mind of Pepe o Meme Index ¿Cuál es la mejor criptomoneda para comprar ahora?"
+evt:kraken_blog:27285,newsbtc:688039,newsbtc,2025-02-01,explicit_link_to_official_document,certain,Lido Spikes 20% Following Kraken’s Staking Relaunch In Select US States – Details
+evt:sec_speeches_statements:staff-statement-meme-coins,newsbtc:704175,newsbtc,2025-02-27,explicit_link_to_official_document,certain,Major Win For Memecoins: SEC Affirms They Typically Do Not Qualify As Securities
+evt:sec_press_releases:2025-30,newsbtc:750867,newsbtc,2025-05-14,explicit_link_to_official_document,certain,Quarta tavola rotonda sulle crypto: il nuovo presidente della SEC promette regole chiare per il settore
+evt:sec_speeches_statements:crenshaw-statement-crypto-asset-security-status-053125,newsbtc:764107,newsbtc,2025-06-03,explicit_link_to_official_document,certain,"Trump Makes TACOs, 3 Altcoins to Pump Amid Hidden Bullish Signals"
+evt:kraken_blog:28518,newsbtc:769405,newsbtc,2025-06-10,explicit_link_to_official_document,certain,Tokenized Equities Heat Up With New Stocks on the Blockchain
+evt:sec_speeches_statements:gensler-statement-spot-bitcoin-011023,newsbtc:771756,newsbtc,2025-06-14,explicit_link_to_official_document,certain,"Best Altcoins to Mimic Trump’s $57.3M Crypto Income – Price Jumps, Staking, and Other Rewards"
+evt:sec_speeches_statements:gensler-statement-spot-bitcoin-011023,newsbtc:772322,newsbtc,2025-06-16,explicit_link_to_official_document,certain,"트럼프, 가상화폐 투자로 780억 원 수익 신고… 다음 유망 투자처는?"
+evt:kraken_blog:28975,newsbtc:787281,newsbtc,2025-07-11,explicit_link_to_official_document,certain,Missed Bitcoin’s Pump? Kraken’s Trading Tools Help You Surf the Altcoin Surge
+evt:newsbtc:796390,newsbtc:796390,newsbtc,2025-07-31,official_document_anchor,anchor,"Ethereum Celebrates 10 Years: Coinbase CEO Shares Vitalik Buterin Anecdote As ETH Eyes $4,000"
+evt:newsbtc:796390,newsbtc:797199,newsbtc,2025-08-01,explicit_link_to_official_document,certain,‘Hated Rally’ Coming? Pump.Fun (PUMP) Soars 30% From Lows Amid Token Buybacks
+evt:newsbtc:796390,newsbtc:798017,newsbtc,2025-08-02,explicit_link_to_official_document,certain,Crypto Hacks Surge 27% In July: $142M Stolen As 2025 Trend Continues
+evt:cftc_press_releases:9105-25,newsbtc:800768,newsbtc,2025-08-07,explicit_link_to_official_document,certain,Dubai Sets Global Precedent As VARA Approves First Crypto Options License
+evt:newsbtc:796390,newsbtc:801048,newsbtc,2025-08-08,explicit_link_to_official_document,certain,"Ethereum Breakout Is ‘Imminent’ Amid $3,850 Retest – Analyst Eyes $5,000 For This Quarter"
+evt:newsbtc:802058,newsbtc:802058,newsbtc,2025-08-10,official_document_anchor,anchor,"Ethereum Hits $4,300, Restoring Vitalik Buterin’s Crypto Billionaire Status"
+evt:newsbtc:802058,newsbtc:802104,newsbtc,2025-08-10,explicit_link_to_official_document,certain,Vocal Gold Promoter Says He’d Choose Bitcoin When Threatened With A Gun To The Head
+evt:newsbtc:802058,newsbtc:802279,newsbtc,2025-08-11,explicit_link_to_official_document,certain,"AI Models Predict Ethereum Cycle Top At $15,000: Analyst"
+evt:newsbtc:802058,newsbtc:802434,newsbtc,2025-08-11,explicit_link_to_official_document,certain,Ethereum Faith Fading? Samson Mow Says Holders Will Shift To Bitcoin
+evt:newsbtc:802058,newsbtc:802682,newsbtc,2025-08-11,explicit_link_to_official_document,certain,"Ethereum Surpasses MasterCard In Asset Rankings, Bullish Targets Set"
+evt:newsbtc:802058,newsbtc:802846,newsbtc,2025-08-11,explicit_link_to_official_document,certain,Chainlink Tipped To Outshine XRP In Global Banking Links: Analyst
+evt:sec_speeches_statements:corpfin-certain-liquid-staking-activities-080525,newsbtc:803175,newsbtc,2025-08-12,explicit_link_to_official_document,certain,Bullish Wave: XDC Network’s $300M+ Staking Milestone Aligns with SEC’s PoS-Friendly Outlook
+evt:newsbtc:802058,newsbtc:804356,newsbtc,2025-08-14,explicit_link_to_official_document,certain,Solana Strategy: Nasdaq Firm Taps Arthur Hayes For Advisory Role
+evt:sec_speeches_statements:staff-statement-meme-coins,newsbtc:806280,newsbtc,2025-08-18,explicit_link_to_official_document,certain,Meme Coins Outgrow the Joke — ‘Little Pepe’ Bets on Layer-2 to Prove It’s More Than Hype
+evt:cftc_press_releases:9112-25,newsbtc:815323,newsbtc,2025-09-03,explicit_link_to_official_document,certain,Spot Crypto Trading Gets Major Green Light From US Regulators
+evt:sec_speeches_statements:atkins-keynote-address-inaugural-oecd-roundtable-global-financial-markets-091025,newsbtc:819874,newsbtc,2025-09-11,explicit_link_to_official_document,certain,SEC Chair Declares ‘Crypto’s Time Has Come’ In Latest Statement – Get The Full Scoop
+evt:sec_speeches_statements:atkins-digital-finance-revolution-073125,newsbtc:819986,newsbtc,2025-09-11,explicit_link_to_official_document,certain,Bitcoin Hyper Presale Explodes with $15M Raise as SEC’s Atkins Unveils Pro-Market Crypto Revolution!
+evt:kraken_blog:26403,newsbtc:841607,newsbtc,2025-10-21,explicit_link_to_official_document,certain,Best Crypto to Buy as Blockchain.com Plans SPAC Listing: Market Explosion Soon?
+evt:sec_speeches_statements:atkins-keynote-address-inaugural-oecd-roundtable-global-financial-markets-091025,newsbtc:842060,newsbtc,2025-10-22,explicit_link_to_official_document,certain,Best Crypto to Buy Now as $XRP Outperforms Major Altcoins
+evt:kraken_blog:30343,newsbtc:844624,newsbtc,2025-10-27,explicit_link_to_official_document,certain,Best Altcoins to Buy as Kraken Breaks Records with 114% YoY Surge
+evt:kraken_blog:30343,newsbtc:845327,newsbtc,2025-10-28,explicit_link_to_official_document,certain,"크라켄, 전년 대비 114% 급성장… 같이 떠오르는 알트코인은?"
+evt:kraken_blog:30847,newsbtc:855356,newsbtc,2025-11-19,explicit_link_to_official_document,certain,Kraken Achieves $20 Billion Valuation With $200 Million Investment From Citadel Securities
+evt:cftc_press_releases:9145-25,newsbtc:863309,newsbtc,2025-12-05,explicit_link_to_official_document,certain,A New Era Begins: CFTC Approves Spot Bitcoin On Regulated US Markets
+evt:cftc_press_releases:9146-25,newsbtc:864786,newsbtc,2025-12-10,explicit_link_to_official_document,certain,"Institutions Scoop Up 9,000 Ether, Fueling Bullish Signals"
+evt:sec_press_releases:2025-30,sec_press_releases:2025-30,sec_press_releases,2025-01-21,official_document_anchor,anchor,SEC Crypto 2.0: Acting Chairman Uyeda Announces Formation of New Crypto Task Force
+evt:sec_speeches_statements:atkins-digital-finance-revolution-073125,sec_speeches_statements:atkins-digital-finance-revolution-073125,sec_speeches_statements,2025-07-31,official_document_anchor,anchor,American Leadership in the Digital Finance Revolution
+evt:sec_speeches_statements:atkins-keynote-address-inaugural-oecd-roundtable-global-financial-markets-091025,sec_speeches_statements:atkins-keynote-address-inaugural-oecd-roundtable-global-financial-markets-091025,sec_speeches_statements,2025-09-10,official_document_anchor,anchor,Keynote Address at the Inaugural OECD Roundtable on Global Financial Markets
+evt:sec_speeches_statements:corpfin-certain-liquid-staking-activities-080525,sec_speeches_statements:corpfin-certain-liquid-staking-activities-080525,sec_speeches_statements,2025-08-05,official_document_anchor,anchor,Statement on Certain Liquid Staking Activities
+evt:sec_speeches_statements:crenshaw-statement-crypto-asset-security-status-053125,sec_speeches_statements:crenshaw-statement-crypto-asset-security-status-053125,sec_speeches_statements,2025-05-31,official_document_anchor,anchor,Muddying the Waters: More Confusion on Crypto Asset Security Status
+evt:sec_speeches_statements:staff-statement-meme-coins,sec_speeches_statements:staff-statement-meme-coins,sec_speeches_statements,2025-02-27,official_document_anchor,anchor,Staff Statement on Meme Coins

@@ -1,0 +1,81 @@
+{
+  "backup_file": "data/backups/mongodb/20261102T162839Z/bd_text_pipeline.archive.gz",
+  "backup_sha256": "e333bb0ea82bbb817a1e39f367d808e1b35ba177aae302818b8136e89c2d6bd4",
+  "backup_bytes": 104953454,
+  "source_db": "bd_text_pipeline",
+  "restore_db": "bd_text_pipeline_restore_test",
+  "tested_at_utc": "20261102T162839Z",
+  "collections": [
+    {
+      "collection": "annotations",
+      "source_count": 197888,
+      "restored_count": 197888,
+      "content_identical": true,
+      "indexes_identical": true
+    },
+    {
+      "collection": "document_targets",
+      "source_count": 1252,
+      "restored_count": 1252,
+      "content_identical": true,
+      "indexes_identical": true
+    },
+    {
+      "collection": "documents",
+      "source_count": 64007,
+      "restored_count": 64007,
+      "content_identical": true,
+      "indexes_identical": true
+    },
+    {
+      "collection": "documents_holdout_2025",
+      "source_count": 34587,
+      "restored_count": 34587,
+      "content_identical": true,
+      "indexes_identical": true
+    },
+    {
+      "collection": "events",
+      "source_count": 0,
+      "restored_count": 0,
+      "content_identical": true,
+      "indexes_identical": true
+    },
+    {
+      "collection": "expansion_documents",
+      "source_count": 16748,
+      "restored_count": 16748,
+      "content_identical": true,
+      "indexes_identical": true
+    },
+    {
+      "collection": "expansion_documents_holdout_2025",
+      "source_count": 14855,
+      "restored_count": 14855,
+      "content_identical": true,
+      "indexes_identical": true
+    },
+    {
+      "collection": "ingestion_runs",
+      "source_count": 11,
+      "restored_count": 11,
+      "content_identical": true,
+      "indexes_identical": true
+    },
+    {
+      "collection": "news_metadata_observations",
+      "source_count": 176,
+      "restored_count": 176,
+      "content_identical": true,
+      "indexes_identical": true
+    },
+    {
+      "collection": "source_manifests",
+      "source_count": 3,
+      "restored_count": 3,
+      "content_identical": true,
+      "indexes_identical": true
+    }
+  ],
+  "all_ok": true
+}

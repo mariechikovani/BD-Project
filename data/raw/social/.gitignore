@@ -1,0 +1,6 @@
+/elonmusk-all-tweets*.csv
+/truth_archive*.json
+# Newer third-party archive copies (kept locally; provenance.json is small and may be committed)
+/versions/**/*.json
+!/versions/**/provenance.json
+/versions/**/*.csv

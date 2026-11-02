@@ -1,0 +1,75 @@
+{
+  "population": "development-period social posts",
+  "posts": 62508,
+  "v2_routes": {
+    "no_crypto_cue": 62312,
+    "explicit_crypto_text": 44,
+    "doge_token_unresolved": 26,
+    "doge_government_handle_only": 77,
+    "context_dependent_term": 36,
+    "doge_government_wording": 7,
+    "crypto_cue_only_in_handle_or_url": 6
+  },
+  "v2_routes_by_actor": {
+    "donald_trump|context_dependent_term": 13,
+    "donald_trump|crypto_cue_only_in_handle_or_url": 4,
+    "donald_trump|doge_government_wording": 4,
+    "donald_trump|explicit_crypto_text": 30,
+    "donald_trump|no_crypto_cue": 20441,
+    "elon_musk|context_dependent_term": 23,
+    "elon_musk|crypto_cue_only_in_handle_or_url": 2,
+    "elon_musk|doge_government_handle_only": 77,
+    "elon_musk|doge_government_wording": 3,
+    "elon_musk|doge_token_unresolved": 26,
+    "elon_musk|explicit_crypto_text": 14,
+    "elon_musk|no_crypto_cue": 41871
+  },
+  "v1_x_v2": {
+    "keyword_candidate|crypto_cue_only_in_handle_or_url": 5,
+    "keyword_candidate|doge_government_handle_only": 77,
+    "keyword_candidate|doge_government_wording": 7,
+    "keyword_candidate|doge_token_unresolved": 26,
+    "keyword_candidate|explicit_crypto_text": 42,
+    "no_keyword_match|context_dependent_term": 36,
+    "no_keyword_match|crypto_cue_only_in_handle_or_url": 1,
+    "no_keyword_match|explicit_crypto_text": 2,
+    "no_keyword_match|no_crypto_cue": 62312
+  },
+  "v2_cue_present": 196,
+  "v1_candidates_with_no_v2_cue": [],
+  "added_by_v2_not_in_v1": 39,
+  "added_by_v2_routes": {
+    "context_dependent_term": 36,
+    "explicit_crypto_text": 2,
+    "crypto_cue_only_in_handle_or_url": 1
+  },
+  "added_by_v2_terms": {
+    "wallet": 4,
+    "miners": 4,
+    "coin": 7,
+    "coins": 2,
+    "minted": 2,
+    "mint": 3,
+    "token": 3,
+    "ftx": 1,
+    "sats": 2,
+    "sbf": 11,
+    "miner": 1,
+    "mining": 1,
+    "microstrategy": 1
+  },
+  "doge_reconciliation": {
+    "population_all_v1_doge_matches": 112,
+    "v1_doge_only_candidates": 111,
+    "v1_doge_only_by_v2_route": {
+      "doge_government_handle_only": 77,
+      "doge_token_unresolved": 26,
+      "doge_government_wording": 7,
+      "crypto_cue_only_in_handle_or_url": 1
+    },
+    "v1_doge_plus_other_term": 1,
+    "v1_doge_plus_other_term_detail": {
+      "crypto;doge|explicit_crypto_text": 1
+    }
+  }
+}

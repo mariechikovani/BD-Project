@@ -1,0 +1,12 @@
+{
+  "records": 21751,
+  "daily_rows": 9503,
+  "daily_cells": 13,
+  "statement": "Automated provisional sentiment (local model); not independently validated against human labels; pipeline checks show processing consistency, not semantic accuracy; any financial findings are exploratory.",
+  "eligible_docs": 13453,
+  "annotation_status": {
+    "ok": 6999,
+    "no_sentiment_target": 1956,
+    "not_processed": 9026
+  }
+}

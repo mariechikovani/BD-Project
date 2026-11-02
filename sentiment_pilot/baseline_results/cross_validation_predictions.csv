@@ -1,0 +1,178 @@
+item_id,article_id,story_group_id,ticker,headline,accepted_label,validation_fold,model_prediction,dummy_prediction,agrees_with_approved_label
+A-03f2ab445957-NVDA,A-03f2ab445957,S-b4440b30dae3,NVDA,"With Nvidia Eye Contact, you’ll never look away from a camera again",neutral,4,positive,negative,False
+A-04ce18cdb8f6-AAPL,A-04ce18cdb8f6,S-c85f08ae1b4f,AAPL,"On DMA eve, Google whines, Apple sounds alarms, and TikTok wants out",negative,4,negative,negative,True
+A-05d8519023cd-NVDA,A-05d8519023cd,S-7f694e8bdc08,NVDA,Starfield’s missing Nvidia DLSS support has been added by a free mod,neutral,1,positive,negative,False
+A-066080b93d08-AAPL,A-066080b93d08,S-348c80f9749f,AAPL,Apple brings years-old features to iCloud web interface,negative,2,unclear,negative,False
+A-0809881648e1-AAPL,A-0809881648e1,S-1142ee4d5036,AAPL,Report: Mixed-reality headset will draw most of Apple’s focus in 2023,neutral,5,neutral,negative,True
+A-0e44024ce5c8-NVDA,A-0e44024ce5c8,S-a37f50714c89,NVDA,“Gaming Chromebooks” with Nvidia GPUs apparently killed with little fanfare,negative,4,positive,negative,False
+A-0fe4ce0a3c3b-MSFT,A-0fe4ce0a3c3b,S-559cd58e5ded,MSFT,Microsoft issues system-level ban for “unauthorized” Xbox accessories,negative,1,neutral,negative,False
+A-13862db07c80-AAPL,A-13862db07c80,S-3ec96b0595e0,AAPL,Apple says it has no plans to update the 27-inch iMac with Apple Silicon chips,negative,5,neutral,negative,False
+A-19726c615c20-AAPL,A-19726c615c20,S-eb4dc078353c,AAPL,Apple declares last MacBook Pro with an optical drive obsolete,neutral,4,negative,negative,False
+A-1a26c0d9f21a-AAPL,A-1a26c0d9f21a,S-952a996e4db0,AAPL,"Apple’s cheaper Pencil is available to buy now, but it has some limitations",unclear,4,negative,negative,False
+A-1a6afc37951a-NVDA,A-1a6afc37951a,S-9bb9063f97ad,NVDA,"The next Nvidia driver makes even more GPUs “open,” in a specific, quirky way",unclear,3,positive,negative,False
+A-1aa22c3e6938-MSFT,A-1aa22c3e6938,S-cf92cf6b9338,MSFT,Inserted AI-generated Microsoft poll about woman’s death rankles The Guardian,negative,4,negative,negative,True
+A-1d2f91bb883e-MSFT,A-1d2f91bb883e,S-5a1ff4dddb51,MSFT,"As quantum computing threats loom, Microsoft updates its core crypto library",positive,1,neutral,negative,False
+A-1ebdd72f894b-NVDA,A-1ebdd72f894b,S-8875c3583d1f,NVDA,Nvidia driver bug might make your CPU work harder after you close your game,negative,2,positive,negative,False
+A-2c05178aba95-MSFT,A-2c05178aba95,S-a6dfb81157be,MSFT,Microsoft crackdown disables emulators downloaded to Xbox consoles,negative,1,neutral,negative,False
+A-2f0c6f741ba9-MSFT,A-2f0c6f741ba9,S-f0e4db4e5475,MSFT,Microsoft could offer private ChatGPT to businesses for “10 times” the normal cost,unclear,4,neutral,negative,False
+A-2f42272484bc-AAPL,A-2f42272484bc,S-f9864bc21862,AAPL,"Apple should be required to let iPhone users sideload apps, Biden admin says",negative,2,negative,negative,True
+A-3097814ca851-AAPL,A-3097814ca851,S-b0a35fb4d84a,AAPL,"iOS 17.1, macOS 14.1, and other Apple updates arrive with a few new tricks",neutral,3,neutral,negative,True
+A-32df6a55d06b-MSFT,A-32df6a55d06b,S-02d26f539e87,MSFT,Report: Google told FTC Microsoft’s OpenAI deal is killing AI competition,negative,1,neutral,negative,False
+A-33b51e18eebc-NVDA,A-33b51e18eebc,S-8ae27d778612,NVDA,AMD Radeon RX 7700 XT and 7800 XT will go up against Nvidia’s 4070 and 4060 Ti,neutral,1,negative,negative,False
+A-369b12e164da-AAPL,A-369b12e164da,S-6237dea0c2e8,AAPL,"No more bricked iPads: Apple fixes several bugs in iOS, iPadOS, macOS updates",positive,1,neutral,negative,False
+A-37aa7c01e903-NVDA,A-37aa7c01e903,S-807af9ccd33b,NVDA,Nvidia jumps ahead of itself and reveals next-gen “Rubin” AI chips in keynote tease,neutral,1,positive,negative,False
+A-381731782fa7-NVDA,A-381731782fa7,S-12e4b31fdbe4,NVDA,"If 80% of Nvidia 40-series owners turn on DLSS, what’s going on with the others?",unclear,4,positive,negative,False
+A-393cd7f53355-MSFT,A-393cd7f53355,S-da3f066c21ef,MSFT,Regulators aren’t convinced that Microsoft and OpenAI operate independently,negative,2,negative,negative,True
+A-3950e211f137-AAPL,A-3950e211f137,S-0dfd9f2df309,AAPL,Apple reports record revenues despite stagnant iPhone sales,unclear,2,negative,negative,False
+A-3a7bdbc33343-NVDA,A-3a7bdbc33343,S-2f4baef68c75,NVDA,"They’re not cheap, but Nvidia’s new Super GPUs are a step in the right direction",positive,4,positive,negative,True
+A-3bc2c838870c-NVDA,A-3bc2c838870c,S-468a4a3b2242,NVDA,Nvidia quietly cuts price of poorly reviewed 16GB 4060 Ti ahead of AMD launch,negative,5,positive,negative,False
+A-45110d57700f-MSFT,A-45110d57700f,S-79a7c82d346e,MSFT,"Apple, SpaceX, Microsoft return-to-office mandates drove senior talent away",negative,3,negative,negative,True
+A-46d32519bfb1-NVDA,A-46d32519bfb1,S-93eb11a5d17f,NVDA,AMD unveils powerful new AI chip to challenge Nvidia,negative,2,positive,negative,False
+A-48e6d70f6689-MSFT,A-48e6d70f6689,S-8cf90e6d068d,MSFT,"Microsoft says 8.5M systems hit by CrowdStrike BSOD, releases USB recovery tool",unclear,5,neutral,negative,False
+A-4b66441e31d6-NVDA,A-4b66441e31d6,S-8e1945b9dc54,NVDA,"DOJ subpoenas Nvidia in deepening AI antitrust probe, report says",negative,1,positive,negative,False
+A-4b7ef1797126-NVDA,A-4b7ef1797126,S-64f4b4bd8f44,NVDA,Nvidia CEO calls for “Sovereign AI” as his firm overtakes Amazon in market value,positive,2,positive,negative,True
+A-4cd00f58f14e-MSFT,A-4cd00f58f14e,S-550d2e9b6569,MSFT,Robots let ChatGPT touch the real world thanks to Microsoft,positive,3,negative,negative,False
+A-4ef5b1520301-MSFT,A-4ef5b1520301,S-17be6409f734,MSFT,"Microsoft confirms which Xbox games are going to Switch, PlayStation",neutral,3,negative,negative,False
+A-4fcad900911c-NVDA,A-4fcad900911c,S-026ca9ec202a,NVDA,"Nvidia partners leak next-gen RTX 50-series GPUs, including a 32GB 5090",neutral,5,positive,negative,False
+A-513c5e299924-AAPL,A-513c5e299924,S-0aea60a0791d,AAPL,"visionOS 1.1 tries to make Personas less unsettling, plus other Apple OS updates",unclear,5,neutral,negative,False
+A-521becd1adb8-AAPL,A-521becd1adb8,S-55372fc32930,AAPL,This is the new Apple Silicon Mac Pro,neutral,4,negative,negative,False
+A-586580b7f26c-AAPL,A-586580b7f26c,S-890dd6d8244f,AAPL,Apple may hire Google to power new iPhone AI features using Gemini—report,neutral,4,neutral,negative,True
+A-58a0fc4f0762-MSFT,A-58a0fc4f0762,S-f81ccfab2413,MSFT,Microsoft’s GeForce Now Game Pass offering is aimed straight at UK regulators,neutral,1,neutral,negative,True
+A-58a849e8e0fa-NVDA,A-58a849e8e0fa,S-08ddd675f571,NVDA,"Nvidia unveils Blackwell B200, the “world’s most powerful chip” designed for AI",positive,5,positive,negative,True
+A-5a061d137702-MSFT,A-5a061d137702,S-86ac35cf225e,MSFT,Microsoft pulls release preview build of Windows 11 24H2 after Recall controversy,negative,3,negative,negative,True
+A-5f0130753e97-NVDA,A-5f0130753e97,S-a913bce64a05,NVDA,"Nvidia introduces the H200, an AI-crunching monster GPU that may speed up ChatGPT",positive,3,positive,negative,True
+A-5f7dcfd2019f-AAPL,A-5f7dcfd2019f,S-e901ce47d7df,AAPL,Musi fans refuse to update iPhones until Apple unblocks controversial app,negative,5,neutral,negative,False
+A-600546d13dd4-MSFT,A-600546d13dd4,S-895fdddac219,MSFT,Microsoft finds vulnerabilities it says could be used to shut down power plants,neutral,2,negative,negative,False
+A-60ae852438b0-MSFT,A-60ae852438b0,S-e618a6055d1f,MSFT,Microsoft’s new AI can simulate anyone’s voice with 3 seconds of audio,neutral,2,neutral,negative,True
+A-635e4e0f2b23-AAPL,A-635e4e0f2b23,S-1c8a9477777f,AAPL,Apple and Google introduce standard to combat AirTag and Tile tracker misuse,positive,2,negative,negative,False
+A-69e35a352cab-AAPL,A-69e35a352cab,S-2f0ba164eb82,AAPL,"Apple’s Q2 2024 earnings reveal a drop in iPhone, iPad sales",negative,4,unclear,negative,False
+A-6de56aefecad-NVDA,A-6de56aefecad,S-cc18e3cf401f,NVDA,Nvidia’s GameStream is dead. Sunshine and Moonlight are great replacements.,negative,5,positive,negative,False
+A-6e0a1197eb05-AAPL,A-6e0a1197eb05,S-3676a6fdd590,AAPL,"Judge denies Amazon’s, Apple’s motions to dismiss class action price-fixing suit",negative,3,negative,negative,True
+A-74065ea3aecd-MSFT,A-74065ea3aecd,S-c807c9548f20,MSFT,"The life and times of Cozy Bear, the Russian hackers who just hit Microsoft and HPE",negative,3,negative,negative,True
+A-7475d42b8f82-NVDA,A-7475d42b8f82,S-313166d7b982,NVDA,"AI’s future in grave danger from Nvidia’s chokehold on chips, groups warn",negative,3,negative,negative,True
+A-832748b5b801-AAPL,A-832748b5b801,S-59cbb1aa95a7,AAPL,Apple’s iPhone 16 Pro boasts a bigger screen and better camera zoom,positive,1,negative,negative,False
+A-832d111cf21b-MSFT,A-832d111cf21b,S-0411ac03975b,MSFT,Google accused of shadow campaigns redirecting antitrust scrutiny to Microsoft,negative,1,negative,negative,True
+A-83f4af983488-MSFT,A-83f4af983488,S-05ffd465709f,MSFT,"Windows CE, Microsoft’s stunted middle child, reaches end of support at 26 years",negative,3,neutral,negative,False
+A-885fa6797942-AAPL,A-885fa6797942,S-3703475b8603,AAPL,iOS 18.1 developer beta brings Apple Intelligence into the wild for the first time,neutral,3,neutral,negative,True
+A-8d2d1bf261db-AAPL,A-8d2d1bf261db,S-469f487ea43b,AAPL,"Linux is not exactly “ready to run” on Apple silicon, but give it time",negative,5,neutral,negative,False
+A-926d433e4b9b-NVDA,A-926d433e4b9b,S-35be4a19e997,NVDA,"Facebook, Nvidia push SCOTUS to limit “nuisance” investor suits after scandals",negative,2,unclear,negative,False
+A-928f8d7cbf4e-MSFT,A-928f8d7cbf4e,S-843f314291d6,MSFT,"A long, weird FOSS circle ends as Microsoft donates Mono to Wine project",neutral,3,negative,negative,False
+A-92ff4a341086-NVDA,A-92ff4a341086,S-466cb0059d4b,NVDA,"Nvidia unveils a broad range of efficient new laptop GPUs, from RTX 4050 to 4090",positive,4,positive,negative,True
+A-94a86cc62c5b-AAPL,A-94a86cc62c5b,S-c287b7e58055,AAPL,Apple TV+ spent $20B on original content. If only people actually watched.,negative,1,negative,negative,True
+A-95cc0854a6e1-NVDA,A-95cc0854a6e1,S-989dca34e488,NVDA,Nvidia CEO: US chip independence may take 20 years to achieve,neutral,5,positive,negative,False
+A-9b0ccec82a87-AAPL,A-9b0ccec82a87,S-c9f72a8da8c7,AAPL,Report: Apple buys every 3 nm chip that TSMC can make for next-gen iPhones and Macs,neutral,2,neutral,negative,True
+A-9b8e870c4dff-NVDA,A-9b8e870c4dff,S-008865bdf1da,NVDA,Nvidia is ditching dedicated G-Sync modules to push back against FreeSync’s ubiquity,unclear,5,negative,negative,False
+A-9f663c202d98-MSFT,A-9f663c202d98,S-b1d814c75530,MSFT,These angry Dutch farmers really hate Microsoft,negative,5,neutral,negative,False
+A-a49d51d0619b-MSFT,A-a49d51d0619b,S-afaa81f464fe,MSFT,Microsoft will try the data-scraping Windows Recall feature again in October,negative,1,neutral,negative,False
+A-b05d9b435015-NVDA,A-b05d9b435015,S-4f02f2b2da7d,NVDA,Tech giants form AI group to counter Nvidia with new interconnect standard,negative,5,positive,negative,False
+A-b1272b4b5fd8-NVDA,A-b1272b4b5fd8,S-2b473341624e,NVDA,"Nvidia’s GeForce GPUs are selling well, but its AI GPU sales are ridiculous",positive,2,positive,negative,True
+A-b1c6ed3d56a4-NVDA,A-b1c6ed3d56a4,S-65fddb37e3b0,NVDA,Nvidia quietly boosts the video encoding capabilities of GeForce GPUs,positive,3,positive,negative,True
+A-ba516f463ca5-MSFT,A-ba516f463ca5,S-1732d990ef31,MSFT,"Microsoft cancels Blizzard survival game, lays off 1,900",negative,1,negative,negative,True
+A-bc644c6ba95d-MSFT,A-bc644c6ba95d,S-b7b85c189658,MSFT,Microsoft profiles new threat group with unusual but effective practices,neutral,1,neutral,negative,True
+A-bd834a53b7cd-AAPL,A-bd834a53b7cd,S-c902b70f493c,AAPL,"Simple circuitry, surprising engineering: Inside counterfeit Apple gadgets",neutral,1,negative,negative,False
+A-c21896aac517-NVDA,A-c21896aac517,S-4491ed98e5d9,NVDA,"US agencies to probe AI dominance of Nvidia, Microsoft, and OpenAI",negative,1,negative,negative,True
+A-c23c0ca7ab82-NVDA,A-c23c0ca7ab82,S-549190d3e4d4,NVDA,Nvidia’s new monster CPU+GPU chip may power the next gen of AI chatbots,positive,1,positive,negative,True
+A-c23cb658257c-MSFT,A-c23cb658257c,S-2177d45a1198,MSFT,The UK government just threw a huge wrench in Microsoft’s Activision deal,negative,3,negative,negative,True
+A-c25b4c8661da-AAPL,A-c25b4c8661da,S-881a5bd80115,AAPL,Report: Apple’s expected M3 MacBooks may not be coming this year,negative,2,neutral,negative,False
+A-c3c2dfb65ba1-AAPL,A-c3c2dfb65ba1,S-b18a850a7ba6,AAPL,Apple settles EU probe by opening up its mobile payments system,positive,4,negative,negative,False
+A-c4fed67ecc6b-MSFT,A-c4fed67ecc6b,S-82b78a435496,MSFT,"Microsoft Gaming CEO: “I think we should have a handheld, too”",neutral,2,neutral,negative,True
+A-cd521d8d9861-AAPL,A-cd521d8d9861,S-c3a968a6bc00,AAPL,Unearthed touchscreen iMac G3 prototype evokes a very different era of Apple,neutral,5,neutral,negative,True
+A-cd5768a6c1f2-NVDA,A-cd5768a6c1f2,S-e2faabfe7a38,NVDA,Microsoft and AMD are reportedly teaming up to combat Nvidia’s AI dominance,negative,2,negative,negative,True
+A-d073431dec9a-NVDA,A-d073431dec9a,S-9410a3ca9185,NVDA,Nvidia sued over AI training data as copyright clashes continue,negative,1,positive,negative,False
+A-d22b67aad974-AAPL,A-d22b67aad974,S-2bd35a29caba,AAPL,Apple has a Proton-like Game Porting Toolkit for getting Windows games on Mac,positive,4,negative,negative,False
+A-d420b966a761-MSFT,A-d420b966a761,S-c5e69e753367,MSFT,Microsoft’s new “Copilot Vision” AI experiment can see what you browse,neutral,1,neutral,negative,True
+A-d4ad55dfc7dd-NVDA,A-d4ad55dfc7dd,S-1679792901a4,NVDA,US surprises Nvidia by speeding up new AI chip export ban,negative,2,positive,negative,False
+A-d85d6c966c73-NVDA,A-d85d6c966c73,S-2a2d0662b1f1,NVDA,Nvidia’s new AI audio model can synthesize sounds that have never existed,positive,5,positive,negative,True
+A-dde1e5a0d337-MSFT,A-dde1e5a0d337,S-f9740eb73f34,MSFT,Report: Microsoft is “experimenting” with working AI into bedrock Windows apps,neutral,3,negative,negative,False
+A-de68d5661be7-AAPL,A-de68d5661be7,S-00a84823a12f,AAPL,Apple rejects PC emulators on the iOS App Store,negative,1,neutral,negative,False
+A-def5eca958f2-MSFT,A-def5eca958f2,S-4ffb6be13251,MSFT,Microsoft to stop locking vital security logs behind $57-per-user monthly plan,positive,3,neutral,negative,False
+A-e179c025729a-MSFT,A-e179c025729a,S-46dae0a3f923,MSFT,Renegade certificate removed from Windows. Then it returns. Microsoft stays silent.,negative,2,negative,negative,True
+A-e26000d449be-AAPL,A-e26000d449be,S-d8ababd3f708,AAPL,"Apple deal could have been “suicide” for Google, company lawyer says",neutral,3,neutral,negative,True
+A-e70b84290f60-MSFT,A-e70b84290f60,S-0cdc470563fa,MSFT,UK government blocks Microsoft’s proposed Activision purchase,negative,5,negative,negative,True
+A-e9f735a71832-AAPL,A-e9f735a71832,S-07abaa9ba25a,AAPL,"Revisiting Apple’s ill-fated Lisa computer, 40 years on",negative,3,unclear,negative,False
+A-eb825b8fb898-MSFT,A-eb825b8fb898,S-233a04cbfbe4,MSFT,"Microsoft shuts down Bethesda’s Hi-Fi Rush, Redfall studios",negative,2,negative,negative,True
+A-eb96770eb381-AAPL,A-eb96770eb381,S-552be6e23fbc,AAPL,Report: Apple’s next iPhone SE will be the one to retire the iPhone 6 design,neutral,2,neutral,negative,True
+A-f72c2b02329a-NVDA,A-f72c2b02329a,S-635f740e1efa,NVDA,Nvidia denies pirate e-book sites are “shadow libraries” to shut down lawsuit,negative,3,negative,negative,True
+A-fb463a0a9d6c-MSFT,A-fb463a0a9d6c,S-4829daf63e9f,MSFT,Uninstalled Copilot? Microsoft will let you reprogram your keyboard’s Copilot key,positive,5,neutral,negative,False
+A-fb8a4169040b-AAPL,A-fb8a4169040b,S-36171a4be789,AAPL,Apple releases eight small AI language models aimed at on-device use,neutral,4,neutral,negative,True
+G-067581813ef7-AAPL,G-067581813ef7,S-99cb74daf9e7,AAPL,Apple pulls out of Andrew Forrest-backed windfarm at centre of threatened species controversy,unclear,1,negative,negative,False
+G-09124e973b40-AAPL,G-09124e973b40,S-9aa6b758b937,AAPL,New iMessage feature allows children to report nudity to Apple,positive,2,neutral,negative,False
+G-0affd1213d6d-MSFT,G-0affd1213d6d,S-f76a25ab126a,MSFT,Elon Musk targets Microsoft in expanded OpenAI lawsuit,negative,5,negative,negative,True
+G-0b07c0086afd-AAPL,G-0b07c0086afd,S-5a845c91f825,AAPL,Apple breaks year-long streak of falling revenue with strong holiday sales,positive,1,negative,negative,False
+G-0b8ba27c497b-MSFT,G-0b8ba27c497b,S-993519f9ad09,MSFT,Microsoft’s Bing chatbot to offer users answers in three different tones,neutral,5,neutral,negative,True
+G-0cb1f38891a5-AAPL,G-0cb1f38891a5,S-90ae0732e23c,AAPL,Apple under fire over cancellation of Jon Stewart show amid China concerns,negative,5,negative,negative,True
+G-111d3b2649a9-AAPL,G-111d3b2649a9,S-9173e719b5e6,AAPL,Apple pauses US sales of two watch models over patent dispute,negative,5,negative,negative,True
+G-1c0e49cc96a2-MSFT,G-1c0e49cc96a2,S-5389ec612310,MSFT,Microsoft to power Bing with AI as race with Google heats up,neutral,2,neutral,negative,True
+G-1e31740dccaf-NVDA,G-1e31740dccaf,S-49056c8761e1,NVDA,Nvidia shares slump amid reports US is ramping up antitrust investigation,negative,4,positive,negative,False
+G-1e5947c0c591-AAPL,G-1e5947c0c591,S-cb046fc1df1e,AAPL,Figma’s AI app creator accused of ripping off Apple weather app,neutral,1,negative,negative,False
+G-266237ba9bde-NVDA,G-266237ba9bde,S-83b450154602,NVDA,Nvidia becomes first chipmaker valued at more than $1tn amid AI boom,positive,3,positive,negative,True
+G-2a99f76cc363-AAPL,G-2a99f76cc363,S-87cdd8d3dd61,AAPL,Apple’s market value breaches $3tn mark for first time since January 2022,positive,1,neutral,negative,False
+G-336b02cf661b-AAPL,G-336b02cf661b,S-55372fc32930,AAPL,"Apple unveils 15in MacBook Air, iOS 17 and revamped watchOS 10",neutral,4,neutral,negative,True
+G-34155ce2e580-MSFT,G-34155ce2e580,S-bc31294ae400,MSFT,US regulators move to block Microsoft’s $69bn Activision Blizzard deal,negative,5,negative,negative,True
+G-3b51d3c615d9-AAPL,G-3b51d3c615d9,S-e65069385b99,AAPL,iOS 18 release: everything you need to know about Apple’s big updates,neutral,5,neutral,negative,True
+G-3d77b9941904-AAPL,G-3d77b9941904,S-eeec2bda3a11,AAPL,Apple to close years-old loophole that lets children bypass parental controls,unclear,1,negative,negative,False
+G-3e5ebcb65c1e-NVDA,G-3e5ebcb65c1e,S-55ad79c1ef16,NVDA,Nvidia shares fall on slowing growth and production concerns,negative,4,positive,negative,False
+G-45be911ad7be-MSFT,G-45be911ad7be,S-0da656798f65,MSFT,"Microsoft’s Activision Blizzard acquisition will harm UK gamers, says watchdog",negative,5,neutral,negative,False
+G-48d679524675-MSFT,G-48d679524675,S-7ae3691820f4,MSFT,Microsoft’s Activision acquisition and bets on AI yield high quarterly revenue,positive,5,neutral,negative,False
+G-53f193489c8e-AAPL,G-53f193489c8e,S-5b33e041abcb,AAPL,Queensland windfarm backed by Apple and Andrew Forrest sparks warning over impact on threatened species,negative,4,unclear,negative,False
+G-587a033a15e6-MSFT,G-587a033a15e6,S-f5e98b2cb10c,MSFT,Microsoft introduces ‘AI employees’ that can handle client queries,neutral,4,neutral,negative,True
+G-5ab7789b3aa4-AAPL,G-5ab7789b3aa4,S-f0a2d2f33022,AAPL,"TikTok, Apple News and Instagram should be included in news media bargaining code, Greens say",negative,4,negative,negative,True
+G-5f5cf6c800ae-MSFT,G-5f5cf6c800ae,S-0c76f1030e5e,MSFT,Microsoft chief says ‘no OpenAI’ without tech giant’s involvement,positive,2,negative,negative,False
+G-5f7a3623077c-MSFT,G-5f7a3623077c,S-b8e4ac369448,MSFT,"Microsoft IT outage: Australian airlines, banks and supermarkets begin return to normal operations",unclear,3,negative,negative,False
+G-6439afb7a694-AAPL,G-6439afb7a694,S-44290735e1e7,AAPL,"‘Ultra-rare’ pair of Apple trainers on sale for $50,000",neutral,1,neutral,negative,True
+G-64a2ee76da7a-MSFT,G-64a2ee76da7a,S-0cdc470563fa,MSFT,No 10 says UK ‘extremely attractive’ for business after Microsoft broadside,neutral,5,neutral,negative,True
+G-696c3dbdac60-MSFT,G-696c3dbdac60,S-2c66438d9fe2,MSFT,Microsoft to join OpenAI’s board after Sam Altman rehired as CEO,neutral,5,negative,negative,False
+G-765c82cfa67c-MSFT,G-765c82cfa67c,S-d1ffca1ae8cb,MSFT,"China will use AI to disrupt elections in the US, South Korea and India, Microsoft warns",neutral,5,negative,negative,False
+G-7b94939c1acb-NVDA,G-7b94939c1acb,S-aa1d7f9dd66d,NVDA,Nvidia earnings: AI chip leader shows no signs of stopping mammoth growth,positive,4,positive,negative,True
+G-7fabd8d5cc16-MSFT,G-7fabd8d5cc16,S-4e2abb924780,MSFT,"Iran hackers target US officials to influence election, Microsoft says",neutral,1,neutral,negative,True
+G-8064cf9e22a8-MSFT,G-8064cf9e22a8,S-4491ed98e5d9,MSFT,"Microsoft, OpenAI and Nvidia investigated over monopoly laws",negative,1,negative,negative,True
+G-8064cf9e22a8-NVDA,G-8064cf9e22a8,S-4491ed98e5d9,NVDA,"Microsoft, OpenAI and Nvidia investigated over monopoly laws",negative,1,negative,negative,True
+G-83275d5dfc30-AAPL,G-83275d5dfc30,S-f8ec35a8e954,AAPL,"EU investigates Apple, Meta and Google owner Alphabet under new tech law",negative,3,positive,negative,False
+G-864833601dda-MSFT,G-864833601dda,S-fc05eef441a5,MSFT,Microsoft to phase out Internet Explorer with newer Edge browser,neutral,3,neutral,negative,True
+G-86f35ef3fabb-AAPL,G-86f35ef3fabb,S-ead65a3a1427,AAPL,Apple working to fix iPhone alarm problem,unclear,4,unclear,negative,True
+G-8c615d7d11f3-NVDA,G-8c615d7d11f3,S-f8852ea920ce,NVDA,Nvidia shares fall as China launches antitrust investigation into company,negative,4,positive,negative,False
+G-8ca58748d1a1-NVDA,G-8ca58748d1a1,S-08ddd675f571,NVDA,Nvidia: what’s so good about the tech firm’s new AI superchip?,positive,5,positive,negative,True
+G-8d407b9dffd9-AAPL,G-8d407b9dffd9,S-1a25bc3785ca,AAPL,eSafety commissioner flags policy on child abuse material after Apple backflip,negative,4,negative,negative,True
+G-8fcc06057819-AAPL,G-8fcc06057819,S-bca6e6ad4a67,AAPL,Apple’s overall earnings slump despite record iPhone and services revenue,unclear,2,negative,negative,False
+G-920559580e48-MSFT,G-920559580e48,S-3cd13cc45d78,MSFT,UK set to clear Microsoft’s deal to buy Call of Duty maker Activision Blizzard,positive,2,positive,negative,True
+G-9246d8cb3486-NVDA,G-9246d8cb3486,S-83dd2c8bf067,NVDA,Can AI boom drive Nvidia to a $4tn valuation despite investor doubt?,unclear,3,positive,negative,False
+G-93bde4db9a73-AAPL,G-93bde4db9a73,S-b506fe24d454,AAPL,BBC says it has complained to Apple over AI-generated fake news attributed to broadcaster,negative,5,negative,negative,True
+G-97f06cdc9a78-AAPL,G-97f06cdc9a78,S-076efb01aafb,AAPL,Indonesia blocks Apple iPhone 16 sales over lack of investment,negative,4,positive,negative,False
+G-9c777d43a52c-AAPL,G-9c777d43a52c,S-c8d48cb3f84b,AAPL,Apple posts better-than-anticipated earnings fueled by iPhone sales,positive,2,negative,negative,False
+G-9d359cfbbfe9-AAPL,G-9d359cfbbfe9,S-9686694ea77e,AAPL,"Apple, Disney and IBM to pause ads on X after antisemitic Elon Musk tweet",neutral,2,negative,negative,False
+G-a62095dcc782-MSFT,G-a62095dcc782,S-38201415af42,MSFT,Microsoft completes $69bn deal to buy Call of Duty maker Activision Blizzard,positive,4,positive,negative,True
+G-aac7b81066c4-MSFT,G-aac7b81066c4,S-a082d8f6ccaa,MSFT,Three Mile Island nuclear reactor to restart to power Microsoft AI operations,neutral,5,neutral,negative,True
+G-aecc7bf11120-NVDA,G-aecc7bf11120,S-32643c929fb7,NVDA,Nvidia to release three new AI chips for China after US restrictions – report,unclear,3,neutral,negative,False
+G-b181ffe4091d-NVDA,G-b181ffe4091d,S-83b450154602,NVDA,Nvidia gains $185bn in value after predicting AI-driven boom in chip demand,positive,3,positive,negative,True
+G-b3cdd4a49795-MSFT,G-b3cdd4a49795,S-1340fc32991b,MSFT,"Microsoft’s investment in OpenAI may face EU scrutiny, officials say",negative,4,negative,negative,True
+G-b7912ee178c4-MSFT,G-b7912ee178c4,S-be9a3932fbec,MSFT,EU opens antitrust inquiry into Microsoft’s Teams software,negative,3,negative,negative,True
+G-b8ca6869ef08-AAPL,G-b8ca6869ef08,S-f661bf43a1b7,AAPL,Death of the narrator? Apple unveils suite of AI-voiced audiobooks,negative,3,positive,negative,False
+G-bb1190d82bc0-NVDA,G-bb1190d82bc0,S-25be87649ca5,NVDA,Nvidia becomes world’s most valuable company amid AI boom,positive,2,positive,negative,True
+G-bdfcbd31405e-MSFT,G-bdfcbd31405e,S-a1730431a983,MSFT,AI drive brings Microsoft’s ‘green moonshot’ down to earth in west London,negative,1,neutral,negative,False
+G-c1e5bc794bed-AAPL,G-c1e5bc794bed,S-b3e27eda24ef,AAPL,Apple reports robust demand for iPhone 16 even as overall sales in China slow,positive,4,unclear,negative,False
+G-c34fc341ffe0-MSFT,G-c34fc341ffe0,S-acf630d8f2d6,MSFT,Microsoft asks to dismiss New York Times’s ‘doomsday’ copyright lawsuit,negative,2,negative,negative,True
+G-c3a59e086962-NVDA,G-c3a59e086962,S-498aa3899ee9,NVDA,Nvidia hits $3tn and surpasses Apple as world’s second most valuable company,positive,5,positive,negative,True
+G-c3c6e67820e1-NVDA,G-c3c6e67820e1,S-e6a56f0e4420,NVDA,"Nvidia in talks to be anchor investor in Arm flotation, say reports",neutral,4,positive,negative,False
+G-c6fb64671152-MSFT,G-c6fb64671152,S-e1d12890fee3,MSFT,"Microsoft outage: how Australian airports, banks and supermarkets were affected by major IT meltdown",negative,5,negative,negative,True
+G-c7cd88a8c4f7-MSFT,G-c7cd88a8c4f7,S-e0827b1f2cd0,MSFT,Microsoft sails as AI boom fuels double-digit growth in cloud business,positive,1,neutral,negative,False
+G-c82bf960c53e-AAPL,G-c82bf960c53e,S-f2d25be2f5e6,AAPL,Apple shares fall after China reportedly bans iPhone use by government officials,negative,4,unclear,negative,False
+G-cbb5d30d434b-MSFT,G-cbb5d30d434b,S-3e2442e8e1f5,MSFT,Microsoft releases AI tool for photorealistic copying of faces and voices,neutral,3,neutral,negative,True
+G-cce965638891-AAPL,G-cce965638891,S-a654e32b0109,AAPL,"Tech giants Apple, Amazon and Alphabet post disappointing results",negative,3,negative,negative,True
+G-cd98e25ad021-AAPL,G-cd98e25ad021,S-a6c2e6ab90be,AAPL,Apple suggests iMessage and FaceTime could be withdrawn in UK over law change,negative,4,negative,negative,True
+G-cde416b291b5-AAPL,G-cde416b291b5,S-2cd89ba2dcca,AAPL,Apple’s Tim Cook to take 50% pay hit after shareholder feedback,negative,3,unclear,negative,False
+G-ce518decb726-MSFT,G-ce518decb726,S-9b2131c6bdcc,MSFT,"Microsoft ignored safety problems with AI image generator, engineer complains",negative,4,neutral,negative,False
+G-d3ae163d1326-NVDA,G-d3ae163d1326,S-35c4e3a1b360,NVDA,Nvidia rides big tech’s AI investment to beat Wall Street’s sky-high expectations,positive,5,positive,negative,True
+G-d3da37407a7e-NVDA,G-d3da37407a7e,S-83b450154602,NVDA,Nvidia: chipmaker’s strategic AI moves result in a tech position of power,positive,3,positive,negative,True
+G-d5a6dcdb8ebc-AAPL,G-d5a6dcdb8ebc,S-8ae40c4f10dd,AAPL,Apple lays off 600 workers in California after shuttering self-driving car project,negative,2,negative,negative,True
+G-d685cebfe76e-MSFT,G-d685cebfe76e,S-bdb3673391a8,MSFT,EU approves Microsoft’s takeover of Activision Blizzard,positive,3,negative,negative,False
+G-dcc2c9cf1e5c-MSFT,G-dcc2c9cf1e5c,S-67135aec278f,MSFT,"China-linked bots targeting Republicans including Marco Rubio in run-up to election, Microsoft says",neutral,2,neutral,negative,True
+G-dd8a8a81235a-AAPL,G-dd8a8a81235a,S-8ae40c4f10dd,AAPL,Apple reportedly scraps multibillion-dollar plan to build electric car,negative,2,negative,negative,True
+G-dea52763f5d6-AAPL,G-dea52763f5d6,S-0dfd9f2df309,AAPL,Apple beats earnings forecast despite decline in iPhone sales,unclear,2,negative,negative,False
+G-e16570d6ef56-MSFT,G-e16570d6ef56,S-32904abf9a6e,MSFT,Microsoft’s AI chatbot will ‘recall’ everything you do on its new PCs,neutral,4,neutral,negative,True
+G-e1af29b6e362-NVDA,G-e1af29b6e362,S-32a78393eb07,NVDA,"US orders immediate halt to some AI chip exports to China, says Nvidia",negative,2,positive,negative,False
+G-ec1a3f9e0c00-AAPL,G-ec1a3f9e0c00,S-4af0df5a973d,AAPL,Warren Buffett backs Apple after firm sells millions of shares in iPhone maker,unclear,1,negative,negative,False
+G-f056f0f20c81-MSFT,G-f056f0f20c81,S-886035a6fd34,MSFT,Meta to make new version of AI model available free of charge on Microsoft,positive,1,neutral,negative,False
+G-f070f22f0380-MSFT,G-f070f22f0380,S-5206ca88efbf,MSFT,Microsoft appeals against UK watchdog’s veto of Activision Blizzard takeover,negative,1,positive,negative,False
+G-f3cbee04f377-MSFT,G-f3cbee04f377,S-81147cfa65bb,MSFT,UK’s CMA to hear more views on Microsoft’s Activision Blizzard deal,neutral,3,negative,negative,False
+G-f69c164555a4-AAPL,G-f69c164555a4,S-95715fc53aa3,AAPL,Apple Intelligence is coming. Here’s what it means for your iPhone,neutral,2,unclear,negative,False
+G-f8fd248eca92-NVDA,G-f8fd248eca92,S-ce6d5ae27867,NVDA,AI hardware firm Nvidia unveils next-gen products at Taiwan tech expo,neutral,2,positive,negative,False

@@ -1,0 +1,166 @@
+{
+  "musk_x|development": {
+    "documents": 42016,
+    "post_types": {
+      "original_or_unidentified": 7692,
+      "reply_or_mention": 31192,
+      "repost": 3132
+    },
+    "media_status": {
+      "unknown_not_in_archive": 42016
+    },
+    "flags": {
+      "context_missing": 34324,
+      "ends_with_ellipsis": 2418,
+      "handles_or_urls_only": 755,
+      "suspected_truncation": 1752,
+      "trailing_null_token": 70,
+      "url_only": 743
+    },
+    "with_clean_steps": {
+      "html_entities_decoded": 80,
+      "nbsp_to_space": 29
+    },
+    "in_exact_text_group": 1100,
+    "archive_duplicate_rows": 0
+  },
+  "musk_x|holdout_2025": {
+    "documents": 27893,
+    "post_types": {
+      "reply_or_mention": 11489,
+      "original_or_unidentified": 7859,
+      "repost": 8545
+    },
+    "media_status": {
+      "unknown_not_in_archive": 27893
+    },
+    "flags": {
+      "context_missing": 20034,
+      "ends_with_ellipsis": 5893,
+      "handles_or_urls_only": 837,
+      "suspected_truncation": 5544,
+      "trailing_null_token": 94,
+      "url_only": 796
+    },
+    "with_clean_steps": {
+      "nbsp_to_space": 109,
+      "html_entities_decoded": 105,
+      "outer_whitespace_trimmed": 2214
+    },
+    "in_exact_text_group": 312,
+    "archive_duplicate_rows": 0
+  },
+  "news_ars_sitemap|development": {
+    "documents": 1323,
+    "post_types": {
+      "article": 1323
+    },
+    "media_status": {
+      "not_collected": 1323
+    },
+    "flags": {
+      "body_missing": 1323,
+      "syndication_note": 2
+    },
+    "with_clean_steps": {},
+    "in_exact_text_group": 0,
+    "archive_duplicate_rows": 0
+  },
+  "news_ars_sitemap|holdout_2025": {
+    "documents": 465,
+    "post_types": {
+      "article": 465
+    },
+    "media_status": {
+      "not_collected": 465
+    },
+    "flags": {
+      "body_missing": 465
+    },
+    "with_clean_steps": {},
+    "in_exact_text_group": 0,
+    "archive_duplicate_rows": 0
+  },
+  "news_pilot|development": {
+    "documents": 176,
+    "post_types": {
+      "article": 176
+    },
+    "media_status": {
+      "not_collected": 176
+    },
+    "flags": {
+      "url_domain_differs_from_publisher": 1
+    },
+    "with_clean_steps": {},
+    "in_exact_text_group": 0,
+    "archive_duplicate_rows": 0
+  },
+  "trump_truthsocial|development": {
+    "documents": 20492,
+    "post_types": {
+      "original_or_unidentified": 15598,
+      "quote": 847,
+      "repost": 4030,
+      "reply_or_mention": 17
+    },
+    "media_status": {
+      "none_listed": 13208,
+      "present": 7284
+    },
+    "flags": {
+      "blank_text": 3510,
+      "blank_without_listed_media": 2,
+      "context_missing": 11887,
+      "encoding_issue_remaining": 8,
+      "encoding_repair_applied": 10,
+      "ends_with_ellipsis": 539,
+      "handles_or_urls_only": 3810,
+      "html_entity_after_decoding": 1,
+      "media_only": 3508,
+      "possible_encoding_issue": 10,
+      "suspected_truncation": 89,
+      "url_only": 3810
+    },
+    "with_clean_steps": {
+      "html_entities_decoded": 923,
+      "nbsp_to_space": 443,
+      "utf8_latin1_mojibake_repaired": 10,
+      "utf8_latin1_mojibake_unrepaired": 8
+    },
+    "in_exact_text_group": 1831,
+    "archive_duplicate_rows": 0
+  },
+  "trump_truthsocial|holdout_2025": {
+    "documents": 6229,
+    "post_types": {
+      "original_or_unidentified": 5717,
+      "repost": 287,
+      "quote": 221,
+      "reply_or_mention": 4
+    },
+    "media_status": {
+      "none_listed": 3725,
+      "present": 2504
+    },
+    "flags": {
+      "blank_text": 1423,
+      "context_missing": 2823,
+      "encoding_issue_remaining": 2,
+      "encoding_repair_applied": 1427,
+      "ends_with_ellipsis": 30,
+      "handles_or_urls_only": 1176,
+      "media_only": 1423,
+      "possible_encoding_issue": 1419,
+      "url_only": 1176
+    },
+    "with_clean_steps": {
+      "html_entities_decoded": 74,
+      "nbsp_to_space": 387,
+      "utf8_latin1_mojibake_repaired": 1427,
+      "utf8_latin1_mojibake_unrepaired": 2
+    },
+    "in_exact_text_group": 171,
+    "archive_duplicate_rows": 0
+  }
+}

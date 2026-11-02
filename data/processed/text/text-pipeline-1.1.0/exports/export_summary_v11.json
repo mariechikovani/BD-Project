@@ -1,0 +1,12 @@
+{
+  "daily_social_crypto_routing": 1462,
+  "daily_social_crypto_features": 1462,
+  "social_polarity_records": 196,
+  "daily_news_systematic_rows": 2924,
+  "daily_news_pilot_rows": 160,
+  "company_news_observations_systematic": 945,
+  "news_excluded_without_exploratory_timestamp": {
+    "MSFT|pilot_sample": 1
+  },
+  "statement": "AI/model-generated; not independently validated against human labels; exploratory for the midterm"
+}

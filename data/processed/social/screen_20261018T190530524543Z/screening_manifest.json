@@ -1,0 +1,42 @@
+{
+  "script_version": "1.0",
+  "run_utc": "20261018T190530524543Z",
+  "seed": 42,
+  "start_inclusive": "2023-01-01T00:00:00+00:00",
+  "end_exclusive": "2025-01-01T00:00:00+00:00",
+  "keyword_regex": "\\b(?:bitcoins?|bitcoiners?|btc|ethereum|ether|eth|crypto(?:currency|currencies)?|blockchain|nfts?|dogecoin|doge|digital\\s+(?:assets?|currenc(?:y|ies)|trading\\s+cards?)|cbdcs?|stablecoins?|tokeni[sz](?:ation|ed)|world\\s*liberty(?:\\s*financial)?|worldlibertyfi|wlfi|defi|decentralized\\s+finance)\\b",
+  "sources": [
+    {
+      "actor": "Elon Musk",
+      "platform": "X",
+      "filename": "elonmusk-all-tweets.csv",
+      "sha256": "2742866d843ff8417ad150a88c948d07786c43878d77a70d224945611cc6d567",
+      "bytes": 25113481,
+      "full_archive_rows": 108634,
+      "pilot_rows": 42016,
+      "original_download_time_utc": null
+    },
+    {
+      "actor": "Donald Trump",
+      "platform": "Truth Social",
+      "filename": "truth_archive.json",
+      "sha256": "97a45b0f6756729279a189e0eb606368b0e9c0beb20a5a52868241cf4f6555e3",
+      "bytes": 15568111,
+      "full_archive_rows": 29469,
+      "pilot_rows": 20492,
+      "original_download_time_utc": null
+    }
+  ],
+  "candidate_rows": 157,
+  "nonmatch_audit_rows": 80,
+  "notes": [
+    "Keywords identify review candidates, not confirmed crypto relevance or sentiment.",
+    "DOGE can mean government activity; handles/URLs alone can trigger a match.",
+    "Reply/repost flags are text heuristics; absence does not establish an original post.",
+    "No archive completeness, original headline/text version, or author attribution guarantee.",
+    "Blank/media-only posts remain unassessed; no neutral labels are inferred.",
+    "Engagement counts are excluded because their historical availability is unknown.",
+    "Nonmatch audit: up to five random records per actor-quarter, seed 42.",
+    "CSV text is untrusted input: import text columns as text, not executable spreadsheet formulas."
+  ]
+}
