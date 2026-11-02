@@ -1,0 +1,160 @@
+{
+  "run_at_utc": "2026-11-02T23:13:53+00:00",
+  "database": "bd_text_pipeline",
+  "queries": {
+    "q0_collection_counts": {
+      "description": "Validation: documents in each collection.",
+      "result": {
+        "annotations": 197888,
+        "document_targets": 1252,
+        "documents": 64007,
+        "documents_holdout_2025": 34587,
+        "events": 0,
+        "expansion_documents": 16748,
+        "expansion_documents_holdout_2025": 14855,
+        "ingestion_runs": 13,
+        "news_metadata_observations": 176,
+        "source_manifests": 5
+      }
+    },
+    "q1_labels_by_target": {
+      "description": "Sentiment labels by target and label (all completed local-model labels).",
+      "result": [
+        {
+          "target": "BTC",
+          "label": "negative",
+          "n": 1108
+        },
+        {
+          "target": "BTC",
+          "label": "neutral",
+          "n": 1367
+        },
+        {
+          "target": "BTC",
+          "label": "positive",
+          "n": 1384
+        },
+        {
+          "target": "BTC",
+          "label": "unclear",
+          "n": 53
+        },
+        {
+          "target": "ETH",
+          "label": "negative",
+          "n": 620
+        },
+        {
+          "target": "ETH",
+          "label": "neutral",
+          "n": 643
+        },
+        {
+          "target": "ETH",
+          "label": "positive",
+          "n": 1290
+        },
+        {
+          "target": "ETH",
+          "label": "unclear",
+          "n": 21
+        },
+        {
+          "target": "crypto_general",
+          "label": "negative",
+          "n": 153
+        },
+        {
+          "target": "crypto_general",
+          "label": "neutral",
+          "n": 131
+        },
+        {
+          "target": "crypto_general",
+          "label": "positive",
+          "n": 286
+        }
+      ]
+    },
+    "q2_current_labels": {
+      "description": "Current labels only: drop the older labels that a corrected label replaces.",
+      "result": {
+        "all_ok_labels": 7056,
+        "replaced": 30,
+        "current_labels": 7026
+      }
+    },
+    "q3_sources_for_one_day": {
+      "description": "Eligible news and official documents for prediction date 2024-01-11.",
+      "result": [
+        {
+          "source_key": "newsbtc",
+          "n": 21
+        },
+        {
+          "source_key": "sec_speeches_statements",
+          "n": 4
+        }
+      ]
+    },
+    "q4_one_document_label": {
+      "description": "One document with its label: the SEC dissent on the spot Bitcoin ETF approval.",
+      "result": [
+        {
+          "label": "negative",
+          "target_id": "BTC"
+        }
+      ]
+    },
+    "q5_btc_daily_net_tone": {
+      "description": "Daily BTC net tone of news articles for one week (joins documents to labels).",
+      "result": [
+        {
+          "boundary_utc": "2024-01-08",
+          "n_labels": 4,
+          "net_tone": 0.5
+        },
+        {
+          "boundary_utc": "2024-01-09",
+          "n_labels": 5,
+          "net_tone": -0.6
+        },
+        {
+          "boundary_utc": "2024-01-10",
+          "n_labels": 8,
+          "net_tone": 0.75
+        },
+        {
+          "boundary_utc": "2024-01-11",
+          "n_labels": 7,
+          "net_tone": 0.4286
+        },
+        {
+          "boundary_utc": "2024-01-12",
+          "n_labels": 4,
+          "net_tone": 0.75
+        },
+        {
+          "boundary_utc": "2024-01-13",
+          "n_labels": 6,
+          "net_tone": 0.5
+        },
+        {
+          "boundary_utc": "2024-01-14",
+          "n_labels": 4,
+          "net_tone": 0.0
+        }
+      ]
+    },
+    "q6_duplicate_keys": {
+      "description": "Validation: no source record is stored twice (expect 0 in every collection).",
+      "result": {
+        "documents": 0,
+        "documents_holdout_2025": 0,
+        "expansion_documents": 0,
+        "expansion_documents_holdout_2025": 0
+      }
+    }
+  }
+}

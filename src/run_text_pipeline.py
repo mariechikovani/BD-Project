@@ -10,6 +10,7 @@ Run from the BD-Project folder with the bd-sentiment environment active:
     python src/run_text_pipeline.py mongo-load   # load into local MongoDB
     python src/run_text_pipeline.py mongo-verify # reconcile counts
     python src/run_text_pipeline.py mongo-backup # dump + restore into a test database
+    python src/run_text_pipeline.py mongo-queries # example queries (read-only)
 """
 import sys
 from pathlib import Path
@@ -41,6 +42,7 @@ STEPS = {
     "mongo-load": ("text_pipeline.mongo_store", "main_load"),
     "mongo-verify": ("text_pipeline.mongo_store", "main_verify"),
     "mongo-backup": ("text_pipeline.mongo_backup", "main"),
+    "mongo-queries": ("text_pipeline.mongo_queries", "main"),
 }
 
 if __name__ == "__main__":
