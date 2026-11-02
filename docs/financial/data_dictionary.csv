@@ -1,0 +1,15 @@
+column_name,data_type,description
+Date,string,Original market session timestamp with timezone offset
+open,float,Opening stock price
+high,float,Highest stock price during the trading session
+low,float,Lowest stock price during the trading session
+close,float,Closing stock price
+adj_close,float,Adjusted closing price accounting for dividends and stock splits
+volume,integer,Number of shares traded during the session
+dividends,float,Dividend amount recorded for the session
+stock_splits,float,Stock split factor recorded for the session
+session_date,date,Calendar date of the stock trading session
+ticker,string,Stock identifier such as AAPL MSFT NVDA or SPY
+daily_return,float,Daily percentage change in adjusted closing price stored as a decimal
+volatility_20d,float,Rolling standard deviation of the previous 20 daily returns including the current session
+available_at_utc,datetime,Conservative assumed availability time at 00:00 UTC on the day after the trading session
