@@ -1,5 +1,4 @@
 -- ============================================================
--- BD PROJECT
 -- PostgreSQL Relational Schema
 -- ============================================================
 
@@ -144,7 +143,9 @@ CREATE TABLE IF NOT EXISTS crypto_observations (
     CHECK (low_price <= open_price),
     CHECK (low_price <= close_price),
 
-    CHECK (period_end_utc = candle_open_utc + INTERVAL '1 day')
+    CHECK (
+    EXTRACT(EPOCH FROM (period_end_utc - candle_open_utc)) = 86400
+)
 );
 
 -- ============================================================
@@ -182,19 +183,22 @@ CREATE TABLE IF NOT EXISTS crypto_targets (
     CHECK (reference_price > 0),
 
     CHECK (
-        target_end_1d_utc =
-        prediction_time_utc + INTERVAL '1 day'
-    ),
+    EXTRACT(EPOCH FROM (
+        target_end_1d_utc - prediction_time_utc
+    )) = 86400
+),
 
     CHECK (
-        target_end_7d_utc =
-        prediction_time_utc + INTERVAL '7 days'
-    ),
+    EXTRACT(EPOCH FROM (
+        target_end_7d_utc - prediction_time_utc
+    )) = 604800
+),
 
     CHECK (
-        target_end_30d_utc =
-        prediction_time_utc + INTERVAL '30 days'
-    )
+    EXTRACT(EPOCH FROM (
+        target_end_30d_utc - prediction_time_utc
+    )) = 2592000
+)
 );
 
 -- ============================================================
