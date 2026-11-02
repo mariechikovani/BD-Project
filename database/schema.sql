@@ -207,38 +207,186 @@ CREATE TABLE IF NOT EXISTS crypto_targets (
 -- Full text remains in MongoDB
 -- ============================================================
 
+-- ============================================================
+-- 6. TEXT / EVENT REFERENCES
+-- Structured references to Jade's MongoDB documents.
+-- Full text remains in MongoDB.
+-- ============================================================
+
 CREATE TABLE IF NOT EXISTS text_event_references (
-    text_event_id BIGSERIAL PRIMARY KEY,
+    document_id VARCHAR(255) PRIMARY KEY,
 
-    mongo_document_id VARCHAR(100) NOT NULL UNIQUE,
+    period VARCHAR(50),
+    source_key VARCHAR(100) NOT NULL,
+    channel VARCHAR(50) NOT NULL,
 
-    dataset_version VARCHAR(50),
+    actor_id VARCHAR(100),
+    actor_name VARCHAR(200),
+    actor_type VARCHAR(100),
 
-    published_at_utc TIMESTAMPTZ NOT NULL,
+    doc_type VARCHAR(50) NOT NULL,
+    content_type VARCHAR(100),
+    language VARCHAR(20),
 
-    asset_id INTEGER
-        REFERENCES assets(asset_id),
+    published_at_utc TIMESTAMPTZ,
+    published_date DATE,
+    timestamp_precision VARCHAR(30),
 
-    actor VARCHAR(100),
-    source VARCHAR(100),
+    daily_boundary_utc DATE,
+    modelling_period VARCHAR(100),
 
-    relevance_status VARCHAR(50),
-    exclusion_reason TEXT,
+    url TEXT,
+    title TEXT,
 
-    sentiment_label VARCHAR(30),
-    sentiment_score DOUBLE PRECISION,
+    eligible BOOLEAN,
+    authorship VARCHAR(100),
+    post_type VARCHAR(100),
 
-    validated BOOLEAN NOT NULL DEFAULT FALSE,
+    event_group_id VARCHAR(255),
+    duplicate_of VARCHAR(255),
 
-    collection_complete BOOLEAN,
+    source_file VARCHAR(255) NOT NULL
+);
+
+
+-- ============================================================
+-- 7. TEXT DOCUMENT TARGETS
+-- One document may relate to multiple targets.
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS text_event_targets (
+    document_id VARCHAR(255) NOT NULL
+        REFERENCES text_event_references(document_id),
+
+    target VARCHAR(50) NOT NULL,
+    target_basis VARCHAR(255),
+    sentiment_in_scope BOOLEAN NOT NULL,
+
+    PRIMARY KEY (document_id, target)
+);
+
+
+-- ============================================================
+-- 8. TEXT SENTIMENT ANNOTATIONS
+-- Sentiment labels remain separate from document metadata.
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS text_sentiment_annotations (
+    annotation_id VARCHAR(100) PRIMARY KEY,
+
+    document_id VARCHAR(255) NOT NULL
+        REFERENCES text_event_references(document_id),
+
+    target VARCHAR(50) NOT NULL,
+
+    method_id VARCHAR(100),
+    method_version TEXT,
+    origin VARCHAR(50),
+
+    label VARCHAR(30),
+    status VARCHAR(50),
+    review_status VARCHAR(100),
+
+    annotated_at TIMESTAMPTZ,
 
     CHECK (
-        sentiment_label IS NULL
-        OR sentiment_label IN (
+        label IS NULL
+        OR label IN (
             'positive',
             'negative',
             'neutral',
             'unclear'
         )
     )
+);
+
+
+-- ============================================================
+-- 9. DAILY TEXT FEATURES
+-- News and official-source features from Jade's pipeline.
+-- One row per boundary × channel × actor type × target × group.
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS text_daily_features (
+    boundary_utc DATE NOT NULL,
+    modelling_period VARCHAR(100) NOT NULL,
+
+    channel VARCHAR(50) NOT NULL,
+    actor_type VARCHAR(50) NOT NULL,
+    target VARCHAR(50) NOT NULL,
+    content_group VARCHAR(100) NOT NULL,
+
+    coverage_status VARCHAR(100) NOT NULL,
+
+    n_documents INTEGER NOT NULL,
+    n_distinct_events INTEGER NOT NULL,
+
+    sentiment_denominator_scored INTEGER NOT NULL,
+
+    n_positive INTEGER NOT NULL,
+    n_negative INTEGER NOT NULL,
+    n_neutral INTEGER NOT NULL,
+    n_unclear INTEGER NOT NULL,
+
+    n_not_processed INTEGER NOT NULL,
+    n_failed_processing INTEGER NOT NULL,
+
+    share_positive DOUBLE PRECISION,
+    share_negative DOUBLE PRECISION,
+    net_tone DOUBLE PRECISION,
+
+    annotation_status VARCHAR(50),
+    timestamp_basis TEXT,
+    validation_status TEXT,
+
+    source_file VARCHAR(255) NOT NULL,
+
+    PRIMARY KEY (
+        boundary_utc,
+        channel,
+        actor_type,
+        target,
+        content_group
+    ),
+
+    CHECK (n_documents >= 0),
+    CHECK (n_distinct_events >= 0),
+    CHECK (sentiment_denominator_scored >= 0),
+    CHECK (n_positive >= 0),
+    CHECK (n_negative >= 0),
+    CHECK (n_neutral >= 0),
+    CHECK (n_unclear >= 0),
+    CHECK (n_not_processed >= 0),
+    CHECK (n_failed_processing >= 0)
+);
+
+
+-- ============================================================
+-- 10. DAILY SOCIAL FEATURES
+-- Daily Musk / Trump activity from Jade's pipeline.
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS text_daily_social (
+    boundary_utc DATE NOT NULL,
+    modelling_period VARCHAR(100) NOT NULL,
+
+    actor_id VARCHAR(100) NOT NULL,
+    coverage_status VARCHAR(100) NOT NULL,
+
+    n_posts_in_archive INTEGER NOT NULL,
+    n_explicit_crypto_posts INTEGER NOT NULL,
+    n_explicit_own_or_comment_text INTEGER NOT NULL,
+    n_explicit_pure_repost INTEGER NOT NULL,
+
+    source_file VARCHAR(255) NOT NULL,
+
+    PRIMARY KEY (
+        boundary_utc,
+        actor_id
+    ),
+
+    CHECK (n_posts_in_archive >= 0),
+    CHECK (n_explicit_crypto_posts >= 0),
+    CHECK (n_explicit_own_or_comment_text >= 0),
+    CHECK (n_explicit_pure_repost >= 0)
 );

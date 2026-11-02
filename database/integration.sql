@@ -424,3 +424,322 @@ FROM integrated_daily_dataset
 WHERE target_1d IS NULL
    OR target_7d IS NULL
    OR target_30d IS NULL;
+
+-- ============================================================
+-- SENTIMENT INTEGRATION
+-- ============================================================
+
+
+-- ============================================================
+-- 11. AGGREGATE DAILY TARGET-SPECIFIC TEXT FEATURES
+-- One row per boundary + BTC/ETH target
+-- ============================================================
+
+CREATE OR REPLACE VIEW text_daily_target_aggregated AS
+
+SELECT
+    boundary_utc,
+    modelling_period,
+    target,
+
+    SUM(n_documents) AS target_text_n_documents,
+
+    SUM(sentiment_denominator_scored)
+        AS target_text_n_scored,
+
+    SUM(n_positive)
+        AS target_text_n_positive,
+
+    SUM(n_negative)
+        AS target_text_n_negative,
+
+    SUM(n_neutral)
+        AS target_text_n_neutral,
+
+    SUM(n_unclear)
+        AS target_text_n_unclear,
+
+    SUM(n_not_processed)
+        AS target_text_n_not_processed,
+
+    SUM(n_failed_processing)
+        AS target_text_n_failed_processing,
+
+    CASE
+        WHEN SUM(sentiment_denominator_scored) > 0
+        THEN
+            SUM(n_positive)::DOUBLE PRECISION
+            / SUM(sentiment_denominator_scored)
+        ELSE NULL
+    END AS target_text_share_positive,
+
+    CASE
+        WHEN SUM(sentiment_denominator_scored) > 0
+        THEN
+            SUM(n_negative)::DOUBLE PRECISION
+            / SUM(sentiment_denominator_scored)
+        ELSE NULL
+    END AS target_text_share_negative,
+
+    CASE
+        WHEN SUM(sentiment_denominator_scored) > 0
+        THEN
+            (
+                SUM(n_positive) - SUM(n_negative)
+            )::DOUBLE PRECISION
+            / SUM(sentiment_denominator_scored)
+        ELSE NULL
+    END AS target_text_net_tone
+
+FROM text_daily_features
+
+WHERE target IN ('BTC', 'ETH')
+
+GROUP BY
+    boundary_utc,
+    modelling_period,
+    target;
+
+
+-- ============================================================
+-- 12. AGGREGATE CRYPTO-GENERAL DAILY TEXT FEATURES
+-- One market-wide sentiment row per prediction boundary
+-- ============================================================
+
+CREATE OR REPLACE VIEW text_daily_general_aggregated AS
+
+SELECT
+    boundary_utc,
+    modelling_period,
+
+    SUM(n_documents)
+        AS general_text_n_documents,
+
+    SUM(sentiment_denominator_scored)
+        AS general_text_n_scored,
+
+    SUM(n_positive)
+        AS general_text_n_positive,
+
+    SUM(n_negative)
+        AS general_text_n_negative,
+
+    SUM(n_neutral)
+        AS general_text_n_neutral,
+
+    SUM(n_unclear)
+        AS general_text_n_unclear,
+
+    SUM(n_not_processed)
+        AS general_text_n_not_processed,
+
+    SUM(n_failed_processing)
+        AS general_text_n_failed_processing,
+
+    CASE
+        WHEN SUM(sentiment_denominator_scored) > 0
+        THEN
+            SUM(n_positive)::DOUBLE PRECISION
+            / SUM(sentiment_denominator_scored)
+        ELSE NULL
+    END AS general_text_share_positive,
+
+    CASE
+        WHEN SUM(sentiment_denominator_scored) > 0
+        THEN
+            SUM(n_negative)::DOUBLE PRECISION
+            / SUM(sentiment_denominator_scored)
+        ELSE NULL
+    END AS general_text_share_negative,
+
+    CASE
+        WHEN SUM(sentiment_denominator_scored) > 0
+        THEN
+            (
+                SUM(n_positive) - SUM(n_negative)
+            )::DOUBLE PRECISION
+            / SUM(sentiment_denominator_scored)
+        ELSE NULL
+    END AS general_text_net_tone
+
+FROM text_daily_features
+
+WHERE target = 'crypto_general'
+
+GROUP BY
+    boundary_utc,
+    modelling_period;
+
+
+-- ============================================================
+-- 13. PIVOT DAILY SOCIAL FEATURES
+-- One row per prediction boundary
+-- ============================================================
+
+CREATE OR REPLACE VIEW text_daily_social_aggregated AS
+
+SELECT
+    boundary_utc,
+    modelling_period,
+
+    MAX(n_posts_in_archive)
+        FILTER (WHERE actor_id = 'elon_musk')
+        AS musk_n_posts_in_archive,
+
+    MAX(n_explicit_crypto_posts)
+        FILTER (WHERE actor_id = 'elon_musk')
+        AS musk_n_explicit_crypto_posts,
+
+    MAX(n_explicit_own_or_comment_text)
+        FILTER (WHERE actor_id = 'elon_musk')
+        AS musk_n_explicit_own_or_comment_text,
+
+    MAX(n_explicit_pure_repost)
+        FILTER (WHERE actor_id = 'elon_musk')
+        AS musk_n_explicit_pure_repost,
+
+    MAX(n_posts_in_archive)
+        FILTER (WHERE actor_id = 'donald_trump')
+        AS trump_n_posts_in_archive,
+
+    MAX(n_explicit_crypto_posts)
+        FILTER (WHERE actor_id = 'donald_trump')
+        AS trump_n_explicit_crypto_posts,
+
+    MAX(n_explicit_own_or_comment_text)
+        FILTER (WHERE actor_id = 'donald_trump')
+        AS trump_n_explicit_own_or_comment_text,
+
+    MAX(n_explicit_pure_repost)
+        FILTER (WHERE actor_id = 'donald_trump')
+        AS trump_n_explicit_pure_repost
+
+FROM text_daily_social
+
+GROUP BY
+    boundary_utc,
+    modelling_period;
+
+-- ============================================================
+-- 14. ADD SENTIMENT / TEXT FEATURES TO DAILY PREDICTORS
+-- Keeps one row per crypto asset + prediction boundary
+-- ============================================================
+
+CREATE OR REPLACE VIEW integrated_daily_predictors_with_text AS
+
+SELECT
+    p.*,
+
+    -- ========================================================
+    -- TEXT DATASET STATUS
+    -- ========================================================
+
+    COALESCE(
+        target_text.modelling_period,
+        general_text.modelling_period,
+        social.modelling_period
+    ) AS text_modelling_period,
+
+
+    -- ========================================================
+    -- BTC / ETH TARGET-SPECIFIC TEXT FEATURES
+    -- ========================================================
+
+    target_text.target_text_n_documents,
+    target_text.target_text_n_scored,
+    target_text.target_text_n_positive,
+    target_text.target_text_n_negative,
+    target_text.target_text_n_neutral,
+    target_text.target_text_n_unclear,
+    target_text.target_text_n_not_processed,
+    target_text.target_text_n_failed_processing,
+    target_text.target_text_share_positive,
+    target_text.target_text_share_negative,
+    target_text.target_text_net_tone,
+
+
+    -- ========================================================
+    -- GENERAL CRYPTO TEXT FEATURES
+    -- ========================================================
+
+    general_text.general_text_n_documents,
+    general_text.general_text_n_scored,
+    general_text.general_text_n_positive,
+    general_text.general_text_n_negative,
+    general_text.general_text_n_neutral,
+    general_text.general_text_n_unclear,
+    general_text.general_text_n_not_processed,
+    general_text.general_text_n_failed_processing,
+    general_text.general_text_share_positive,
+    general_text.general_text_share_negative,
+    general_text.general_text_net_tone,
+
+
+    -- ========================================================
+    -- ELON MUSK SOCIAL ACTIVITY
+    -- ========================================================
+
+    social.musk_n_posts_in_archive,
+    social.musk_n_explicit_crypto_posts,
+    social.musk_n_explicit_own_or_comment_text,
+    social.musk_n_explicit_pure_repost,
+
+
+    -- ========================================================
+    -- DONALD TRUMP SOCIAL ACTIVITY
+    -- ========================================================
+
+    social.trump_n_posts_in_archive,
+    social.trump_n_explicit_crypto_posts,
+    social.trump_n_explicit_own_or_comment_text,
+    social.trump_n_explicit_pure_repost
+
+FROM integrated_daily_predictors p
+
+LEFT JOIN text_daily_target_aggregated target_text
+    ON target_text.boundary_utc =
+        (p.prediction_time_utc AT TIME ZONE 'UTC')::date
+    AND target_text.target = p.crypto_asset
+
+LEFT JOIN text_daily_general_aggregated general_text
+    ON general_text.boundary_utc =
+        (p.prediction_time_utc AT TIME ZONE 'UTC')::date
+
+LEFT JOIN text_daily_social_aggregated social
+    ON social.boundary_utc =
+        (p.prediction_time_utc AT TIME ZONE 'UTC')::date;
+
+-- ============================================================
+-- 15. REBUILD FINAL INTEGRATED DATASET WITH TEXT FEATURES
+-- Predictors + sentiment/text + future outcomes
+-- ============================================================
+
+DROP VIEW IF EXISTS integrated_daily_dataset;
+
+CREATE VIEW integrated_daily_dataset AS
+
+SELECT
+    p.*,
+
+    -- ========================================================
+    -- FUTURE OUTCOMES / TARGETS
+    -- NOT PREDICTOR VARIABLES
+    -- ========================================================
+
+    ct.target_end_1d_utc,
+    ct.target_end_7d_utc,
+    ct.target_end_30d_utc,
+
+    ct.future_price_1d,
+    ct.future_price_7d,
+    ct.future_price_30d,
+
+    ct.target_1d,
+    ct.target_7d,
+    ct.target_30d
+
+FROM integrated_daily_predictors_with_text p
+
+JOIN crypto_targets ct
+    ON p.crypto_asset_id = ct.asset_id
+    AND p.prediction_time_utc = ct.prediction_time_utc;

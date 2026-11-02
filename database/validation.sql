@@ -66,3 +66,95 @@ JOIN assets a
     ON co.asset_id = a.asset_id
 ORDER BY a.symbol, ct.prediction_time_utc
 LIMIT 10;
+
+-- ============================================================
+-- SENTIMENT / TEXT PIPELINE VALIDATION
+-- ============================================================
+
+
+-- 1. TEXT TABLE ROW COUNTS
+SELECT 'text_event_references' AS table_name, COUNT(*) AS rows
+FROM text_event_references
+
+UNION ALL
+
+SELECT 'text_event_targets', COUNT(*)
+FROM text_event_targets
+
+UNION ALL
+
+SELECT 'text_sentiment_annotations', COUNT(*)
+FROM text_sentiment_annotations
+
+UNION ALL
+
+SELECT 'text_daily_features', COUNT(*)
+FROM text_daily_features
+
+UNION ALL
+
+SELECT 'text_daily_social', COUNT(*)
+FROM text_daily_social;
+
+
+-- 2. DAILY TEXT FEATURES BY MODELLING PERIOD
+SELECT
+    modelling_period,
+    COUNT(*) AS rows
+FROM text_daily_features
+GROUP BY modelling_period
+ORDER BY modelling_period;
+
+
+-- 3. DAILY SOCIAL FEATURES BY MODELLING PERIOD
+SELECT
+    modelling_period,
+    COUNT(*) AS rows
+FROM text_daily_social
+GROUP BY modelling_period
+ORDER BY modelling_period;
+
+
+-- 4. DAILY TEXT FEATURES BY TARGET
+SELECT
+    target,
+    COUNT(*) AS rows
+FROM text_daily_features
+GROUP BY target
+ORDER BY target;
+
+
+-- 5. CHECK DAILY TEXT DUPLICATES
+SELECT COUNT(*) AS duplicate_daily_text_keys
+FROM (
+    SELECT
+        boundary_utc,
+        channel,
+        actor_type,
+        target,
+        content_group,
+        COUNT(*) AS row_count
+    FROM text_daily_features
+    GROUP BY
+        boundary_utc,
+        channel,
+        actor_type,
+        target,
+        content_group
+    HAVING COUNT(*) > 1
+) duplicates;
+
+
+-- 6. CHECK DAILY SOCIAL DUPLICATES
+SELECT COUNT(*) AS duplicate_daily_social_keys
+FROM (
+    SELECT
+        boundary_utc,
+        actor_id,
+        COUNT(*) AS row_count
+    FROM text_daily_social
+    GROUP BY
+        boundary_utc,
+        actor_id
+    HAVING COUNT(*) > 1
+) duplicates;
