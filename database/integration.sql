@@ -400,3 +400,27 @@ FROM integrated_daily_predictors p
 JOIN crypto_targets ct
     ON p.crypto_asset_id = ct.asset_id
     AND p.prediction_time_utc = ct.prediction_time_utc;
+
+-- ============================================================
+-- 10. VALIDATE FINAL DATASET
+-- ============================================================
+
+SELECT
+    COUNT(*) AS final_dataset_rows
+FROM integrated_daily_dataset;
+
+
+SELECT
+    crypto_asset,
+    COUNT(*) AS rows_per_asset
+FROM integrated_daily_dataset
+GROUP BY crypto_asset
+ORDER BY crypto_asset;
+
+
+SELECT
+    COUNT(*) AS missing_target_rows
+FROM integrated_daily_dataset
+WHERE target_1d IS NULL
+   OR target_7d IS NULL
+   OR target_30d IS NULL;
