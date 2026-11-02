@@ -261,3 +261,17 @@ The final backup was restored into a separate test database and reproduced all 1
 Database setup, loading and restoration instructions are documented in:
 
 `database/README.md`
+
+## Diagrams
+
+### Architecture Diagram
+
+The architecture diagram shows how the text, equity and crypto pipelines connect to MongoDB, PostgreSQL and the final integrated daily dataset.
+
+![Project architecture](architecture_diagram.png)
+
+### Entity–Relationship Diagram
+
+The ER diagram shows the PostgreSQL tables, their fields and the relationships defined through the database schema.
+
+![PostgreSQL ER diagram](er_diagram.png)
