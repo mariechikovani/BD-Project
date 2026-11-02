@@ -78,7 +78,7 @@ Without `--priority-max 1` it also labels the 9,026 price-commentary pairs (abou
   - `data/processed/text/text-expansion-1.0/exports/daily_text_features_expansion.csv`: news and official, by channel × actor type × target.
   - `data/processed/text/text-pipeline-1.1.0/exports/daily_social_crypto_features.csv`: Musk/Trump.
   - `data/processed/text/text-pipeline-1.1.0/exports/daily_news_systematic.csv`: company news (context only).
-- **Handover for the integration teammate:** `data/output/handover/sentiment_handover.zip` (CSV tables + data dictionary; shared via the team drive, not in Git).
+- **Handover for the integration teammate:** `data/output/handover/sentiment_handover.zip` (CSV tables + data dictionary; in Git, about 5 MB).
 - **Human validation files (paused):** `data/review/`.
 
 **Daily rule:** boundary t counts text published in [t − 1 day, t). From
@@ -101,13 +101,13 @@ counted as neutral; see `n_not_processed` and `coverage_status`.
 
 ## 6. Handover to the integration teammate
 
-Send either one, via the team drive:
-- **CSV tables:** run `python src/run_text_pipeline.py handover-export`, then send `data/output/handover/sentiment_handover.zip` (about 5 MB). Contents:
+Everything needed for PostgreSQL is on `main`:
+- **CSV tables:** `data/output/handover/sentiment_handover.zip` (about 5 MB, SHA-256 `fdfa0ab5…`). Pull `main` and unzip it; no Python or MongoDB needed. Row counts are in `data/output/handover/counts.json`. To rebuild it after pipeline changes, run `python src/run_text_pipeline.py handover-export` and commit the new ZIP. Contents:
   - `text_daily_features.csv`: the main daily signal for news and official sources, by target.
   - `text_daily_social.csv`: Musk/Trump daily counts.
   - `text_documents.csv`, `text_document_targets.csv`, `text_sentiment_annotations.csv`: record-level detail.
   - `data_dictionary.csv`.
-- **The MongoDB backup** (section 5).
+- **Optional, via the team drive:** the MongoDB backup (section 5; 92 MB), only if she wants to browse the full database.
 
 **Join keys:**
 - `boundary_utc` matches the daily prediction date (00:00 UTC);
