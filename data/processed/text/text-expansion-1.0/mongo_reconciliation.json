@@ -1,0 +1,168 @@
+{
+  "checks": [
+    {
+      "check": "expansion_documents: bitcoin_core",
+      "expected": 30,
+      "actual": 30,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents: cftc_press_releases",
+      "expected": 379,
+      "actual": 379,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents: ethereum_foundation",
+      "expected": 81,
+      "actual": 81,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents: kraken_blog",
+      "expected": 282,
+      "actual": 282,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents: newsbtc",
+      "expected": 14918,
+      "actual": 14918,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents: sec_press_releases",
+      "expected": 471,
+      "actual": 471,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents: sec_speeches_statements",
+      "expected": 546,
+      "actual": 546,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents: vitalik_blog",
+      "expected": 41,
+      "actual": 41,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents: total",
+      "expected": 16748,
+      "actual": 16748,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents: titles identical to processed file",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents: documents with another processing_version",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents_holdout_2025: bitcoin_core",
+      "expected": 13,
+      "actual": 13,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents_holdout_2025: cftc_press_releases",
+      "expected": 139,
+      "actual": 139,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents_holdout_2025: ethereum_foundation",
+      "expected": 75,
+      "actual": 75,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents_holdout_2025: kraken_blog",
+      "expected": 378,
+      "actual": 378,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents_holdout_2025: newsbtc",
+      "expected": 13865,
+      "actual": 13865,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents_holdout_2025: sec_press_releases",
+      "expected": 146,
+      "actual": 146,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents_holdout_2025: sec_speeches_statements",
+      "expected": 216,
+      "actual": 216,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents_holdout_2025: vitalik_blog",
+      "expected": 23,
+      "actual": 23,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents_holdout_2025: total",
+      "expected": 14855,
+      "actual": 14855,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents_holdout_2025: titles identical to processed file",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "expansion_documents_holdout_2025: documents with another processing_version",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "completed expansion sentiment annotations -> MongoDB",
+      "expected": 7026,
+      "actual": 7026,
+      "ok": true
+    },
+    {
+      "check": "annotations with label outside allowed set",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "annotations pointing to unknown documents",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "annotations on 2025 documents (must be 0 before method freeze)",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "superseded earlier labels kept as history in MongoDB",
+      "expected": 30,
+      "actual": 30,
+      "ok": true
+    }
+  ],
+  "all_ok": true,
+  "verified_at_utc": "2026-11-02T16:40:37.553196+00:00"
+}

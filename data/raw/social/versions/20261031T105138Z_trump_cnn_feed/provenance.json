@@ -1,0 +1,16 @@
+{
+  "label": "trump_cnn_feed",
+  "url": "https://ix.cnn.io/data/truth-social/truth_archive.json",
+  "http_status": 200,
+  "response_headers": {
+    "Content-Length": "20992278",
+    "Last-Modified": "Sat, 31 Oct 2026 10:48:07 GMT",
+    "ETag": "\"e2767143d08356192636bb92e2e152e0-3\"",
+    "Content-Type": "application/json"
+  },
+  "retrieved_at_utc": "2026-10-31T10:51:38.539574Z",
+  "file": "truth_archive.json",
+  "bytes": 20992278,
+  "sha256": "fec4e62ae51f34fed3857c268157354f71ec44e78e13d27ad2c06e9eeb9f1e26",
+  "note": "Third-party copy as served at retrieval time. Server Last-Modified is the publisher's update time, not a publication time for any post."
+}

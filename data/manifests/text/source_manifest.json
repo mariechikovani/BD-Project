@@ -1,0 +1,111 @@
+{
+  "manifest_version": "1",
+  "processing_version": "text-pipeline-1.1.0",
+  "sources": [
+    {
+      "source_key": "musk_x",
+      "file": "data/input/social_musk_x_2023_2025.csv",
+      "format": "csv",
+      "bytes": 15650142,
+      "sha256": "da3adeaee70cc0a54523fcc78d00b0ad32e4a54a14c4007ee60cc270dadcf8cf",
+      "original_archive": "data/raw/social/elonmusk-all-tweets.csv",
+      "original_archive_sha256": "2742866d843ff8417ad150a88c948d07786c43878d77a70d224945611cc6d567",
+      "input_manifest_sha256": "da3adeaee70cc0a54523fcc78d00b0ad32e4a54a14c4007ee60cc270dadcf8cf",
+      "checksum_matches_input_manifest": true,
+      "collection": "third-party archive: github.com/cmj/elontweets",
+      "collection_url": "https://github.com/cmj/elontweets",
+      "platform": "X (formerly Twitter)",
+      "actor": "Elon Musk",
+      "retrieval_time_utc": null,
+      "retrieval_time_note": "Original download time not recorded; file modification time on the Mac is not treated as retrieval time.",
+      "coverage_claim": "Third-party archive as downloaded. Observed records only; not a verified complete history of the account.",
+      "records_total": 69909,
+      "unique_source_ids": 69909,
+      "duplicate_id_groups": 0,
+      "duplicate_id_group_types": {},
+      "timestamp_parse_failures": 0,
+      "earliest_published_utc": "2023-01-01T19:25:38Z",
+      "latest_published_utc": "2025-12-31T23:56:28Z",
+      "records_by_period": {
+        "development": 42016,
+        "holdout_2025": 27893
+      },
+      "fields_present": {
+        "Id": 69909,
+        "Date": 69909,
+        "Text": 69909,
+        "Replies": 69909,
+        "ReTweets": 69909,
+        "Likes": 69909,
+        "Views": 69909,
+        "Source": 69909,
+        "Birdwatch": 69909,
+        "Url": 69909
+      }
+    },
+    {
+      "source_key": "trump_truthsocial",
+      "file": "data/input/social_trump_truthsocial_2023_2025.csv",
+      "format": "csv",
+      "bytes": 9438344,
+      "sha256": "42d87e8d59726a8a34c5faa3edce9061351b53f4634535851581fb4d5fd2b38f",
+      "original_archive": "data/raw/social/truth_archive.json",
+      "original_archive_sha256": "97a45b0f6756729279a189e0eb606368b0e9c0beb20a5a52868241cf4f6555e3",
+      "input_manifest_sha256": "42d87e8d59726a8a34c5faa3edce9061351b53f4634535851581fb4d5fd2b38f",
+      "checksum_matches_input_manifest": true,
+      "collection": "third-party archive: github.com/stiles/trump-truth-social-archive",
+      "collection_url": "https://github.com/stiles/trump-truth-social-archive",
+      "platform": "Truth Social",
+      "actor": "Donald Trump",
+      "retrieval_time_utc": null,
+      "retrieval_time_note": "Original download time not recorded; file modification time on the Mac is not treated as retrieval time.",
+      "coverage_claim": "Third-party archive as downloaded. Observed records only; not a verified complete history of the account.",
+      "records_total": 25520,
+      "unique_source_ids": 25520,
+      "duplicate_id_groups": 0,
+      "duplicate_id_group_types": {},
+      "timestamp_parse_failures": 0,
+      "earliest_published_utc": "2023-01-01T00:41:16.967000Z",
+      "latest_published_utc": "2025-10-25T22:15:50.076000Z",
+      "records_by_period": {
+        "development": 20492,
+        "holdout_2025": 5028
+      },
+      "fields_present": {
+        "id": 25520,
+        "created_at": 25520,
+        "content": 25520,
+        "url": 25520,
+        "media": 25520,
+        "replies_count": 25520,
+        "reblogs_count": 25520,
+        "favourites_count": 25520
+      }
+    }
+  ],
+  "news_pilot": {
+    "source_key": "news_pilot",
+    "file": "sentiment_pilot/data/approved_labels.csv",
+    "format": "csv",
+    "bytes": 82024,
+    "sha256": "1079b76d03f75888a213ade0144e10da4643bdaa3afab42ef2c9b04d562f12e2",
+    "collection": "News pilot: company-headline observations (The Guardian, Ars Technica)",
+    "records_total": 177,
+    "unique_item_ids": 177,
+    "unique_articles": 176,
+    "unique_story_groups": 168,
+    "by_publisher": {
+      "Ars Technica": 96,
+      "The Guardian": 81
+    },
+    "by_ticker": {
+      "AAPL": 64,
+      "MSFT": 64,
+      "NVDA": 49
+    },
+    "earliest_publication_date": "2023-01-03",
+    "latest_publication_date": "2024-12-17",
+    "timestamp_precision": "date (no time of day or timezone in source)",
+    "coverage_claim": "Pilot sample drawn from a larger candidate pool that is not currently available; not a complete population of articles."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "backup_file": "data/backups/mongodb/20261031T160526Z/bd_text_pipeline.archive.gz",
+  "backup_sha256": "b596ce283861ced826bf5dc958326968d232c2fa3c7fceb758b53b2f040f382e",
+  "backup_bytes": 40644377,
+  "source_db": "bd_text_pipeline",
+  "restore_db": "bd_text_pipeline_restore_test",
+  "tested_at_utc": "20261031T160526Z",
+  "collections": [
+    {
+      "collection": "annotations",
+      "source_count": 190832,
+      "restored_count": 190832,
+      "content_identical": true,
+      "indexes_identical": true
+    },
+    {
+      "collection": "document_targets",
+      "source_count": 1252,
+      "restored_count": 1252,
+      "content_identical": true,
+      "indexes_identical": true
+    },
+    {
+      "collection": "documents",
+      "source_count": 64007,
+      "restored_count": 64007,
+      "content_identical": true,
+      "indexes_identical": true
+    },
+    {
+      "collection": "documents_holdout_2025",
+      "source_count": 34587,
+      "restored_count": 34587,
+      "content_identical": true,
+      "indexes_identical": true
+    },
+    {
+      "collection": "events",
+      "source_count": 0,
+      "restored_count": 0,
+      "content_identical": true,
+      "indexes_identical": true
+    },
+    {
+      "collection": "ingestion_runs",
+      "source_count": 6,
+      "restored_count": 6,
+      "content_identical": true,
+      "indexes_identical": true
+    },
+    {
+      "collection": "news_metadata_observations",
+      "source_count": 176,
+      "restored_count": 176,
+      "content_identical": true,
+      "indexes_identical": true
+    },
+    {
+      "collection": "source_manifests",
+      "source_count": 3,
+      "restored_count": 3,
+      "content_identical": true,
+      "indexes_identical": true
+    }
+  ],
+  "all_ok": true
+}

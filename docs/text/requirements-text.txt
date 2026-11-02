@@ -1,0 +1,11 @@
+# Text pipeline, conda env "bd-sentiment" (Python 3.12.15)
+pandas==2.2.3
+numpy==2.3.5
+scikit-learn==1.8.0
+joblib==1.5.3
+scipy==1.18.1
+pymongo==4.10.1
+vaderSentiment==3.3.2
+openpyxl==3.1.5
+mlx-lm==0.32.2      # local model (Apple Silicon)
+pytest==8.3.4

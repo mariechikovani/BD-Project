@@ -1,0 +1,120 @@
+{
+  "scope": "pipeline consistency only; says nothing about sentiment accuracy",
+  "checks": [
+    {
+      "check": "social posts outside their [t-1 day, t) interval",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "posts stamped exactly 00:00:00 UTC assigned to the same day's boundary",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "sum of daily n_posts_in_archive == development social posts",
+      "expected": 62508,
+      "actual": 62508,
+      "ok": true
+    },
+    {
+      "check": "explicit-crypto posts == own/comment-text + pure reposts",
+      "expected": 44,
+      "actual": 44,
+      "ok": true
+    },
+    {
+      "check": "explicit-crypto posts == own + repost polarity denominators + not processed + not annotated",
+      "expected": 44,
+      "actual": 44,
+      "ok": true
+    },
+    {
+      "check": "rows with polarity shares but zero denominator",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "one row per boundary x actor",
+      "expected": 1462,
+      "actual": 1462,
+      "ok": true
+    },
+    {
+      "check": "boundary 2025-01-01 rows marked for exclusion from development modelling",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "systematic daily file contains only the systematic population",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "pilot daily file contains only the pilot sample",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "sum of daily news n_articles (both files) == article-target links with exploratory timestamp",
+      "expected": 978,
+      "actual": 978,
+      "ok": true
+    },
+    {
+      "check": "company rows: scored + not processed + not annotated == articles",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "overlapping systematic/pilot article-company pairs",
+      "expected": 93,
+      "actual": 93,
+      "ok": true
+    },
+    {
+      "check": "overlap pairs linked to a pilot item_id",
+      "expected": 93,
+      "actual": 93,
+      "ok": true
+    },
+    {
+      "check": "overlap pairs whose systematic headline differs from the pilot headline",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "overlap pairs where the classifier label differs between pilot and systematic copy",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "check": "systematic dev observations flagged in training at pair level (sum of daily)",
+      "expected": 93,
+      "actual": 93,
+      "ok": true
+    },
+    {
+      "check": "INFO overlap pairs where classifier label == pilot AI-bulk label (perfect in-sample agreement; not proof of generalisation or necessarily of memorisation)",
+      "expected": null,
+      "actual": "93/93",
+      "ok": true
+    },
+    {
+      "check": "observations with a model label but no model checksum",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

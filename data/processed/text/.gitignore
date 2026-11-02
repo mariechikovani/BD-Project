@@ -1,0 +1,4 @@
+# Large rebuildable outputs (rebuild with: python src/run_text_pipeline.py documents)
+*.jsonl
+text-pipeline-*/exports/text_documents.csv
+text-expansion-1.0/exports/expansion_document_target_records.csv
