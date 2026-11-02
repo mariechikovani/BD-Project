@@ -1,0 +1,4 @@
+# Handover tables are shared via the team drive (regenerate: handover-export)
+*
+!.gitignore
+!counts.json

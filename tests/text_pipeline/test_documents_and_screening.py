@@ -49,7 +49,7 @@ def test_truth_media_only_and_parent_link(tmp_path):
     ]
     p = tmp_path / "synthetic_truth.json"
     p.write_text(json.dumps(recs))
-    src = dict(config.SOCIAL_SOURCES["trump_truthsocial"], path=p)
+    src = dict(config.SOCIAL_SOURCES["trump_truthsocial"], path=p, format="json")
     docs = {d["source_record_id"]: d for d in documents.build_social_documents("trump_truthsocial", src, entry())}
     assert docs["111"]["quality_flags"]["media_only"] and docs["111"]["text_original"] == ""
     assert docs["112"]["relationship"]["parent_document_id"] == "truthsocial:999"

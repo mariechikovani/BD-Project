@@ -17,6 +17,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 STEPS = {
+    "inputs": ("text_pipeline.inputs", "main"),
+    "handover-export": ("text_pipeline.handover_export", "main"),
     "manifest": ("text_pipeline.manifest", "main"),
     "documents": ("text_pipeline.documents", "main"),
     "screen-v1": ("text_pipeline.screening", "main"),
@@ -29,6 +31,12 @@ STEPS = {
     "sentiment": ("text_pipeline.sentiment", "main"),
     "review-sample": ("text_pipeline.review_sample", "main"),
     "evaluate": ("text_pipeline.evaluate_review", "main"),
+    "relevance-audit": ("text_pipeline.relevance_audit", "main"),
+    "collect": ("text_pipeline.collect_expansion", "main"),
+    "llm-bench": ("text_pipeline.llm_benchmark", "main"),
+    "llm-local": ("text_pipeline.llm_local_run", "main"),
+    "expansion-docs": ("text_pipeline.expansion_documents", "main"),
+    "expansion-out": ("text_pipeline.expansion_outputs", "main"),
     "llm": ("text_pipeline.llm_annotate", "main"),
     "mongo-load": ("text_pipeline.mongo_store", "main_load"),
     "mongo-verify": ("text_pipeline.mongo_store", "main_verify"),

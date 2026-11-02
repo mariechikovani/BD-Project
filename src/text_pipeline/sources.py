@@ -26,6 +26,12 @@ def read_records(source: dict) -> list[dict]:
     if source["format"] == "csv":
         with path.open(encoding="utf-8-sig", newline="") as f:
             rows = list(csv.DictReader(f))
+        for r in rows:                      # input CSVs keep JSON lists as text
+            if "media" in r and r["media"].startswith("["):
+                r["media"] = json.loads(r["media"])
+            for k in ("replies_count", "reblogs_count", "favourites_count"):   # integers in the original JSON
+                if k in r:
+                    r[k] = int(r[k]) if r[k].lstrip("-").isdigit() else (None if r[k] == "" else r[k])
     elif source["format"] == "json":
         rows = json.loads(path.read_bytes())
         if not isinstance(rows, list):

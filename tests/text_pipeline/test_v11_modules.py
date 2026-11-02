@@ -75,3 +75,17 @@ def test_evaluation_metrics_on_synthetic_labels():
     assert r["per_class"]["unclear"]["recall"] == 0
     assert sum(map(sum, r["confusion_matrix"]["rows_true_cols_pred"])) == 6
     assert ev.cohen_kappa(["a", "b", "a"], ["a", "b", "a"]) == 1.0
+
+
+def test_relevance_audit_rows_keep_actor_words_separate_and_have_no_sentiment():
+    from text_pipeline import relevance_audit as ra
+    d = dict(document_id="truthsocial:1", actor=dict(name="Synthetic"), source=dict(platform_name="X"),
+             timestamp=dict(published_at_utc="2024-01-01T00:00:00Z"), source_url="u",
+             relationship=dict(post_type="quote", authorship="quote_with_own_comment"),
+             text_original="own words", text_clean="own words", media=dict(status="none_listed", count=0),
+             quality_flags={}, source_versions=[dict(label="trumpstruth_rss", appended_context_type="quoted_post",
+                                                     appended_context_text="someone else's words")])
+    row = ra._row(d, dict(label="explicit_crypto_text", target_candidates=["BTC"]), "g1")
+    assert row["exact_archived_text"] == "own words"
+    assert row["archived_context_text_NOT_actor_words"] == "someone else's words"
+    assert not any("sentiment" in k.lower() for k in row)

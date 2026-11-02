@@ -32,7 +32,8 @@ SCREEN_V1_ORIGINAL_RUN = ROOT / "data/processed/social/screen_20261018T190530524
 # was first downloaded; a mismatch means a different file version, not corruption.
 SOCIAL_SOURCES = {
     "musk_x": dict(
-        path=RAW_SOCIAL / "elonmusk-all-tweets.csv",
+        path=ROOT / "data/input/social_musk_x_2023_2025.csv",
+        original_archive="data/raw/social/elonmusk-all-tweets.csv",
         format="csv",
         platform="x",
         platform_name="X (formerly Twitter)",
@@ -45,8 +46,9 @@ SOCIAL_SOURCES = {
         recorded_sha256="2742866d843ff8417ad150a88c948d07786c43878d77a70d224945611cc6d567",
     ),
     "trump_truthsocial": dict(
-        path=RAW_SOCIAL / "truth_archive.json",
-        format="json",
+        path=ROOT / "data/input/social_trump_truthsocial_2023_2025.csv",
+        original_archive="data/raw/social/truth_archive.json",
+        format="csv",
         platform="truthsocial",
         platform_name="Truth Social",
         actor_id="donald_trump",
@@ -69,7 +71,9 @@ def output_dir(version: str = PROCESSING_VERSION) -> Path:
 ARCHIVE_VERSIONS = {
     "trump_truthsocial": dict(
         label="trump_cnn_feed",
-        glob="data/raw/social/versions/*_trump_cnn_feed/truth_archive.json",
+        path="data/input/social_trump_truthsocial_cnn_copy_2025.csv",
+        original_sha256="fec4e62ae51f34fed3857c268157354f71ec44e78e13d27ad2c06e9eeb9f1e26",
+        retrieved_at_utc="2026-10-31T10:51:38.539574Z",
         url="https://ix.cnn.io/data/truth-social/truth_archive.json",
         documented_by="https://github.com/stiles/trump-truth-social-archive (README names this CNN feed)",
         licence_note=("Repository licensed CC0-1.0, 'for archival and research purposes'. "

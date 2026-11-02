@@ -3,12 +3,12 @@
   "schema_version": "text-schema-1.0",
   "inputs": {
     "musk_x": {
-      "file": "data/raw/social/elonmusk-all-tweets.csv",
-      "sha256": "2742866d843ff8417ad150a88c948d07786c43878d77a70d224945611cc6d567"
+      "file": "data/input/social_musk_x_2023_2025.csv",
+      "sha256": "da3adeaee70cc0a54523fcc78d00b0ad32e4a54a14c4007ee60cc270dadcf8cf"
     },
     "trump_truthsocial": {
-      "file": "data/raw/social/truth_archive.json",
-      "sha256": "97a45b0f6756729279a189e0eb606368b0e9c0beb20a5a52868241cf4f6555e3"
+      "file": "data/input/social_trump_truthsocial_2023_2025.csv",
+      "sha256": "42d87e8d59726a8a34c5faa3edce9061351b53f4634535851581fb4d5fd2b38f"
     },
     "news_pilot": {
       "file": "sentiment_pilot/data/approved_labels.csv",
@@ -29,7 +29,7 @@
       "trump_truthsocial": 6229,
       "musk_x": 27893
     },
-    "social_records_outside_study_not_standardised": 42591,
+    "social_records_outside_study_not_standardised": 0,
     "document_targets": 1252,
     "annotations": 127158,
     "annotations_by_method": {
@@ -52,8 +52,8 @@
       "excluded_date_conflict": 1
     },
     "archive_version_merge": {
-      "file": "data/raw/social/versions/20261031T105138Z_trump_cnn_feed/truth_archive.json",
-      "sha256": "fec4e62ae51f34fed3857c268157354f71ec44e78e13d27ad2c06e9eeb9f1e26",
+      "file": "data/input/social_trump_truthsocial_cnn_copy_2025.csv",
+      "sha256": "f530837905f6295e3e5e55761c4b6195b2a775f92f7a2c854676978dc3415201",
       "retrieved_at_utc": "2026-10-31T10:51:38.539574Z",
       "added_from_newer_version": 1201,
       "shared_ids": 5028,
@@ -65,7 +65,7 @@
       "news_guardian_api|not_collected": 1
     },
     "trumpstruth_versions": {
-      "run": "20261031T111027Z",
+      "run": "trumpstruth-rss-20261031T111027Z",
       "authorship|own_text": 15596,
       "appended|None": 15599,
       "authorship|repost_of_other_account": 4030,
@@ -77,10 +77,10 @@
   },
   "files": {
     "annotations.jsonl": "d0ac8eb08bdd05af1f38c9454c1996165a64d5dcc2c5a18fb1274ec9e96b3712",
-    "annotations_model.jsonl": "231dbde9bb69753d3418cd0d32448034726057a0719859107930618d05a398ce",
+    "annotations_model.jsonl": "c01d6cfb507d49439f9d703914d19a5e14a8f99bf24ba8a4ca73d6b3d5f23d3f",
     "document_targets.jsonl": "fd149f3c61ca624529b7f1039c91fa10914fb4783343e56520816859bdffa750",
-    "documents_development.jsonl": "cf1275826b1702b07fe765500e833633cb3321a8e39782d5fa84ebf70594894f",
-    "documents_holdout_2025.jsonl": "322ca515eea25f5ffca52da3348e4f865880d6d7d09cb4af408afc1a61ffc5c8",
+    "documents_development.jsonl": "8e8a53a518217956d739ac2e3e7cbf61b9b0e9ed4bc0f5f9a0fc5bdb591b5318",
+    "documents_holdout_2025.jsonl": "efa944e575c562adb703d4edca61a46eb320d5b61886a300c6440b6081026240",
     "sentiment_provisional_superseded.jsonl": "c1beef153c8d3c5e00b9a1654058e1bb7ced2411fbd7325ee589568b37c0e5f6"
   }
 }

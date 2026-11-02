@@ -2,7 +2,7 @@
   "per_collection": [
     {
       "collection": "annotations",
-      "records": 190832,
+      "records": 197888,
       "what_a_record_is": "Relevance/sentiment decisions with origin, method and review status."
     },
     {
@@ -26,8 +26,18 @@
       "what_a_record_is": "Underlying public statements/announcements (none created yet)."
     },
     {
+      "collection": "expansion_documents",
+      "records": 16748,
+      "what_a_record_is": ""
+    },
+    {
+      "collection": "expansion_documents_holdout_2025",
+      "records": 14855,
+      "what_a_record_is": ""
+    },
+    {
       "collection": "ingestion_runs",
-      "records": 6,
+      "records": 12,
       "what_a_record_is": "Log of every load: inputs, counts, outcome, failures."
     },
     {
@@ -37,12 +47,12 @@
     },
     {
       "collection": "source_manifests",
-      "records": 3,
+      "records": 5,
       "what_a_record_is": "One record per archive file version (keyed by checksum)."
     }
   ],
   "unique_social_posts_dev_plus_2025": 96630,
-  "verified_at_utc": "2026-10-31T16:05:26.086250+00:00",
+  "verified_at_utc": "2026-11-02T16:40:28.810337+00:00",
   "database": "bd_text_pipeline",
   "processing_version": "text-pipeline-1.1.0",
   "checks": [

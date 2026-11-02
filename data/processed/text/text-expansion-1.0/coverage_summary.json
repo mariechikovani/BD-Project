@@ -1,0 +1,77 @@
+{
+  "processing_version": "text-expansion-1.0",
+  "rules_version": "expansion-rules-1.0",
+  "collected_records": 31603,
+  "duplicate_downloads_removed": 0,
+  "outside_2023_2025": 0,
+  "development": {
+    "documents": 16748,
+    "eligible": 13453,
+    "by_source": {
+      "bitcoin_core": 30,
+      "cftc_press_releases": 379,
+      "ethereum_foundation": 81,
+      "kraken_blog": 282,
+      "newsbtc": 14918,
+      "sec_press_releases": 471,
+      "sec_speeches_statements": 546,
+      "vitalik_blog": 41
+    },
+    "eligible_by_source": {
+      "bitcoin_core": 30,
+      "cftc_press_releases": 92,
+      "ethereum_foundation": 81,
+      "kraken_blog": 281,
+      "newsbtc": 12798,
+      "sec_press_releases": 71,
+      "sec_speeches_statements": 59,
+      "vitalik_blog": 41
+    },
+    "ineligible_reasons": {
+      "no_crypto_term": 1287,
+      "sponsored_or_press_release": 2098
+    },
+    "eligible_by_content_type": {
+      "news_or_statement": 6189,
+      "market_price_commentary": 7264
+    },
+    "eligible_by_precision": {
+      "date": 244,
+      "second": 13209
+    },
+    "eligible_document_target_pairs": 27591,
+    "eligible_targets": {
+      "BTC": 9547,
+      "crypto_general": 682,
+      "ETH": 5796,
+      "other_crypto_asset": 8823,
+      "NFT_COLLECTIBLES": 720,
+      "DOGE_COIN": 2023
+    },
+    "target_basis": {
+      "named_in_headline_or_lede": 13147,
+      "publisher_scope_not_named": 92,
+      "crypto_mentioned_in_body_only": 214
+    },
+    "duplicates_flagged": 15
+  },
+  "holdout_2025": {
+    "documents": 14855,
+    "eligible": 12869,
+    "by_source": {
+      "bitcoin_core": 13,
+      "cftc_press_releases": 139,
+      "ethereum_foundation": 75,
+      "kraken_blog": 378,
+      "newsbtc": 13865,
+      "sec_press_releases": 146,
+      "sec_speeches_statements": 216,
+      "vitalik_blog": 23
+    }
+  },
+  "event_grouping": {
+    "explicit_link_members": 71,
+    "title_similarity_members": 0,
+    "groups": 37
+  }
+}

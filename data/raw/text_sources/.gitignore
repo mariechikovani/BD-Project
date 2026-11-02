@@ -1,0 +1,5 @@
+# Raw collected source responses stay local (publisher content); logs are kept
+*
+!.gitignore
+!*/
+!**/fetch_log.jsonl

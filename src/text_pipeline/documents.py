@@ -109,6 +109,8 @@ def build_social_documents(source_key: str, src: dict, manifest_entry: dict):
         else:
             rel = relationship_truth(text or "")
             items = rec.get("media") or []
+            if isinstance(items, str):          # input CSV stores the media list as JSON text
+                items = json.loads(items or "[]")
             media = dict(status="present" if items else "none_listed", count=len(items))
             engagement = dict(replies=parse_count(rec.get("replies_count")),
                               reposts=parse_count(rec.get("reblogs_count")),
@@ -279,7 +281,7 @@ def attach_news_metadata(news_docs):
     added only when the page date agrees with the pilot date and the URL belongs to
     the listed publisher. Neither condition verifies the original wording.
     """
-    path = config.PROCESSED_TEXT / "news_metadata" / config.NEWS_METADATA_RUN / "news_page_metadata.csv"
+    path = config.ROOT / "data/input/news_pilot_page_metadata.csv"
     with path.open(encoding="utf-8", newline="") as f:
         meta = {r["article_id"]: r for r in csv.DictReader(f)}
     hosts = {"Ars Technica": "arstechnica.com", "The Guardian": "www.theguardian.com"}
@@ -335,15 +337,12 @@ def attach_news_metadata(news_docs):
 def merge_archive_versions(hold_docs, original_ids):
     """Merge the approved newer Trump copy into the 2025 holdout by post ID."""
     spec = config.ARCHIVE_VERSIONS["trump_truthsocial"]
-    files = sorted(config.ROOT.glob(spec["glob"]))
-    if not files:
+    path = config.ROOT / spec["path"]
+    if not path.exists():
         return dict(status="no_version_file_found")
-    path = files[-1]
-    prov = json.loads((path.parent / "provenance.json").read_text())
+    prov = dict(retrieved_at_utc=spec["retrieved_at_utc"], sha256=spec["original_sha256"])
     sha, _ = sources.sha256_file(path)
-    if sha != prov["sha256"]:
-        raise SystemExit(f"{path} does not match its provenance checksum")
-    src = dict(config.SOCIAL_SOURCES["trump_truthsocial"], path=path,
+    src = dict(config.SOCIAL_SOURCES["trump_truthsocial"], path=path, format="csv",
                collection=config.SOCIAL_SOURCES["trump_truthsocial"]["collection"] + " (CNN-hosted copy)",
                collection_url=spec["url"])
     entry = dict(file=str(path.relative_to(config.ROOT)), sha256=sha,
@@ -376,7 +375,7 @@ def merge_archive_versions(hold_docs, original_ids):
 
 EXPANDED_NEWS = {
     "news_ars_sitemap": dict(
-        path="data/processed/text/news_collection/ars_technica/ars-sitemap-1.0/articles.jsonl",
+        path="data/input/news_ars_technica_2023_2025.csv",
         publisher="Ars Technica", collection="Ars Technica sitemap census, URL pre-selection v1.0",
         collection_version="ars-sitemap-1.0", id_field="wp_post_id"),
     "news_guardian_api": dict(
@@ -384,6 +383,11 @@ EXPANDED_NEWS = {
         publisher="The Guardian", collection="Guardian Open Platform search, queries v1.0",
         collection_version="guardian-api-1.0", id_field="guardian_id"),
 }
+# Fields that were empty strings (not missing) in the original records.
+KEEP_EMPTY_STRING = {"company_in_headline", "company_in_body_only", "crypto_terms_headline",
+                     "crypto_terms_description", "slug_company_terms"}
+KEEP_STRING_BOOL = {"slug_crypto_term"}          # stored as text in the original records
+INT_FIELDS = {"body_chars"}
 NEWS_RULE = dict(method_id="news_headline_eligibility", method_version="1.0",
                  annotator="src/text_pipeline/news_ars.py:classify")
 
@@ -399,8 +403,16 @@ def build_expanded_news(pilot_docs):
             continue
         sha, _ = sources.sha256_file(path)
         seen = set()
-        for line in path.open(encoding="utf-8"):
-            r = json.loads(line)
+        with path.open(encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        for r in rows:
+            for k, v in list(r.items()):          # CSV stores booleans/empties as text
+                if k in INT_FIELDS and v.isdigit():
+                    r[k] = int(v)
+                elif v in ("True", "False") and k not in KEEP_STRING_BOOL:
+                    r[k] = v == "True"
+                elif v == "" and k not in KEEP_EMPTY_STRING:
+                    r[k] = None
             if r.get("redirected_off_site"):
                 stats[f"{key}|skipped_redirected_off_site"] += 1
                 continue
@@ -497,17 +509,18 @@ def attach_crosscheck_versions(dev_docs):
     is kept separately as `appended_context_text` and is never attributed to the
     actor. 'removed' and 'post_type' are values SUPPLIED by trumpstruth.org.
     """
-    from . import crosscheck_trumpstruth as cc
-    runs = sorted(p for p in cc.BASE.glob("*/") if p.is_dir())
-    if not runs:
-        return dict(status="no_crosscheck_run")
-    run = runs[-1]
-    retrieved = {}
-    for line in (run / "fetch_log.jsonl").open():
-        e = json.loads(line)
-        if e.get("file"):
-            retrieved[e["file"]] = e["retrieved_at_utc"]
-    tt = cc.parse_run(run)
+    from . import inputs
+    if not inputs.path("trumpstruth").exists():
+        return dict(status="no_crosscheck_input")
+    tt, retrieved = {}, {}
+    for r in inputs.read("trumpstruth"):
+        tt[r["original_id"]] = dict(text=r["text"], post_type=r["post_type"], removed=r["removed"],
+                                    trumpstruth_url=r["trumpstruth_url"], source_file=r["source_file"],
+                                    published_at_utc=timeutils.parse_iso_utc(r["published_at_utc"])["published_at_utc"])
+        retrieved[r["source_file"]] = r["retrieved_at_utc"]
+
+    class run:                                   # provenance label for the stored versions
+        name = "trumpstruth-rss-20261031T111027Z"
     stats = Counter()
     for d in dev_docs:
         if d["source"]["source_key"] != "trump_truthsocial":

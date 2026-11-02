@@ -1,0 +1,73 @@
+{
+  "purpose": "Diagnose relevance coverage before any new collection. Relevance only; no sentiment.",
+  "processing_version": "text-pipeline-1.1.0",
+  "relevance_method": "crypto_relevance_routing 2.1",
+  "populations": {
+    "development_social_posts": 62508,
+    "explicit_crypto": 44,
+    "unresolved_cue": 152,
+    "no_cue": 62312,
+    "by_actor_year_no_cue": {
+      "donald_trump|2023": 9892,
+      "donald_trump|2024": 10549,
+      "elon_musk|2023": 13114,
+      "elon_musk|2024": 28757
+    }
+  },
+  "excluded_sample": {
+    "seed": 20261102,
+    "per_stratum": 50,
+    "design": {
+      "donald_trump|2023": {
+        "N_h": 9892,
+        "n_h": 50,
+        "inclusion_probability": 0.005054589567327133,
+        "weight": 197.84
+      },
+      "donald_trump|2024": {
+        "N_h": 10549,
+        "n_h": 50,
+        "inclusion_probability": 0.004739785761683572,
+        "weight": 210.98
+      },
+      "elon_musk|2023": {
+        "N_h": 13114,
+        "n_h": 50,
+        "inclusion_probability": 0.003812719231355803,
+        "weight": 262.28
+      },
+      "elon_musk|2024": {
+        "N_h": 28757,
+        "n_h": 50,
+        "inclusion_probability": 0.0017387070974023717,
+        "weight": 575.14
+      }
+    },
+    "note": "Simple random sample within each actor x year stratum. Weighted estimates use weight = N_h / n_h. A small audit cannot establish high recall: with 0 hits in 50 posts the 95% upper bound for that stratum's miss rate is about 6%."
+  },
+  "related_events": {
+    "explicit_posts": 44,
+    "distinct_related_groups": 39
+  },
+  "files": {
+    "A_explicit_crypto_44": {
+      "rows": 44,
+      "csv_sha256": "0b21adf5d8b0e70ab1c437e63d30e921664b0b85eea4f541c20ace2af8e43a30"
+    },
+    "B_unresolved_cue_152": {
+      "rows": 152,
+      "csv_sha256": "b3e61b07bcb2d77b35f9b93f412f9febb2e47fc3b3bfaac30e005981ed5080a3"
+    },
+    "C_excluded_sample": {
+      "rows": 200,
+      "csv_sha256": "0528d01f8445898f207f007ad6970022b29bd65df00a9ece3d78a8fb957edcff"
+    }
+  },
+  "review_columns": [
+    "R_crypto_related (yes/no/unclear)",
+    "R_target (BTC/ETH/DOGE_COIN/NFT_COLLECTIBLES/crypto_general/other_crypto_asset/not_crypto/unclear)",
+    "R_needs_missing_context (yes/no)",
+    "R_reviewer",
+    "R_notes"
+  ]
+}

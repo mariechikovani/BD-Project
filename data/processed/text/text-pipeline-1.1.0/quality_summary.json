@@ -59,6 +59,7 @@
       "not_collected": 1323
     },
     "flags": {
+      "body_missing": 1323,
       "syndication_note": 2
     },
     "with_clean_steps": {},
@@ -73,7 +74,9 @@
     "media_status": {
       "not_collected": 465
     },
-    "flags": {},
+    "flags": {
+      "body_missing": 465
+    },
     "with_clean_steps": {},
     "in_exact_text_group": 0,
     "archive_duplicate_rows": 0

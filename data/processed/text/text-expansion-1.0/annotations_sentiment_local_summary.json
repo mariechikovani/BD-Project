@@ -1,0 +1,46 @@
+{
+  "written_at_utc": "2026-11-02T16:39:46.792607+00:00",
+  "method_version": "mlx-community/Phi-3.5-mini-instruct-4bit@7b2052fd882f|crypto-target-rubric-2.1-labelscore|argmax-first-token",
+  "annotations": 16052,
+  "by_status": {
+    "not_processed": 9026,
+    "ok": 7026
+  },
+  "by_label_ok": {
+    "neutral": 2141,
+    "positive": 2947,
+    "negative": 1864,
+    "unclear": 74
+  },
+  "by_population_status_label": {
+    "bitcoin_core|ok|negative": 17,
+    "bitcoin_core|ok|positive": 13,
+    "cftc_press_releases|ok|negative": 51,
+    "cftc_press_releases|ok|neutral": 39,
+    "cftc_press_releases|ok|positive": 2,
+    "ethereum_foundation|ok|neutral": 3,
+    "ethereum_foundation|ok|positive": 77,
+    "ethereum_foundation|ok|unclear": 1,
+    "kraken_blog|ok|negative": 3,
+    "kraken_blog|ok|neutral": 29,
+    "kraken_blog|ok|positive": 186,
+    "musk_x|ok|negative": 3,
+    "musk_x|ok|neutral": 5,
+    "musk_x|ok|positive": 1,
+    "newsbtc|not_processed|None": 9026,
+    "newsbtc|ok|negative": 1711,
+    "newsbtc|ok|neutral": 1984,
+    "newsbtc|ok|positive": 2648,
+    "newsbtc|ok|unclear": 72,
+    "sec_press_releases|ok|negative": 58,
+    "sec_press_releases|ok|neutral": 9,
+    "sec_speeches_statements|ok|negative": 21,
+    "sec_speeches_statements|ok|neutral": 34,
+    "trump_truthsocial|ok|neutral": 1,
+    "trump_truthsocial|ok|positive": 17,
+    "vitalik_blog|ok|neutral": 37,
+    "vitalik_blog|ok|positive": 3,
+    "vitalik_blog|ok|unclear": 1
+  },
+  "statement": "Automated provisional labels (local model, label scoring). Not independently validated; no accuracy is claimed. Uncalibrated scores are not confidence."
+}

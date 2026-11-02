@@ -20,6 +20,14 @@ def _month_range(first: str, last: str):
         y, m = (y + 1, 1) if m == 12 else (y, m + 1)
 
 
+def _input_sha(name):
+    p = config.ROOT / "data/input/input_manifest.csv"
+    for r in csv.DictReader(p.open(encoding="utf-8")):
+        if r["file"] == name:
+            return r["sha256"]
+    return None
+
+
 def build_social_manifest(source_key: str, src: dict) -> tuple[dict, list, list]:
     sha, size = sources.sha256_file(src["path"])
     rows = sources.read_records(src)
@@ -74,8 +82,10 @@ def build_social_manifest(source_key: str, src: dict) -> tuple[dict, list, list]
         format=src["format"],
         bytes=size,
         sha256=sha,
-        recorded_sha256=src["recorded_sha256"],
-        checksum_matches_recorded=sha == src["recorded_sha256"],
+        original_archive=src.get("original_archive"),
+        original_archive_sha256=src["recorded_sha256"],
+        input_manifest_sha256=_input_sha(src["path"].name),
+        checksum_matches_input_manifest=sha == _input_sha(src["path"].name),
         collection=src["collection"],
         collection_url=src["collection_url"],
         platform=src["platform_name"],
@@ -150,5 +160,5 @@ def _write_csv(path, rows):
 def main(argv=None):
     m = write_manifest()
     for e in m["sources"]:
-        print(e["source_key"], e["records_total"], "checksum ok" if e["checksum_matches_recorded"]
+        print(e["source_key"], e["records_total"], "checksum ok" if e["checksum_matches_input_manifest"]
               else "CHECKSUM DIFFERS", e["records_by_period"], "dup groups", e["duplicate_id_group_types"])

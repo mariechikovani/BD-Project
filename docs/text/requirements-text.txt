@@ -1,17 +1,11 @@
-# Exact versions used for the text pipeline (conda env "bd-sentiment", Python 3.12.15),
-# checked 2026-10-31. Install with:
-#   python -m pip install -r docs/text/requirements-text.txt
-pandas==2.2.3          # sentiment_pilot training/prediction
+# Text pipeline, conda env "bd-sentiment" (Python 3.12.15)
+pandas==2.2.3
 numpy==2.3.5
-scikit-learn==1.8.0    # must match the version that saved the baseline model
+scikit-learn==1.8.0
 joblib==1.5.3
-scipy==1.18.1          # exact confidence bounds for the Ars miss audit
-pymongo==4.10.1        # MongoDB load / verify / backup
-vaderSentiment==3.3.2  # social overall-text polarity (version is checked at run time)
-openpyxl==3.1.5        # calibration / review workbooks
-pytest==8.3.4          # tests
-# Not needed for the midterm: anthropic (only for the unused llm_annotate.py).
-#
-# External tools (Homebrew on Jade's Mac):
-#   MongoDB Community Server 8.0.20 (mongod)
-#   MongoDB Database Tools 100.14.1 (mongodump, mongorestore)
+scipy==1.18.1
+pymongo==4.10.1
+vaderSentiment==3.3.2
+openpyxl==3.1.5
+mlx-lm==0.32.2      # local model (Apple Silicon)
+pytest==8.3.4
