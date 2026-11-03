@@ -35,7 +35,7 @@ on first use. The pilot model file `sentiment_pilot/artifacts/sentiment_baseline
 | `news_pilot_page_metadata.csv` | Publication metadata for the 176 pilot headlines | 176 |
 | `official_documents_2023_2025.csv` | SEC, CFTC, Kraken, Ethereum Foundation, Vitalik Buterin, Bitcoin Core | 2,820 |
 | `input_manifest.csv` | Rows, SHA-256 and origin of every input file | – |
-| `sentiment_pilot/data/approved_labels.csv` | 177 company-headline pilot labels (AI-drafted, bulk-approved) | 177 |
+| `sentiment_pilot/data/approved_labels.csv` | 177 company-headline pilot labels: the team hand-labelled a sample first, then AI drafts for all 177 were approved by Jade (see `sentiment_pilot/README.md`) | 177 |
 
 Check the inputs are unchanged: `python src/run_text_pipeline.py inputs check`.
 Raw downloads (archives and pages) are not in Git; `collect_expansion.py`,
