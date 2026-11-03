@@ -226,3 +226,5 @@ data/market/*
 
 # Optional: common large data formats
 *.parquet
+
+.vscode/
