@@ -1,47 +1,53 @@
-# Company-headline sentiment pilot
+# Sentiment pilot (company headlines)
 
-A small labelled set of company news headlines (Apple, Microsoft, NVIDIA) used to
-train the first sentiment classifier: TF-IDF features with logistic regression.
-The text pipeline still uses this classifier for company news only. Crypto
-sentiment comes from the local language model (see `docs/text/README.md`).
+This is my first sentiment model. It labels news headlines about Apple,
+Microsoft and NVIDIA as positive, negative, neutral or unclear, using TF-IDF
+and logistic regression. The text pipeline now only uses it for company news;
+crypto sentiment comes from the local model (see `docs/text/README.md`).
 
-## How the labels were made
+## Labels
 
-1. **Team hand-labelling.** Each team member labelled a sample of the pilot
-   headlines by hand as positive, negative, neutral or unclear, and the team
-   compared the results. The team's labels agreed, so the team decided that
-   AI-drafted labels could be used for the full pilot.
-2. **AI drafts, approved by Jade.** An AI model then drafted a label, a
-   confidence and a short reason for all 177 article–company pairs. Jade
-   reviewed and approved them in bulk on 2026-10-15; no draft was changed.
+1. Each of us labelled a sample of the headlines by hand. Our labels agreed.
+2. An AI model then labelled all 177 headline–company pairs, and I approved
+   them on 2026-10-15.
 
-`data/approved_labels.csv` records step 2 for every row: `ai_label`,
-`ai_confidence`, `ai_reason`, `accepted_label`, `approval_method` ("AI-generated;
-accepted in bulk by user in chat; not independent annotation"), `approved_by`
-and `approval_date`. The team's hand labels from step 1 are not stored in this
-repository.
+The labels are in `data/approved_labels.csv`. Our hand labels from step 1 are
+not in the repo.
 
-## What the scores mean
+## Run
 
-| Run | Accuracy | Macro-F1 |
+Use the `bd-sentiment` environment (see `docs/text/README.md`).
+
+```bash
+# train and cross-validate (writes to a new folder, so the saved model is kept)
+python sentiment_pilot/train.py --output sentiment_pilot/artifacts/new_run
+python sentiment_pilot/train_masked.py --output sentiment_pilot/artifacts_masked/new_run
+
+# label one headline with the saved model (from the team drive)
+python sentiment_pilot/predict.py --target AAPL --preprocessing original \
+  --headline "Apple beats earnings expectations"
+```
+
+`--target` is `AAPL`, `MSFT` or `NVDA`. The masked version hides company names,
+to check the model is not just learning them.
+
+## Results
+
+| Model | Accuracy | Macro-F1 |
 | --- | ---: | ---: |
-| TF-IDF + logistic regression (`baseline_results/`) | 0.469 | 0.392 |
-| Same, company names masked (`masked_results/`) | 0.475 | 0.372 |
-| Always predict the most common label | 0.418 | 0.147 |
+| TF-IDF + logistic regression | 0.469 | 0.392 |
+| Same, company names masked | 0.475 | 0.372 |
+| Always guess the most common label | 0.418 | 0.147 |
 
-Five-fold cross-validation, grouped by story so that shared articles stay
-together. The scores measure agreement with the approved AI labels. The
-hand-labelling in step 1 checked that those labels were reasonable, but it is
-not a separate test set, so these are not independent accuracy estimates. A
-blind human-labelled test set is still needed before claiming general
-performance.
+Five-fold cross-validation, grouped by story. These scores show agreement with
+the approved labels, not accuracy against an independent test set.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `data/approved_labels.csv` | 177 approved labels with the AI draft, reason and approval record |
-| `train.py`, `train_masked.py` | Train and cross-validate the classifier (masked = company names hidden) |
-| `predict.py` | Label new headlines with the saved model |
-| `baseline_results/`, `masked_results/` | Saved scores and per-row cross-validation predictions |
-| `artifacts/sentiment_baseline.joblib` | Saved model (not in Git; on the team drive) |
+| `data/approved_labels.csv` | The 177 labels |
+| `train.py`, `train_masked.py` | Training and cross-validation |
+| `predict.py` | Label a new headline |
+| `baseline_results/`, `masked_results/` | Saved scores and predictions |
+| `artifacts/sentiment_baseline.joblib` | Saved model (team drive, not in Git) |
