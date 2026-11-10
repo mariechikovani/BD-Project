@@ -1,10 +1,4 @@
-"""Step 1: source manifest, checksums and duplicate-ID reconciliation.
-
-Writes (small files, safe to commit):
-  data/manifests/text/source_manifest.json
-  data/manifests/text/archive_monthly_counts.csv
-  data/manifests/text/duplicate_source_ids.csv
-"""
+"""Record checksums, counts and duplicate IDs for the social media archives."""
 import csv
 import json
 from collections import Counter, defaultdict

@@ -1,18 +1,7 @@
-"""Step 8b: provisional integration exports (pending agreement with teammate B).
+"""Daily tables for the social posts and company news (first version).
 
-Column names are a PROPOSAL. No PostgreSQL schema existed when these were
-written; they must be agreed before anyone builds on them.
-
-Files in data/processed/text/<version>/exports/:
-  text_documents.csv               one row per development document (no text)
-  daily_actor_text_coverage.csv    boundary x actor counts and coverage status
-  company_news_observations.csv    177 company-headline observations
-  samples/*.csv                    first rows of each, for review
-
-Daily rules: boundary t is 00:00 UTC; a document counts for t when
-published_at_utc is in [t - 1 day, t). Date-only documents get no boundary.
-Missing sentiment and unreviewed relevance stay blank with a status column;
-they are never turned into neutral or zero.
+A document counts for day t if it was published in [t - 1 day, t).
+Missing sentiment is left blank, never set to neutral.
 """
 import csv
 import json
@@ -91,7 +80,6 @@ def build(version=config.PROCESSING_VERSION):
             c["n_replies_or_mentions_heuristic"] += d["relationship"]["post_type"] == "reply_or_mention"
             c["n_v1_keyword_candidates"] += bool(a and a["label"] == "keyword_candidate")
 
-    # Boundaries whose whole interval lies in the development period.
     start, end = date(2023, 1, 2), date(2025, 1, 1)
     actors = {"musk_x": "elon_musk", "trump_truthsocial": "donald_trump"}
     daily_rows = []
@@ -173,7 +161,6 @@ def main(argv=None):
         print(("OK  " if c["ok"] else "FAIL"), c["check"], c["expected"], c["actual"])
 
 
-# ------------------------------------------------------------------ v1.1.0 additions
 def _boundaries(start=date(2023, 1, 2), end=date(2025, 1, 1)):
     t = start
     while t <= end:
@@ -182,8 +169,6 @@ def _boundaries(start=date(2023, 1, 2), end=date(2025, 1, 1)):
 
 
 def _modelling_period(boundary):
-    """Prediction-date period of a daily boundary. Boundary 2025-01-01 covers text
-    from 2024-12-31 but is a 2025 prediction date: exclude it from development modelling."""
     if not boundary:
         return None
     if boundary < "2025-01-01":
@@ -194,7 +179,6 @@ def _modelling_period(boundary):
 
 
 def build_v11(version=config.PROCESSING_VERSION):
-    """Extra provisional exports. Every file states its status in-row."""
     out = config.output_dir(version)
     exp = out / "exports"
     anns = list(_jsonl(out / "annotations.jsonl"))
@@ -204,7 +188,7 @@ def build_v11(version=config.PROCESSING_VERSION):
     targets = list(_jsonl(out / "document_targets.jsonl"))
     docs = {d["document_id"]: d for d in _jsonl(out / "documents_development.jsonl")}
 
-    # 1. Social: v2 routing counts per boundary/actor (routing, not relevance labels).
+    # 1. social routing counts
     routes = ["explicit_crypto_text", "doge_government_wording", "doge_government_handle_only",
               "doge_token_unresolved", "crypto_cue_only_in_handle_or_url", "context_dependent_term"]
     cnt = defaultdict(Counter)
@@ -226,8 +210,7 @@ def build_v11(version=config.PROCESSING_VERSION):
     STATEMENT = ("AI/model-generated; not independently validated against human labels; "
                  "exploratory for the midterm")
 
-    # 2. Social daily features. Polarity of PURE REPOSTS describes another account's
-    #    words and is kept apart from the actor's own/comment text.
+    # 2. social daily features
     pol = {a["document_id"]: a for a in model if a["method_id"] == "vader_overall_polarity"}
     unresolved = {"doge_token_unresolved", "doge_government_handle_only",
                   "crypto_cue_only_in_handle_or_url", "context_dependent_term"}
@@ -305,7 +288,7 @@ def build_v11(version=config.PROCESSING_VERSION):
     if rec:
         _write(exp / "social_crypto_polarity_records.csv", rec)
 
-    # 3. News. Systematic collection (handover) and pilot sample in SEPARATE files.
+    # 3. news
     cls = {a["target_link_id"]: a for a in model if a["method_id"] == "headline_classifier"}
     pilot_pairs = {}
     for tg in targets:
@@ -359,7 +342,7 @@ def build_v11(version=config.PROCESSING_VERSION):
                 pilot_ai_bulk_label=pacc["label"] if pacc else None,
                 validation_status=STATEMENT, export_version=EXPORT_VERSION))
         if d["document_id"] not in docs:
-            continue                      # 2025 rows appear only in the observation export
+            continue
         b = d["daily"].get("exploratory_boundary_utc")
         if b is None:
             excluded[f"{tg['target_id']}|{pop}"] += 1
@@ -385,7 +368,7 @@ def build_v11(version=config.PROCESSING_VERSION):
     sys_targets = sorted({k[1] for k in by["systematic_collection"]})
     for t in _boundaries():
         for tick in sys_targets:
-            by["systematic_collection"][(t, tick)]   # full grid: empty days are real observations
+            by["systematic_collection"][(t, tick)]
     nrows = {}
     for pop, grid in by.items():
         out_rows = []
@@ -421,7 +404,7 @@ def build_v11(version=config.PROCESSING_VERSION):
     _write(exp / "daily_news_systematic.csv", nrows["systematic_collection"])
     _write(exp / "daily_news_pilot.csv", nrows["pilot_sample"])
     if (exp / "daily_news_features.csv").exists():
-        (exp / "daily_news_features.csv").unlink()   # replaced by the two files above
+        (exp / "daily_news_features.csv").unlink()
     summary = dict(daily_social_crypto_routing=len(rows), daily_social_crypto_features=len(srows),
                    social_polarity_records=len(rec),
                    daily_news_systematic_rows=len(nrows["systematic_collection"]),
@@ -433,7 +416,6 @@ def build_v11(version=config.PROCESSING_VERSION):
 
 
 def validate_exports(version=config.PROCESSING_VERSION):
-    """Pipeline checks for daily aggregation and timing (not sentiment accuracy)."""
     from . import timeutils
     out = config.output_dir(version)
     exp = out / "exports"
@@ -488,7 +470,6 @@ def validate_exports(version=config.PROCESSING_VERSION):
         int(r["n_articles"]) != int(r["sentiment_denominator"]) + int(r["n_sentiment_not_processed"])
         + int(r["n_sentiment_not_annotated"]) for f in news.values() for r in f
         if r["target_id"] in ("AAPL", "MSFT", "NVDA")))
-    # Regression check: systematic article-company pairs that are also pilot pairs.
     with (exp / "company_news_observations_systematic.csv").open(encoding="utf-8") as f:
         obs = list(csv.DictReader(f))
     ov = [o for o in obs if o["pair_in_classifier_training"] == "True"]

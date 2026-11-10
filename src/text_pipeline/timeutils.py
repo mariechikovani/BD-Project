@@ -1,12 +1,7 @@
-"""Timestamp parsing and daily-boundary rules.
+"""Timestamp rules.
 
-Rules (agreed with Jade):
-- Keep the original timestamp string exactly as the source gave it.
-- Only convert to UTC when the source states the timezone.
-- Never invent a time of day or timezone for date-only values.
-- Daily boundary t is 00:00 UTC. A record belongs to boundary t when it was
-  published in the half-open interval [t - 1 day, t). A record stamped exactly
-  at t therefore belongs to t + 1 day, not t.
+Keep the original string, convert to UTC only when a timezone is given, and
+count a record for day t if it was published in [t - 1 day, t).
 """
 import re
 from datetime import date, datetime, timedelta, timezone
@@ -23,7 +18,6 @@ class TimestampError(ValueError):
 
 
 def parse_musk(value: str) -> dict:
-    """Musk archive: 'Fri Jun 04 18:31:57 UTC 2010' (explicit UTC, seconds)."""
     try:
         dt = datetime.strptime(value, MUSK_FORMAT).replace(tzinfo=UTC)
     except (TypeError, ValueError) as exc:
@@ -33,7 +27,6 @@ def parse_musk(value: str) -> dict:
 
 
 def parse_iso_utc(value: str) -> dict:
-    """ISO-8601 with an explicit offset or 'Z', e.g. '2023-02-22T00:30:23.797Z'."""
     if not isinstance(value, str) or ISO_DATE.match(value):
         raise TimestampError(f"Not a full ISO timestamp: {value!r}")
     try:
@@ -54,27 +47,20 @@ def parse_iso_utc(value: str) -> dict:
 
 
 def parse_date_only(value: str) -> dict:
-    """Date without a time or timezone. No UTC instant is derived."""
     if not isinstance(value, str) or not ISO_DATE.match(value):
         raise TimestampError(f"Not a YYYY-MM-DD date: {value!r}")
-    date.fromisoformat(value)  # validates the calendar date
+    date.fromisoformat(value)
     return dict(original=value, published_at_utc=None, published_date=value,
                 precision="date", timezone_basis="unknown")
 
 
 def iso_z(dt: datetime | None) -> str | None:
-    """UTC datetime -> '2023-02-22T00:30:23.797000Z' (stable string form)."""
     if dt is None:
         return None
     return dt.astimezone(UTC).isoformat().replace("+00:00", "Z")
 
 
 def period_for(dt: datetime | None, date_only: str | None = None) -> str:
-    """Name of the study period, or 'outside_study_period'.
-
-    Date-only values are placed by calendar date. That is a storage label only;
-    it does not make them eligible for timestamp-dependent features.
-    """
     if dt is None:
         if date_only is None:
             return "unknown"
@@ -86,7 +72,6 @@ def period_for(dt: datetime | None, date_only: str | None = None) -> str:
 
 
 def daily_boundary(dt: datetime | None) -> str | None:
-    """Return boundary date t (YYYY-MM-DD) such that dt is in [t - 1 day, t)."""
     if dt is None:
         return None
     dt = dt.astimezone(UTC)

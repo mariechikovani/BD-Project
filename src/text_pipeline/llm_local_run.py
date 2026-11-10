@@ -1,12 +1,10 @@
-"""Run the local label-scoring annotator over eligible 2023-2024 records, in
-resumable batches, and write versioned document-target annotations.
+"""Run the local model over the 2023-2024 documents and save the labels.
 
     python src/run_text_pipeline.py llm-local run [--limit N] [--priority-max P]
-    python src/run_text_pipeline.py llm-local write      # annotations from cache (any time)
-    python src/run_text_pipeline.py llm-local plan       # counts and time estimate only
+    python src/run_text_pipeline.py llm-local write
+    python src/run_text_pipeline.py llm-local plan
 
-Priority 0: official sources and social posts; 1: news (non-price); 2: price commentary.
-2025 is never annotated here (method not frozen for the holdout).
+2025 is not labelled.
 """
 import json
 import sys
@@ -18,7 +16,7 @@ from .expansion_documents import EXP_VERSION
 
 EXP = config.PROCESSED_TEXT / EXP_VERSION
 SOCIAL = config.output_dir("text-pipeline-1.1.0")
-SEC_PER_SCORE = 2.2          # measured median on this Mac (2026-11-01)
+SEC_PER_SCORE = 2.2
 
 
 def _jsonl(path):
@@ -81,7 +79,7 @@ def write():
     if p.exists():
         for r in _jsonl(p):
             history.setdefault(r["document_id"], set()).add(r["input_sha256"])
-            cache[r["document_id"]] = r          # latest entry wins
+            cache[r["document_id"]] = r
     out, stats = [], Counter()
     now = datetime.now(timezone.utc).isoformat()
     for doc_id, rec in recs.items():
@@ -106,8 +104,6 @@ def write():
             import hashlib as _h
             base_id = "ann:" + _h.sha1(f"{doc_id}|{tg}|{llm_local.METHOD_VERSION}".encode()).hexdigest()[:16]
             if c and len(history.get(doc_id, ())) > 1:
-                # Input text changed after an earlier label (e.g. HTML-decoding fix): the new
-                # label gets its own ID and points to the superseded one (insert-only history).
                 row["_id"] = row["annotation_id"] = "ann:" + _h.sha1(
                     f"{doc_id}|{tg}|{llm_local.METHOD_VERSION}|{c['input_sha256']}".encode()).hexdigest()[:16]
                 row["supersedes_annotation_id"] = base_id

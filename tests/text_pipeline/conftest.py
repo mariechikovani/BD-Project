@@ -1,4 +1,4 @@
-"""Test setup. All test data here is SYNTHETIC and never written to data/."""
+"""Test setup. All test data is made up."""
 import sys
 from pathlib import Path
 

@@ -1,14 +1,8 @@
-"""Sentiment handover: flat CSV tables of the text/sentiment results for the
-integration teammate (who designs the relational database).
+"""Export the text and sentiment tables for PostgreSQL: CSVs, a data dictionary and a ZIP.
 
     python src/run_text_pipeline.py handover-export
 
-Writes data/output/handover/: one CSV per table, the data dictionary and a ZIP
-to share. No database schema is imposed.
-Keys: document_id (text), target, boundary_utc (date). Join to market data on
-boundary_utc = the daily prediction date (00:00 UTC); text counted for boundary t
-was published in [t - 1 day, t). Use only rows with modelling_period = 'development'
-for model development; 2025 rows are the reserved holdout.
+Writes data/output/handover/.
 """
 import csv
 import json
@@ -20,7 +14,6 @@ from . import config
 OUT = config.ROOT / "data/output/handover"
 V11 = config.PROCESSED_TEXT / "text-pipeline-1.1.0"
 EXP = config.PROCESSED_TEXT / "text-expansion-1.0"
-
 
 
 def _jsonl(p):

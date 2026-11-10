@@ -1,16 +1,6 @@
-"""Systematic Guardian collection through the official Open Platform content API.
+"""Collect Guardian articles through its API. Not used yet: needs GUARDIAN_API_KEY in .env.
 
-Needs a free developer key in GUARDIAN_API_KEY (environment or git-ignored
-.env). The key is never printed or saved: logged URLs show api-key=REDACTED.
-
-Queries (neutral, defined before collection; not chosen from price data):
-  company_<TICKER>: q=<Company name>, query-fields=headline
-  crypto:           q=<explicit crypto terms joined by OR>, query-fields=headline,trailText
-Dates: 2023-01-01..2024-12-31 (development) and 2025-01-01..2025-12-31
-(holdout, stored separately). Every result page is requested until
-`currentPage == pages`; each raw JSON page is saved.
-
-  python src/run_text_pipeline.py guardian check   # confirms a key is configured (no request)
+  python src/run_text_pipeline.py guardian check
   python src/run_text_pipeline.py guardian fetch
   python src/run_text_pipeline.py guardian build
 """
@@ -31,7 +21,7 @@ from .mongo_store import _read_dotenv
 from .news_ars import TEXT_CRYPTO, TITLE_COMPANY
 
 API = "https://content.guardianapis.com/search"
-DELAY = 1.1          # stay under one request per second
+DELAY = 1.1
 BASE = config.ROOT / "data/raw/news/guardian"
 OUT = config.PROCESSED_TEXT / "news_collection/guardian"
 COLLECTION_VERSION = "guardian-api-1.0"
@@ -99,7 +89,7 @@ def stage_fetch():
                     log.write(json.dumps(entry) + "\n"); log.flush()
                     print(qname, period, page, "/", pages, res["status"], flush=True)
                     if not res["ok"]:
-                        break   # recorded as incomplete collection; rerun later
+                        break
                     page += 1
                     time.sleep(DELAY)
 

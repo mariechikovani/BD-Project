@@ -1,22 +1,8 @@
-"""Relevance audit materials (diagnosis step; no new collection, no sentiment).
+"""Make the spreadsheets for checking the crypto relevance rules.
 
     python src/run_text_pipeline.py relevance-audit
 
-Writes data/review/relevance_audit_v1/:
-  A_explicit_crypto_44.xlsx      every post routed explicit_crypto_text (census)
-  B_unresolved_cue_152.xlsx      every other post with a crypto cue (census)
-  C_excluded_sample.xlsx         stratified random sample of NO-cue posts:
-                                 actor x year strata, seed recorded, with N_h, n_h,
-                                 inclusion probability and weight per row
-  audit_manifest.json            populations, seed, sample design, file checksums
-  *.csv                          the same tables as plain text
-
-Every row shows the exact archived text, URL, UTC time, actor, authorship
-(own / repost / quote), proposed target (rule output only), missing-context
-flags, and - where trumpstruth.org supplies it - the quoted/reposted text in a
-SEPARATE column labelled with its source. Nothing is inferred for unseen
-images, links or parent posts. Review columns ask only about relevance and
-target; sentiment is deliberately absent.
+Writes data/review/relevance_audit_v1/.
 """
 import csv
 import hashlib
@@ -28,7 +14,7 @@ from . import config
 from .review_sample import build_groups
 
 SEED = 20261102
-PER_STRATUM = 50          # 4 strata (actor x year) -> 200 excluded posts
+PER_STRATUM = 50
 OUT = config.ROOT / "data/review/relevance_audit_v1"
 REVIEW_COLS = ["R_crypto_related (yes/no/unclear)", "R_target (BTC/ETH/DOGE_COIN/NFT_COLLECTIBLES/"
                "crypto_general/other_crypto_asset/not_crypto/unclear)", "R_needs_missing_context (yes/no)",
@@ -96,7 +82,7 @@ def _xlsx(path, rows, title):
             cell = ws.cell(row=ws.max_row, column=j)
             cell.value = r[k] if r[k] is not None else ""
             if isinstance(r[k], str):
-                cell.data_type = "s"      # never interpreted as a formula
+                cell.data_type = "s"
             cell.alignment = Alignment(wrap_text=True, vertical="top")
     widths = dict(exact_archived_text=70, archived_context_text_NOT_actor_words=50, missing_context_flags=35,
                   source_url=30, document_id=24)

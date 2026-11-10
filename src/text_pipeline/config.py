@@ -1,17 +1,11 @@
-"""Shared settings for the news/social text pipeline.
-
-Everything that affects research outputs (periods, versions, source files) lives
-here so a reader can see the rules in one place.
-"""
+"""Shared settings: periods, versions and input files."""
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
-# Bump when the meaning or content of processed outputs changes.
 SCHEMA_VERSION = "text-schema-1.0"
 PROCESSING_VERSION = "text-pipeline-1.1.0"
-# Annotations first created by 1.0.0 keep that tag so they stay identical (insert-only history).
 V1_ANNOTATION_VERSION = "text-pipeline-1.0.0"
 
 UTC = timezone.utc
@@ -28,8 +22,6 @@ NEWS_PILOT_LABELS = ROOT / "sentiment_pilot/data/approved_labels.csv"
 SCREEN_V1_SCRIPT = ROOT / "src/screen_social_posts.py"
 SCREEN_V1_ORIGINAL_RUN = ROOT / "data/processed/social/screen_20261018T190530524543Z"
 
-# Source definitions. `recorded_sha256` is the checksum noted when the archive
-# was first downloaded; a mismatch means a different file version, not corruption.
 SOCIAL_SOURCES = {
     "musk_x": dict(
         path=ROOT / "data/input/social_musk_x_2023_2025.csv",
@@ -66,8 +58,6 @@ def output_dir(version: str = PROCESSING_VERSION) -> Path:
     return PROCESSED_TEXT / version
 
 
-# Separately versioned newer archive copies. Approved by Jade (2026-10-31): the
-# CNN-hosted Trump feed is used ONLY for the 2025 holdout, merged by post ID.
 ARCHIVE_VERSIONS = {
     "trump_truthsocial": dict(
         label="trump_cnn_feed",

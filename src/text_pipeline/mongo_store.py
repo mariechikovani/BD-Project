@@ -1,17 +1,6 @@
-"""Step 7: load processed text outputs into local MongoDB and reconcile counts.
+"""Load the processed documents and labels into MongoDB and check the counts.
 
-Why MongoDB here: posts, articles, page-metadata observations and annotations
-have different shapes, and we keep each source's original record intact inside
-its document. A document store holds that without forcing one rigid table.
-
-Safety rules built in:
-- Connection details come from MONGODB_URI / MONGODB_DB (environment or the
-  git-ignored .env file). The URI is never printed.
-- Nothing is dropped or deleted. Documents are upserted by stable _id, so a
-  rerun inserts nothing new and modifies nothing when inputs are unchanged.
-- Annotations are insert-only: an existing annotation is never overwritten. A
-  changed rule must get a new method_version, which creates new annotation IDs.
-- Every run is recorded in `ingestion_runs`, including failures.
+Reruns update records instead of adding copies, and existing labels are never overwritten.
 """
 import csv
 import hashlib
@@ -107,7 +96,7 @@ def _parse_dt(s):
 def prepare_document(d: dict) -> dict:
     d = dict(d)
     ts = dict(d["timestamp"])
-    ts["published_at"] = _parse_dt(ts.get("published_at_utc"))  # BSON date for queries
+    ts["published_at"] = _parse_dt(ts.get("published_at_utc"))
     d["timestamp"] = ts
     return d
 
@@ -135,7 +124,6 @@ def ensure_collections(db):
 
 
 def upsert_all(coll, docs, run_id, insert_only=False):
-    """Upsert by _id. insert_only=True never changes an existing record."""
     from pymongo import UpdateOne
     stats = dict(input=0, inserted=0, modified=0, unchanged=0, conflicts=[])
     batch = []
@@ -148,7 +136,6 @@ def upsert_all(coll, docs, run_id, insert_only=False):
         stats["modified"] += res.modified_count
         stats["unchanged"] += len(batch) - res.upserted_count - res.modified_count
         if insert_only:
-            # Existing annotations are kept; check that they match what we would write.
             ids = [doc["_id"] for _, doc in batch]
             stored = {x["_id"]: x.get("content_sha1") for x in
                       coll.find({"_id": {"$in": ids}}, {"content_sha1": 1})}
@@ -248,7 +235,6 @@ def load(version: str = config.PROCESSING_VERSION, db_name: str | None = None) -
 
 
 def verify(version: str = config.PROCESSING_VERSION, db_name: str | None = None) -> dict:
-    """Reconcile raw-archive, processed-file and database counts."""
     out = config.output_dir(version)
     info = json.loads((out / "build_info.json").read_text())
     manifest = json.loads((config.MANIFESTS / "source_manifest.json").read_text())
@@ -321,7 +307,6 @@ def verify(version: str = config.PROCESSING_VERSION, db_name: str | None = None)
           sum(1 for a in _jsonl(out / "annotations.jsonl")
               if db.annotations.find_one({"_id": a["_id"], "content_sha1": content_hash(a)},
                                          {"_id": 1}) is None))
-    # Original text preservation: compare every stored text with the processed file.
     mismatched = 0
     stored = {d["_id"]: (d["text_original"], d["source_record"]) for d in
               db.documents.find({}, {"text_original": 1, "source_record": 1})}

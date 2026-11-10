@@ -1,17 +1,5 @@
-"""Systematic Ars Technica collection via the publisher's own sitemaps.
+"""Collect Ars Technica articles from the site's sitemaps.
 
-Why sitemaps: the WordPress JSON API answered 403 (we do not work around
-blocks); robots.txt lists sitemap.xml for crawlers and allows article pages.
-
-Stages (each saves raw responses with genuine retrieval times):
-  sitemaps  download every post sitemap listed in sitemap.xml
-  select    list 2023-2025 article URLs and pre-select by URL slug terms
-            (neutral company names / explicit crypto terms); also draw a
-            seeded random audit of NON-selected URLs to measure misses
-  pages     fetch selected + audit pages; extract title, dates, description,
-            body text; apply headline eligibility rules
-
-Run order:
   python src/run_text_pipeline.py ars sitemaps
   python src/run_text_pipeline.py ars select
   python src/run_text_pipeline.py ars pages
@@ -40,14 +28,10 @@ COLLECTION_VERSION = "ars-sitemap-1.0"
 AUDIT_SEED = 20261031
 AUDIT_PER_YEAR = 60
 
-# Neutral query terms. Company: the company name only. Crypto: explicit terms.
 COMPANY_TERMS = {"AAPL": r"apple", "MSFT": r"microsoft", "NVDA": r"nvidia"}
 CRYPTO_TERMS = (r"bitcoins?|btc|ethereum|ether|crypto\w*|blockchains?|nfts?|stablecoins?|"
                 r"dogecoin|cbdcs?|defi|coinbase|binance|ftx|tether|usdc|web3|"
                 r"bankman-fried|satoshi|altcoins?|memecoins?")
-# URL pre-selection is wider than eligibility: product/brand words catch headlines
-# that name the company although the URL slug does not. Eligibility still needs
-# the company name in the headline (see classify).
 SLUG_PRODUCTS = {
     "AAPL": r"iphones?|ipads?|ipados|macs?|macbooks?|imacs?|airpods|ios|macos|watchos|visionos|"
             r"vision-pro|siri|app-store|icloud|safari|tim-cook|wwdc|m[1-5]|airtags?|homepod",
@@ -142,7 +126,6 @@ def stage_select():
     print(json.dumps(summary, indent=2))
 
 
-# Ars republishes partner stories under the partner's name as author.
 SYNDICATED_AUTHORS = {"WIRED", "Financial Times", "The Conversation", "Wired", "Reuters",
                       "Associated Press", "Bloomberg", "Knowable Magazine", "Quanta Magazine",
                       "Inside Climate News", "Grist", "Undark", "The Verge"}
@@ -199,7 +182,7 @@ def stage_pages(limit=None):
     run_dir.mkdir(parents=True, exist_ok=True)
     log_path = run_dir / "fetch_log.jsonl"
     done = set()
-    if log_path.exists():  # resumable: skip URLs already fetched successfully
+    if log_path.exists():
         for line in log_path.open():
             e = json.loads(line)
             if e.get("ok"):
@@ -296,7 +279,7 @@ def stage_build():
         w = csv.DictWriter(f, fieldnames=meta_fields)
         w.writeheader(); w.writerows({k: a[k] for k in meta_fields} for a in articles)
     if not failures and (out / "fetch_failures.csv").exists():
-        (out / "fetch_failures.csv").unlink()   # earlier failures were since fetched successfully
+        (out / "fetch_failures.csv").unlink()
     if failures:
         with (out / "fetch_failures.csv").open("w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(failures[0])); w.writeheader(); w.writerows(failures)
@@ -339,11 +322,6 @@ def stage_build():
 
 
 def miss_audit(frame, audit):
-    """Weighted estimate of eligible articles missed by URL pre-selection.
-
-    Frame per URL year = non-selected URLs; audit = seeded simple random sample
-    of AUDIT_PER_YEAR from each. Exact (Clopper-Pearson) 95% bounds.
-    """
     from scipy.stats import beta
     not_sel = Counter(r["url_year"] for r in frame.values() if r["selection"] != "slug_match")
     by_year = {}

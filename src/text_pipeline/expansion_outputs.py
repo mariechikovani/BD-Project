@@ -1,13 +1,9 @@
-"""MongoDB load/verify, exports and validation sample for text-expansion-1.0.
+"""Load the news and official documents into MongoDB, check them, and export daily features.
 
     python src/run_text_pipeline.py expansion-out mongo-load
     python src/run_text_pipeline.py expansion-out mongo-verify
     python src/run_text_pipeline.py expansion-out exports
     python src/run_text_pipeline.py expansion-out validation-sample
-
-Daily features: boundary t (00:00 UTC) counts eligible documents published in
-[t - 1 day, t). Only precise UTC timestamps get a boundary; date-only records
-are exported separately. Sentiment comes from automated provisional labels.
 """
 import csv
 import hashlib
@@ -61,8 +57,6 @@ def mongo_load():
             print(coll, {k: v for k, v in st.items() if k != "conflicts"})
         ann = EXP / "annotations_sentiment_local.jsonl"
         if ann.exists():
-            # Insert-only history: load only completed labels, so a placeholder can never
-            # block the real label later. Unprocessed/failed pairs stay in the file and exports.
             st = upsert_all(db.annotations, (a for a in _jsonl(ann) if a["status"] == "ok"), run_id, insert_only=True)
             run["collections"]["annotations_expansion"] = st
             print("annotations", {k: v for k, v in st.items() if k != "conflicts"})
@@ -137,7 +131,7 @@ def exports():
     if p.exists():
         for a in _jsonl(p):
             ann[(a["document_id"], a["target_id"])] = a
-    # 1. record-level provenance export (no body text)
+    # 1. record-level export
     rows = []
     for d in docs:
         for tg in (d["sentiment_targets"] or [None]):
@@ -161,7 +155,7 @@ def exports():
                 rules_version=d["eligibility"]["rules_version"], processing_version=d["processing_version"],
                 validation_status=STATEMENT))
     _write(EXPORTS / "expansion_document_target_records.csv", rows)
-    # 2. daily features (precise timestamps only), by channel x actor_type x target x content group
+    # 2. daily features
     grp = lambda d: ("official" if d["channel"] != "news" else
                      "news_price_commentary" if d["content_type"] == "market_price_commentary" else "news_other")
     cells = defaultdict(Counter)
@@ -204,11 +198,11 @@ def exports():
                 timestamp_basis="publisher/API timestamp (current record); historical wording unverified",
                 validation_status=STATEMENT))
     _write(EXPORTS / "daily_text_features_expansion.csv", out)
-    # 3. date-only records (excluded from precise daily features)
+    # 3. date-only records
     _write(EXPORTS / "date_only_documents.csv",
            [r for r in rows if r["timestamp_precision"] != "second" and r["eligible"]] or
            [dict(note="none")])
-    # 4. coverage by month, source, actor type, target, with annotation completion
+    # 4. monthly coverage
     cov = Counter()
     for r in rows:
         if r["eligible"]:
@@ -226,8 +220,6 @@ def exports():
 
 
 def validation_sample(n_per_stratum=25, seed=20261103):
-    """Reproducible sample for LATER human validation (2023-2024 only).
-    Strata: content group x target. Whole event groups go to the same split."""
     docs = [d for d in _jsonl(EXP / "documents_development.jsonl") if d["eligibility"]["eligible"] and d["sentiment_targets"]]
     rng = random.Random(seed)
     strata = defaultdict(list)
@@ -269,7 +261,6 @@ def _write(path, rows):
 
 
 def social_target_exports():
-    """Local-model target sentiment for Musk/Trump crypto posts (own text vs pure repost kept apart)."""
     soc = {d["document_id"]: d for d in _jsonl(config.output_dir("text-pipeline-1.1.0") / "documents_development.jsonl")
            if d["doc_type"] == "social_post"}
     rows = []

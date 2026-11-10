@@ -1,17 +1,6 @@
-"""Step 4: reproduce keyword screening v1 and compare a proposed DOGE split.
+"""Rerun the first keyword screen (v1) and check the pipeline gives the same result.
 
-v1 is the rule in src/screen_social_posts.py (script_version 1.0). The regex is
-imported from that file, so this module cannot silently drift from it.
-
-`python src/run_text_pipeline.py screen-v1` does three things:
-  1. Re-runs the original script unchanged in a temporary copy of the project
-     (pointing at the same raw archives) and compares its outputs with the
-     original run in data/processed/social/screen_20261018T190530524543Z/.
-  2. Checks that the pipeline's own v1 annotations select the same candidate
-     IDs and the same nonmatch audit sample.
-  3. Writes a *proposal* (doge_context_v2_proposal) that separates explicit
-     Dogecoin, explicit government DOGE and unresolved DOGE matches. It is not
-     adopted and does not replace v1.
+    python src/run_text_pipeline.py screen-v1
 """
 import csv
 import hashlib
@@ -48,7 +37,6 @@ def v1_terms(text_original: str, regex) -> list[str]:
 
 
 def screen_v1_annotations(dev_social_docs: list[dict]) -> list[dict]:
-    """One rule-based annotation per development social document."""
     v1 = load_v1_module()
     regex = v1.KEYWORDS
     nonmatch_groups = defaultdict(list)
@@ -76,8 +64,7 @@ def screen_v1_annotations(dev_social_docs: list[dict]) -> list[dict]:
         if not terms:
             nonmatch_groups[(actor_label[d["actor"]["actor_id"]], quarter)].append(
                 (d["source_record_id"], d["document_id"]))
-    # Same sampling procedure as v1: up to 5 per actor-quarter, groups in sorted
-    # order, records sorted by post ID string, random.Random(42).
+    # same sampling as v1 (seed 42)
     rng = random.Random(v1.SEED)
     for key in sorted(nonmatch_groups):
         group = sorted(nonmatch_groups[key], key=lambda x: x[0])
@@ -86,14 +73,12 @@ def screen_v1_annotations(dev_social_docs: list[dict]) -> list[dict]:
     return list(anns.values())
 
 
-# ---------------------------------------------------------------- reproduction
 def _ids(path: Path, col="observation_id"):
     with path.open(encoding="utf-8", newline="") as f:
         return [r[col] for r in csv.DictReader(f)]
 
 
 def rerun_original_script() -> dict:
-    """Run the unchanged v1 script against the same archives in a temp project."""
     with tempfile.TemporaryDirectory(prefix="screen_v1_repro_") as tmp:
         root = Path(tmp)
         (root / "src").mkdir()
@@ -137,7 +122,6 @@ def compare_pipeline_v1(annotations: list[dict]) -> dict:
     )
 
 
-# ------------------------------------------------------------ DOGE proposal
 DOGE = re.compile(r"\bdoge\b", re.I)
 EXPLICIT_COIN = re.compile(r"\bdogecoin\b|\$doge\b|\bdoge\s?coin\b|#dogecoin", re.I)
 GOV_WORDING = re.compile(
@@ -148,11 +132,6 @@ OTHER_CRYPTO = re.compile(r"\b(?:crypto\w*|bitcoin\w*|btc|ethereum|blockchain)\b
 
 
 def doge_context_v2(text_original: str) -> str | None:
-    """Proposed (not adopted) context split for records that contain 'doge'.
-
-    A handle alone (@DOGE) is kept apart from explicit wording, because a
-    username by itself does not establish what a post is about.
-    """
     s = textclean.keyword_surface(text_original or "")
     if not DOGE.search(s) and not EXPLICIT_COIN.search(s):
         return None

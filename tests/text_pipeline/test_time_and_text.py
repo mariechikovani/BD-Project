@@ -1,4 +1,4 @@
-"""Timestamp, period, boundary and cleaning rules (synthetic inputs only)."""
+"""Tests for timestamps, daily boundaries and text cleaning."""
 from datetime import datetime, timezone
 
 import pytest
@@ -34,7 +34,7 @@ def test_date_only_gets_no_invented_time():
 
 
 @pytest.mark.parametrize("ts,expected", [
-    (datetime(2024, 3, 10, 0, 0, 0, tzinfo=UTC), "2024-03-11"),   # exactly at boundary -> next
+    (datetime(2024, 3, 10, 0, 0, 0, tzinfo=UTC), "2024-03-11"),
     (datetime(2024, 3, 10, 23, 59, 59, 999999, tzinfo=UTC), "2024-03-11"),
     (datetime(2024, 3, 9, 23, 59, 59, tzinfo=UTC), "2024-03-10"),
 ])

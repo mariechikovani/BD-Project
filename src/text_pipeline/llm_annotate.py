@@ -1,31 +1,10 @@
-"""FUTURE WORK - NOT USED FOR THE MIDTERM. Jade decided (2026-10-31) not to use paid
-APIs or send data to an external AI service for the midterm. This module has
-only been dry-run locally (no request was ever sent). Kept for later work.
+"""Not used: an earlier version that labelled text through a hosted API.
+The project uses the local model in llm_local.py instead.
 
-AI-generated relevance and target-specific sentiment via the Claude API.
-
-Status: annotations are AI-GENERATED and NOT independently validated against
-human labels. Pipeline checks establish processing consistency, not semantic
-accuracy.
-
-Method: one Claude model call per (record, target) with a fixed written rubric
-and a JSON schema the response must follow (structured outputs). Requests go
-through the Message Batches API (50% price). Every result is cached by an input
-hash, so an interrupted run resumes without repeating paid calls.
-
-    python src/run_text_pipeline.py llm dry-run   # builds requests, estimates cost; sends nothing
-    python src/run_text_pipeline.py llm submit    # PAID: sends texts to the Anthropic API
-    python src/run_text_pipeline.py llm collect   # polls and caches finished results
-    python src/run_text_pipeline.py llm apply     # writes annotations_llm.jsonl from the cache
-
-`submit` requires ANTHROPIC_API_KEY in the environment or the git-ignored .env,
-and an explicit --confirm flag. The key is never printed or saved.
-
-Author-text policy: the model sees only the author's own archived text plus
-context notes (reply / repost / quote / media not shown). Quoted text from
-other accounts is never supplied or attributed to the author. Pure reposts are
-annotated, but carry authorship = repost_of_other_account so they can be
-analysed separately from own statements.
+    python src/run_text_pipeline.py llm dry-run
+    python src/run_text_pipeline.py llm submit
+    python src/run_text_pipeline.py llm collect
+    python src/run_text_pipeline.py llm apply
 """
 import hashlib
 import json
@@ -46,7 +25,7 @@ SCHEMA_VERSION = "llm-schema-1.0"
 METHOD_ID = "llm_target_sentiment"
 METHOD_VERSION = f"{MODEL}|{PROMPT_VERSION}|{SCHEMA_VERSION}|effort-{EFFORT}"
 WORK = config.PROCESSED_TEXT / "llm_annotations" / PROMPT_VERSION
-PRICE_PER_MTOK = {"claude-opus-5-5": (4.00, 20.00)}   # standard; batch is 50%
+PRICE_PER_MTOK = {"claude-opus-5-5": (4.00, 20.00)}
 
 CRYPTO_TARGETS = ["BTC", "ETH", "DOGE_COIN", "NFT_COLLECTIBLES", "crypto_general", "other_crypto_asset"]
 SENTIMENTS = ["positive", "negative", "neutral", "unclear"]
@@ -133,7 +112,6 @@ def _context(d):
 
 
 def build_items(out=None):
-    """Return the list of (record, target) items to annotate, with exact input text."""
     out = out or config.output_dir()
     docs = {d["document_id"]: d for d in _jsonl(out / "documents_development.jsonl")}
     items = []
@@ -201,7 +179,7 @@ def dry_run():
     todo = {it["cache_key"]: it for it in items if it["cache_key"] not in done}
     chars_in = sum(len(it["input_text"]) for it in todo.values()) + len(RUBRIC) * len(todo)
     tok_in = chars_in / 3.5
-    tok_out = 450 * len(todo)        # JSON answer plus low-effort thinking (assumption)
+    tok_out = 450 * len(todo)
     pin, pout = PRICE_PER_MTOK[MODEL]
     std = tok_in / 1e6 * pin + tok_out / 1e6 * pout
     summary = dict(method_version=METHOD_VERSION, items=len(items), unique_inputs=len({i["cache_key"] for i in items}),
@@ -289,11 +267,10 @@ def collect(wait=True):
 
 
 def apply():
-    """Turn cached outputs into versioned annotations (one per record x target)."""
     items = build_items()
     cache = {}
     for r in _jsonl(WORK / "cache.jsonl"):
-        cache[r["cache_key"]] = r          # last record per key wins (retries)
+        cache[r["cache_key"]] = r
     anns, stats = [], Counter()
     for it in items:
         r = cache.get(it["cache_key"])

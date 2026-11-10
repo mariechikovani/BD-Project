@@ -1,4 +1,4 @@
-"""Document building, IDs, duplicates and screening (synthetic archives in tmp_path)."""
+"""Tests for building documents, IDs, duplicates and screening."""
 import csv
 import json
 
@@ -22,7 +22,7 @@ def entry():
 
 
 def test_long_ids_stay_exact_strings_and_duplicates_are_kept(tmp_path):
-    big = "1612345678901234567"  # beyond float precision
+    big = "1612345678901234567"
     src = musk_csv(tmp_path, [
         dict(Id=big, Date="Mon Jan 02 10:00:00 UTC 2023", Text="first", Replies="1,422"),
         dict(Id=big, Date="Mon Jan 02 10:00:00 UTC 2023", Text="first null"),
@@ -37,7 +37,7 @@ def test_long_ids_stay_exact_strings_and_duplicates_are_kept(tmp_path):
     rt = docs[1]
     assert rt["relationship"]["post_type"] == "repost"
     assert rt["quality_flags"]["suspected_truncation"] and rt["quality_flags"]["truncation_confirmed"] is None
-    assert rt["engagement"]["likes"] is None  # blank stays missing, not zero
+    assert rt["engagement"]["likes"] is None
 
 
 def test_truth_media_only_and_parent_link(tmp_path):
@@ -53,8 +53,8 @@ def test_truth_media_only_and_parent_link(tmp_path):
     docs = {d["source_record_id"]: d for d in documents.build_social_documents("trump_truthsocial", src, entry())}
     assert docs["111"]["quality_flags"]["media_only"] and docs["111"]["text_original"] == ""
     assert docs["112"]["relationship"]["parent_document_id"] == "truthsocial:999"
-    assert docs["112"]["relationship"]["post_type"] == "quote"   # text after the URL is own comment
-    assert docs["111"]["source_record"] == recs[0]  # original record preserved
+    assert docs["112"]["relationship"]["post_type"] == "quote"
+    assert docs["111"]["source_record"] == recs[0]
 
 
 def test_v1_terms_match_original_script_rule():

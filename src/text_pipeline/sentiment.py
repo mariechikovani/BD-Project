@@ -1,27 +1,7 @@
-"""Midterm sentiment annotations (approved by Jade, 2026-10-31).
+"""Sentiment labels for company news and social posts.
 
-Sentiment annotations were generated automatically and were not independently
-validated against human labels for the midterm. Pipeline checks establish
-processing consistency, not semantic accuracy. Any financial findings using
-these annotations are exploratory.
-
-1. Company news: `headline_classifier` = the saved October-2026 TF-IDF +
-   logistic-regression model (sentiment_pilot/artifacts/sentiment_baseline.joblib,
-   read-only, never retrained). Input exactly as in training:
-   "Target company: <Apple|Microsoft|Nvidia>. Headline: <headline>". Output
-   labels positive / negative / neutral / unclear as predicted. The model learned
-   from 177 AI-generated, bulk-approved pilot labels; predictions on pilot
-   articles are in-sample and flagged.
-
-2. Social posts: `vader_overall_polarity` = VADER 3.3.2 compound score on the
-   author's archived text (cleaned). Mapping: >= 0.05 positive, <= -0.05
-   negative, otherwise neutral; no text -> not_processed_no_text. This is the
-   OVERALL TONE OF THE TEXT. It is not sentiment toward BTC, ETH or any other
-   target, and target candidates are kept only as unconfirmed rule output.
-   Applied to every post with a crypto cue (relevance v2.1 routes 1-6).
-
-Earlier exploratory runs (headline model transferred to posts, VADER labelled
-as target sentiment) remain in MongoDB as history but are not used.
+- Company news: the pilot classifier in sentiment_pilot/.
+- Social posts: VADER, the overall tone of the text (not toward a specific coin).
 """
 import hashlib
 import json
@@ -35,10 +15,7 @@ VADER = dict(method_id="vader_overall_polarity", method_version="vaderSentiment-
              annotator="vaderSentiment.SentimentIntensityAnalyzer")
 COMPANY = {"AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "Nvidia"}
 
-# The ONLY model accepted for company-news sentiment: the original (unmasked)
-# baseline saved on 2026-10-15. The masked experiment's file has a different
-# checksum (dd300e74...) but the same text_format metadata, so the checksum is
-# the guard. The file is git-ignored; see docs/text/README.md "Reproduce".
+# checksum makes sure the original (unmasked) model is loaded
 MODEL_PATH = "sentiment_pilot/artifacts/sentiment_baseline.joblib"
 EXPECTED_MODEL_SHA256 = "c774d9b7082ce06e3e4611065296edb39e740df7d68e96b5e705bd0ca34892f3"
 EXPECTED_TRAINING_INPUT_SHA256 = "1079b76d03f75888a213ade0144e10da4643bdaa3afab42ef2c9b04d562f12e2"
@@ -52,7 +29,6 @@ class ModelCheckError(SystemExit):
 
 
 def verify_headline_model(path=None):
-    """Load the headline model only if checksum, training input and preprocessing match."""
     import joblib
     path = path or (config.ROOT / MODEL_PATH)
     if not path.exists():
@@ -112,7 +88,7 @@ def run(out=None):
     model = bundle["pipeline"]
     vader = SentimentIntensityAnalyzer()
     docs = {d["document_id"]: d for d in _jsonl(out / "documents_development.jsonl")}
-    holdout_ids = set()   # 2025 is not annotated for the midterm
+    holdout_ids = set()
     routes = {a["document_id"]: a for a in _jsonl(out / "annotations.jsonl")
               if a["method_id"] == "crypto_relevance_routing"}
     pilot_urls = {(d["source_url"] or "").rstrip("/") for d in docs.values()
@@ -122,7 +98,7 @@ def run(out=None):
                   review_status="model_generated_not_independently_validated", annotated_at=None,
                   annotated_at_note="deterministic local model; see ingestion_runs for load time")
 
-    # 1. Company news (pilot and systematic populations kept separate by `population`).
+    # 1. company news
     for t in _jsonl(out / "document_targets.jsonl"):
         d = docs.get(t["document_id"])
         if not d or t["category"] != "company_news" or d["document_id"] in holdout_ids:
@@ -145,7 +121,7 @@ def run(out=None):
         anns.append(a)
         stats[f"news|{a['population']}|{label}"] += 1
 
-    # 2. Social posts with a crypto cue: overall-text polarity only.
+    # 2. social posts
     for doc_id, r in sorted(routes.items()):
         if not r["cue_present"]:
             continue

@@ -1,4 +1,4 @@
-"""Expansion rules, standardisation and annotator input handling (SYNTHETIC inputs)."""
+"""Tests for the news eligibility rules and documents."""
 from datetime import datetime, timezone
 
 from text_pipeline import expansion_documents as ED, expansion_rules as R, llm_local
@@ -9,7 +9,7 @@ def test_targets_named_only_and_nft_not_eth():
     assert R.targets_for("New NFT collection sells out") == ["NFT_COLLECTIBLES"]
     assert "ETH" not in R.targets_for("New NFT collection sells out")
     assert R.targets_for("Stablecoin bill advances in Congress") == ["crypto_general"]
-    assert R.targets_for("The quarterback will link up with the team") == []      # ambiguous ticker, no context
+    assert R.targets_for("The quarterback will link up with the team") == []
     assert R.targets_for("XRP rallies 10%") == ["other_crypto_asset"]
     assert R.targets_for("Coal miners protest") == []
 
@@ -32,7 +32,7 @@ def _doc(src, prec, title="SEC sues crypto exchange", lede="", body=""):
 
 def test_precise_timestamp_gets_half_open_boundary_and_date_only_does_not():
     precise = _doc("sec_press_releases", "second")
-    assert precise["daily"]["boundary_utc"] == "2024-03-11"   # exactly 00:00 -> next boundary
+    assert precise["daily"]["boundary_utc"] == "2024-03-11"
     dated = _doc("cftc_press_releases", "date")
     assert dated["daily"]["boundary_utc"] is None and dated["timestamp"]["published_at_utc"] is None
     assert dated["period"] == "development"

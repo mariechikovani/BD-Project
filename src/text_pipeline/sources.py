@@ -1,8 +1,4 @@
-"""Readers that return archive records exactly as stored, with row numbers.
-
-Records are returned as plain dicts of the source's own field names and values.
-CSV values stay strings, so long IDs never lose precision.
-"""
+"""Read the archive files exactly as stored."""
 import csv
 import hashlib
 import json
@@ -21,15 +17,14 @@ def sha256_file(path: Path) -> tuple[str, int]:
 
 
 def read_records(source: dict) -> list[dict]:
-    """Return [{'source_row': n, 'record': {...}}] in file order (n starts at 1)."""
     path = Path(source["path"])
     if source["format"] == "csv":
         with path.open(encoding="utf-8-sig", newline="") as f:
             rows = list(csv.DictReader(f))
-        for r in rows:                      # input CSVs keep JSON lists as text
+        for r in rows:
             if "media" in r and r["media"].startswith("["):
                 r["media"] = json.loads(r["media"])
-            for k in ("replies_count", "reblogs_count", "favourites_count"):   # integers in the original JSON
+            for k in ("replies_count", "reblogs_count", "favourites_count"):
                 if k in r:
                     r[k] = int(r[k]) if r[k].lstrip("-").isdigit() else (None if r[k] == "" else r[k])
     elif source["format"] == "json":
@@ -41,7 +36,6 @@ def read_records(source: dict) -> list[dict]:
     return [dict(source_row=i, record=r) for i, r in enumerate(rows, 1)]
 
 
-# Field mapping per platform: (id, timestamp, text, url) and timestamp parser.
 FIELD_MAP = {
     "x": dict(id="Id", ts="Date", text="Text", url="Url", parse=timeutils.parse_musk),
     "truthsocial": dict(id="id", ts="created_at", text="content", url="url",
