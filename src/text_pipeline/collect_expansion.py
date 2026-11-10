@@ -1,18 +1,11 @@
-"""Systematic collection of additional public-information sources (expansion v1).
+"""Collect the news and official sources for 2023-2025.
 
-Every source is collected for 2023-01-01 .. 2025-12-31 (2025 kept separate
-downstream). All result pages within the documented scope are requested,
-raw responses are saved gzip-compressed with genuine retrieval times, and
-every request is logged. Collection is resumable: successful pages are skipped.
+Raw responses and a request log are saved. A rerun skips pages already downloaded.
 
     python src/run_text_pipeline.py collect wp newsbtc
     python src/run_text_pipeline.py collect wp kraken_blog
     python src/run_text_pipeline.py collect rss ethereum_foundation|vitalik_blog|bitcoin_core
     python src/run_text_pipeline.py collect cftc
-
-Access rules followed: robots.txt allows these paths; requests are sequential
-with a delay; no bot-detection, login or paywall is bypassed (sources that
-challenged automated access were excluded).
 """
 import gzip
 import hashlib
@@ -29,7 +22,6 @@ UA = "BD-Project-university-research/1.0 (systematic public-information collecti
 
 
 def fetch(url):
-    """GET with an identifying User-Agent; returns body, status and WordPress paging headers."""
     import gzip as _gz
     import urllib.error
     import urllib.request
@@ -65,8 +57,7 @@ WP_SOURCES = {
 }
 RSS_SOURCES = {
     "ethereum_foundation": dict(url="https://blog.ethereum.org/en/feed.xml", fetch_items=True),
-    # The feed still lists vitalik.ca links; that domain no longer resolves (DNS failure,
-    # 2026-11-01). The same paths are served at vitalik.eth.limo; the mapping is logged.
+    # vitalik.ca no longer resolves; the same pages are on vitalik.eth.limo
     "vitalik_blog": dict(url="https://vitalik.eth.limo/feed.xml", fetch_items=True,
                          host_map={"https://vitalik.ca/": "https://vitalik.eth.limo/"}),
     "bitcoin_core": dict(url="https://bitcoincore.org/en/rss.xml", fetch_items=False),
@@ -141,7 +132,7 @@ def collect_wp(name):
         if not r["ok"]:
             if total_pages is None:
                 raise SystemExit(f"first page failed: {r.get('error')}")
-            time.sleep(DELAY * 5)      # one retry, then move on (logged as incomplete)
+            time.sleep(DELAY * 5)
             r = fetch(url)
             if r["ok"]:
                 e2 = dict(key=key, url=url, ok=True, status=r["status"], retrieved_at_utc=r["retrieved_at_utc"],
@@ -224,12 +215,9 @@ def collect_cftc():
         print("cftc", pid, p["status"], flush=True)
 
 
-# ------------------------------------------------------------------ SEC
-# SEC fair-access policy: automated requests must declare a contact. Approved by
-# Jade (2026-11-01) to use her address, for SEC requests only. Max ~0.5 req/s here.
+# SEC
 SEC_UA = "BD-Project-university-research/1.0 jadebks8@gmail.com"
 SEC_SECTIONS = {
-    # 2025 URLs append a title slug ("2025-146-deputy-director-..."); capture it too.
     "press-releases": r'href="/newsroom/press-releases/(20\d\d-\d+(?:-[a-z0-9-]+)?)"',
     "speeches-statements": r'href="/newsroom/speeches-statements/([a-z0-9-]+)"',
 }

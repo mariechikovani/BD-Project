@@ -1,6 +1,4 @@
-"""Focused checks for the sentiment-pilot fix. No model is trained and no saved
-artifact is read or written: predict.py is run against a stand-in model that
-simply echoes the text it receives (SYNTHETIC test object)."""
+"""Tests for predict.py, using a fake model."""
 import runpy
 import sys
 from pathlib import Path
@@ -63,7 +61,6 @@ def test_conflicting_choice_is_refused(monkeypatch, capsys):
 
 
 def test_sentiment_module_refuses_wrong_model(tmp_path):
-    """The masked model (or any other file) must be rejected by checksum."""
     sys.path.insert(0, str(PILOT.parent / "src"))
     from text_pipeline import sentiment
     fake = tmp_path / "model.joblib"
@@ -71,7 +68,7 @@ def test_sentiment_module_refuses_wrong_model(tmp_path):
     with pytest.raises(SystemExit, match="checksum"):
         sentiment.verify_headline_model(fake)
     masked = PILOT / "artifacts_masked" / "sentiment_baseline.joblib"
-    if masked.exists():   # local only; artifacts are git-ignored
+    if masked.exists():
         with pytest.raises(SystemExit, match="checksum"):
             sentiment.verify_headline_model(masked)
 

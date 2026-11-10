@@ -1,14 +1,6 @@
-"""Example MongoDB queries for the text database (read-only).
-
-These are the same queries as docs/text/mongodb_queries.js (for mongosh or
-MongoDB Compass) and the ones shown in report section 5.1. Running them checks
-that the loaded data can be queried the way downstream users need: by date,
-source, target and label, and that it matches the handover tables.
+"""Example MongoDB queries (read-only), the same as docs/text/mongodb_queries.js.
 
     python src/run_text_pipeline.py mongo-queries
-
-Results are printed and saved to data/processed/text/mongo_query_results.json.
-Nothing is written to the database.
 """
 import json
 from datetime import datetime, timezone

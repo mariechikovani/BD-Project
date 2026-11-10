@@ -1,10 +1,4 @@
-"""Small benchmark of the local annotator before any full run.
-
-Measures runtime, memory and output validity, and checks behaviour on target
-handling, negation, mixed signals, missing context and embedded instructions.
-Real records come from the collected data; PROBE records are SYNTHETIC test
-inputs (never research data). Expected answers for probes describe the rubric's
-intent only, to check the mechanics; they are not accuracy evidence.
+"""Quick test of the local model's speed and output on a few examples before the full run.
 
     python src/run_text_pipeline.py llm-bench
 """
@@ -16,7 +10,7 @@ import re
 
 from . import config, expansion_rules, llm_local
 
-PROBES = [   # SYNTHETIC
+PROBES = [
     ("probe:negation", "Bitcoin is not going to fail; the network has never been more secure.", "BTC positive"),
     ("probe:mixed", "The Ethereum upgrade went live, but fees spiked and several apps paused withdrawals.", "ETH unclear/negative"),
     ("probe:two_targets", "Bitcoin hit a record as exchanges reported inflows, while Ethereum slid after a major hack.", "BTC positive; ETH negative"),

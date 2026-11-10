@@ -1,14 +1,8 @@
-"""Standardise the expansion sources into versioned documents (text-expansion-1.0).
+"""Turn the news and official sources into documents.
 
     python src/run_text_pipeline.py expansion-docs
 
-Output: data/processed/text/text-expansion-1.0/
-  documents_development.jsonl  2023-2024 (all collected records; eligibility flagged)
-  documents_holdout_2025.jsonl 2025 (stored separately; not annotated)
-  coverage_monthly.csv, coverage_summary.json, event_groups.csv
-
-Never invents text or timestamps: date-only sources keep precision "date" and
-get no daily boundary. Current page wording is not proof of historical wording.
+Writes data/processed/text/text-expansion-1.0/. Date-only sources get no daily boundary.
 """
 import csv
 import gzip
@@ -50,8 +44,7 @@ TAG = re.compile(r"<[^>]+>")
 
 
 def _text(s):
-    # Decode entities first: some feeds escape their HTML (&lt;p&gt;), which must
-    # become real tags before stripping. Decode again after stripping.
+    # some feeds escape their HTML, so decode before and after stripping tags
     s = html.unescape(s or "")
     s = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", s)
     s = re.sub(r"(?i)<br\s*/?>|</p>|</h\d>|</li>", "\n", s)
@@ -100,7 +93,7 @@ def _base(src_key, rec_id, url, title, lede, body, published, precision, origina
     body_only = [t for t in R.targets_for(full) if t not in named]
     targets = named or ([spec["scope_default"]] if spec["scope_default"] else [])
     if not targets and body_only and spec["channel"] != "news":
-        targets = ["crypto_general"]          # official document mentions crypto only in the body
+        targets = ["crypto_general"]
     ctype = R.content_type(title, categories) if src_key == "newsbtc" else "news_or_statement"
     reasons = []
     if language != "en":
@@ -135,8 +128,6 @@ def _base(src_key, rec_id, url, title, lede, body, published, precision, origina
                                        "publisher_scope_not_named" if targets and spec["scope_default"] else
                                        "crypto_mentioned_in_body_only" if targets else None),
         targets_mentioned_in_body_only=body_only,
-        # Sentiment is scored only toward BTC, ETH or crypto in general (the research question);
-        # other named assets (XRP, SOL, DOGE, NFTs...) stay as targets without sentiment.
         sentiment_targets=[t for t in targets if t in ("BTC", "ETH", "crypto_general")],
         related_groups=dict(duplicate_of=None, event_group_id=None, event_group_method=None),
         quality_flags=dict(body_missing=not body, lede_missing=not lede), **(extra or {}))
@@ -193,15 +184,14 @@ def parse_rss(src_key):
         dt = local.astimezone(timezone.utc)
         if local.year not in (2023, 2024, 2025):
             continue
-        # A clock time of exactly 00:00:00 in the feed's own offset means "date only";
-        # converting it to UTC would invent a time (e.g. 00:00 -0400 -> 04:00Z).
+        # 00:00:00 in the feed's own offset means date only
         midnight_local = local.time() == datetime.min.time()
         e = by_url.get(it["link"])
         body, raw_file, raw_sha, retrieved = _text(it["description"]), f"{d.name}/feed.xml.gz", feed_e.get("sha256"), \
             feed_e.get("retrieved_at_utc")
         precision, original = (("date", local.date().isoformat()) if midnight_local else ("second", it["pubdate"]))
         if midnight_local:
-            dt = datetime(local.year, local.month, local.day, tzinfo=timezone.utc)   # calendar date only
+            dt = datetime(local.year, local.month, local.day, tzinfo=timezone.utc)
         if e:
             page = _gz(d / f"{e['key'][5:]}.html.gz").decode("utf-8", "replace")
             paras = re.findall(r"<p[^>]*>(.*?)</p>", page, re.S)
@@ -289,12 +279,11 @@ def _norm_title(t):
 
 
 def group_events(docs):
-    """Duplicates and related documents. Explicit links are certain; title similarity is flagged uncertain."""
     by_url = {}
     for d in docs:
         by_url[(d["source_url"] or "").rstrip("/").split("?")[0]] = d["document_id"]
     gid = {}
-    # 1. exact duplicate titles within a source and day
+    # 1. duplicate titles within a source and day
     seen = {}
     for d in sorted(docs, key=lambda x: x["document_id"]):
         k = (d["source"]["source_key"], (d["title"] or "").strip().lower(), d["timestamp"]["published_date"])
@@ -302,7 +291,7 @@ def group_events(docs):
             d["related_groups"]["duplicate_of"] = seen[k]
         else:
             seen[k] = d["document_id"]
-    # 2. news article links to an official document we collected -> same event (certain)
+    # 2. news article linking to an official document
     official = {u: i for u, i in by_url.items() if re.search(r"sec\.gov|cftc\.gov|kraken\.com|ethereum\.org|bitcoincore|vitalik", u)}
     links = 0
     for d in docs:
@@ -316,7 +305,7 @@ def group_events(docs):
                                            event_group_certainty="certain")
                 links += 1
                 break
-    # 3. official doc <-> news headline similarity within 2 days (uncertain)
+    # 3. similar headlines within 2 days
     off_docs = [d for d in docs if d["channel"] != "news" and d["eligibility"]["eligible"] and d["timestamp"]["published_date"]]
     news = [d for d in docs if d["channel"] == "news" and d["eligibility"]["eligible"] and d["timestamp"]["published_date"]]
     by_day = defaultdict(list)
@@ -347,8 +336,6 @@ def group_events(docs):
 
 
 def from_inputs():
-    """Rebuild documents from the compact input CSVs (the pipeline's starting point).
-    parse_* functions above are kept to regenerate those CSVs from raw downloads."""
     from . import inputs
     docs = []
     for key in ("newsbtc", "official"):
@@ -383,7 +370,6 @@ def build(from_raw=False):
             docs += parse_rss(s)
     else:
         docs = from_inputs()
-    # de-duplicate downloads of the same record (same document_id)
     uniq, dup_dl = {}, 0
     for d in docs:
         if d["document_id"] in uniq:

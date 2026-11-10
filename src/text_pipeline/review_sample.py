@@ -1,26 +1,11 @@
-"""Human-review samples: calibration round and main review options.
+"""Build the samples for human review.
 
-    python src/run_text_pipeline.py review-sample                 # dry run: both options
-    python src/run_text_pipeline.py review-sample calibration     # writes the 12-post calibration round
-    python src/run_text_pipeline.py review-sample write weekend   # main batch (only after approval)
+    python src/run_text_pipeline.py review-sample
+    python src/run_text_pipeline.py review-sample calibration
+    python src/run_text_pipeline.py review-sample write weekend
     python src/run_text_pipeline.py review-sample write full
 
-Sampling frame: development-period social posts (2023-2024). Groups are
-DISJOINT and each item records its inclusion probability:
-  CAL  12 calibration posts chosen by documented category rules; their related
-       groups are removed from every other block and never used for evaluation.
-  A    census of posts with a v2 crypto cue (inclusion probability 1).
-  B1   stratified random sample of NON-risk no-cue posts, by actor x quarter
-       (probability n_h / N_h).
-  B2   simple random sample of RISK no-cue posts: crypto-like handle substring
-       or crypto-site link (probability n / N_risk). Deliberately enriched.
-  C    random company-news headlines from the expanded collection, by ticker.
-Population-level miss rates for no-cue posts are estimated by weighting B1 and
-B2 with 1 / inclusion probability; B2 alone never represents the archive.
-
-Raters never see AI output, model predictions, routes, block names or market
-data; A and B items are shuffled together. Related posts (same exact-text
-group or repost parent) share a split: 30% development, 70% evaluation.
+Raters never see the model's labels.
 """
 import csv
 import hashlib
@@ -39,13 +24,12 @@ OPTIONS = {
 }
 DEV_SHARE = 0.30
 RATERS = ["R1", "R2", "R3", "R4"]
-# Planning guesses until the calibration round measures real times.
 SECONDS = dict(A=45, B=15, C=30)
 RISK_HANDLE = re.compile(r"(?<!\w)@\w*(?:crypto|btc|doge|coin|eth|satoshi|nft|bitcoin)\w*", re.I)
 RISK_LINK = re.compile(r"https?://(?:www\.)?(?:coindesk|cointelegraph|theblock|decrypt|bitcoinmagazine|"
                        r"binance|coinbase|coinmarketcap|coingecko)\.", re.I)
 CAL_DIR = config.ROOT / "data/review/calibration_v1"
-CAL_CATEGORIES = [   # (label, predicate on (doc, v2 annotation))
+CAL_CATEGORIES = [
     ("explicit_bitcoin", lambda d, a: a["label"] == "explicit_crypto_text" and "BTC" in a["target_candidates"]),
     ("explicit_crypto_general", lambda d, a: a["label"] == "explicit_crypto_text" and a["target_candidates"] == ["crypto_general"]),
     ("nft_collectibles", lambda d, a: "NFT_COLLECTIBLES" in a["target_candidates"]),
@@ -67,7 +51,6 @@ _RT_PREFIX = re.compile(r"^(?:RT:?\s*(?:https?://\S+)?\s*|RT @\w+:?\s*)", re.I)
 
 
 def content_key(d):
-    """Near-duplicate key: text without repost prefix, links, handles, case or spacing."""
     t = _RT_PREFIX.sub("", d["text_clean"] or "")
     t = re.sub(r"https?://\S+|(?<!\w)@\w+", " ", t)
     t = re.sub(r"\W+", " ", t).strip().lower()
@@ -75,8 +58,6 @@ def content_key(d):
 
 
 def suffix_key(d):
-    """Second key from the END of the text: survives glued repost handles
-    ('RT @realDonaldTrumpBack by...'); skipped for text cut off with '…'."""
     raw = (d["text_clean"] or "").rstrip()
     if raw.endswith("…"):
         return None
@@ -86,7 +67,6 @@ def suffix_key(d):
 
 
 def build_groups(docs):
-    """Union related posts (same near-duplicate text, same repost/quote parent, parent itself)."""
     parent = {}
 
     def find(x):
@@ -216,8 +196,8 @@ def build(option, docs, v2):
 
 def summarise(option, items, news, population):
     blocks = Counter(i["block"] for i in items)
-    sent_items = blocks["A"] + len(news)          # always get target + sentiment questions
-    rel_first = blocks["B1"] + blocks["B2"]      # relevance first; sentiment only if a rater says yes
+    sent_items = blocks["A"] + len(news)
+    rel_first = blocks["B1"] + blocks["B2"]
     ratings = 2 * (len(items) + len(news))
     secs = 2 * (blocks["A"] * SECONDS["A"] + rel_first * SECONDS["B"] + len(news) * SECONDS["C"])
     return dict(option=option, seed=SEED, population=population,
@@ -279,7 +259,7 @@ def _workbook(path, rows, timing=False):
                    r["target_fixed"], None, None, None, None, None])
         c = ws.cell(row=ws.max_row, column=5)
         c.value = r["text"]
-        c.data_type = "s"     # always text, never a formula
+        c.data_type = "s"
     for col, formula in CHOICES.items():
         dv = DataValidation(type="list", formula1=formula, allow_blank=True)
         ws.add_data_validation(dv)
@@ -311,7 +291,7 @@ def write_calibration():
     for i, (label, k, pool) in enumerate(cal, 1):
         rows.append(dict(item_id=f"P{i:02d}", **_social_row(docs[k])))
     rng = random.Random(SEED + 7)
-    for r in RATERS:   # every rater rates all 12, in a different order
+    for r in RATERS:
         order = rows[:]
         rng.shuffle(order)
         _workbook(CAL_DIR / "for_raters" / f"calibration_{r}.xlsx", order, timing=True)

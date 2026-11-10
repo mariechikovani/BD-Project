@@ -1,11 +1,5 @@
-"""Systematic 2023-2024 cross-check of the Trump archive against trumpstruth.org.
-
-Approved by Jade (2026-10-31) as a coverage check only: records found only in
-trumpstruth.org are reported, not silently added to the dataset.
-
-Access: public RSS feed (robots.txt allows all; no terms page found). Requests
-are sequential, 2 s apart, in overlapping weekly windows; any window that hits
-the 500-item cap is split into single days. Raw XML responses are saved.
+"""Check the Trump archive against trumpstruth.org for 2023-2024.
+Posts found only on trumpstruth.org are reported, not added.
 
   python src/run_text_pipeline.py trumpstruth fetch
   python src/run_text_pipeline.py trumpstruth compare
@@ -32,13 +26,13 @@ BASE = config.ROOT / "data/raw/crosscheck/trumpstruth"
 OUT = config.MANIFESTS / "crosscheck_trumpstruth"
 NS = {"ts": "https://truthsocial.com/ns", "tt": "https://www.trumpstruth.org/rss-extensions",
       "media": "http://search.yahoo.com/mrss/"}
-START, END = date(2022, 12, 30), date(2025, 1, 2)   # padded; filtered to UTC dev period later
+START, END = date(2022, 12, 30), date(2025, 1, 2)
 
 
 def _windows():
     d = START
     while d <= END:
-        yield d, min(d + timedelta(days=7), END)   # overlapping by one day; deduplicated later
+        yield d, min(d + timedelta(days=7), END)
         d += timedelta(days=7)
 
 
@@ -69,7 +63,7 @@ def stage_fetch():
                 time.sleep(DELAY)
             first = False
             n = _get_window(run_dir, s, e, log)
-            if n is not None and n >= 500:      # cap reached: split into days
+            if n is not None and n >= 500:
                 d = s
                 while d <= e:
                     time.sleep(DELAY)
@@ -121,9 +115,9 @@ def stage_compare():
         if start <= p < end:
             ours[str(r["id"])] = dict(r, published=p)
     shared = ours.keys() & tt_dev.keys()
-    only_ours = sorted(ours.keys() - tt.keys())          # not in trumpstruth at any date
+    only_ours = sorted(ours.keys() - tt.keys())
     only_tt = sorted(tt_dev.keys() - ours.keys())
-    edge_ours = sorted((ours.keys() - tt_dev.keys()) & tt.keys())   # boundary-date mismatch
+    edge_ours = sorted((ours.keys() - tt_dev.keys()) & tt.keys())
     text_cmp, dt_diffs, rows = Counter(), [], []
     mojibake_shared = 0
     for oid in sorted(shared):
@@ -143,7 +137,6 @@ def stage_compare():
             kind = "one_side_blank"
         elif _norm(b["text"]).startswith(_norm(ours_clean)) and re.search(
                 r"\n(?:Quoted|Reposted) ", b["text"][max(len(ours_clean) - 3, 0):]):
-            # trumpstruth appends the quoted/reposted post; our archive lacks that context.
             kind = "trumpstruth_appends_quoted_or_reposted_post"
         elif _norm(b["text"]).startswith(_norm(ours_clean)):
             kind = "ours_is_prefix_of_longer_trumpstruth_text"

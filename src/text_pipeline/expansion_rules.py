@@ -1,14 +1,7 @@
-"""Versioned eligibility, target and content-type rules for the expansion dataset.
+"""Rules for which news and official documents count, and which targets they mention.
 
-RULES_VERSION = expansion-rules-1.0 (defined 2026-11-01 on 2023-2024 data
-structure only; no market data used). Targets are assigned only when named:
-  BTC  - bitcoin, btc, satoshi(s), sats-as-bitcoin units, lightning network
-  ETH  - ethereum, ether, eth, vitalik? (no: a person is not the asset)
-  DOGE_COIN - dogecoin, $doge
-  NFT_COLLECTIBLES - nft(s), digital collectibles / trading cards
-  other_crypto_asset - other named coins/tokens from a fixed list
-  crypto_general - general crypto/digital-asset/blockchain/stablecoin/DeFi
-NFTs and general crypto statements are never mapped to ETH.
+Targets: BTC, ETH, crypto_general, DOGE_COIN, NFT_COLLECTIBLES and other coins.
+A target is only set when it is named in the text.
 """
 import re
 
@@ -25,7 +18,6 @@ T_GENERAL = re.compile(r"\bcrypto\w*\b|\bdigital assets?\b|\bvirtual currenc(y|i
                        r"\bstablecoins?\b|\bdefi\b|\bdecentrali[sz]ed finance\b|\btokeni[sz]\w+\b|\bweb3\b|"
                        r"\baltcoins?\b|\bmemecoins?\b|\bcbdcs?\b|\bcrypto[- ]assets?\b|\bspot (bitcoin|ether) etfs?\b",
                        re.I)
-# Ambiguous ticker-like words only count with crypto context nearby.
 AMBIG_OTHER = {"sol", "ada", "link", "ton", "atom", "sui", "ripple", "optimism", "polygon", "avalanche", "tron"}
 
 PRICE_COMMENTARY = re.compile(

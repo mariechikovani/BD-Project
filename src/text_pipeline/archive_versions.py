@@ -1,8 +1,5 @@
-"""Download a newer copy of a third-party archive and compare it with ours.
-
-The original files in data/raw/social/ are never replaced. Each download goes
-to data/raw/social/versions/<retrieval_utc>_<label>/ with a provenance file
-recording the URL, HTTP headers, genuine retrieval time and checksum.
+"""Download a newer copy of a social media archive and compare it with ours.
+The original files are never replaced.
 
 Usage:
   python -m text_pipeline.archive_versions download <label> <url> <filename>

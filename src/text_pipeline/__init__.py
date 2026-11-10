@@ -1,1 +1,1 @@
-"""News and social-media text pipeline (Jade's component of BD-Project)."""
+"""Text and sentiment pipeline."""

@@ -1,16 +1,8 @@
-"""Command-line entry point for the text pipeline.
+"""Run one step of the text pipeline:
 
-Run from the BD-Project folder with the bd-sentiment environment active:
+    python src/run_text_pipeline.py <step>
 
-    python src/run_text_pipeline.py manifest     # checksums, counts, duplicates
-    python src/run_text_pipeline.py documents    # standardised documents + reports
-    python src/run_text_pipeline.py screen-v1    # reproduce screening v1 and compare
-    python src/run_text_pipeline.py news-meta    # fetch publication metadata (network)
-    python src/run_text_pipeline.py exports      # provisional daily exports
-    python src/run_text_pipeline.py mongo-load   # load into local MongoDB
-    python src/run_text_pipeline.py mongo-verify # reconcile counts
-    python src/run_text_pipeline.py mongo-backup # dump + restore into a test database
-    python src/run_text_pipeline.py mongo-queries # example queries (read-only)
+The steps and their order are in docs/text/README.md.
 """
 import sys
 from pathlib import Path
@@ -26,7 +18,6 @@ STEPS = {
     "news-meta": ("text_pipeline.news_metadata", "main"),
     "exports": ("text_pipeline.exports", "main"),
     "ars": ("text_pipeline.news_ars", "main"),
-    "guardian": ("text_pipeline.news_guardian", "main"),
     "trumpstruth": ("text_pipeline.crosscheck_trumpstruth", "main"),
     "relevance-v2": ("text_pipeline.relevance_v2", "main"),
     "sentiment": ("text_pipeline.sentiment", "main"),
@@ -38,7 +29,6 @@ STEPS = {
     "llm-local": ("text_pipeline.llm_local_run", "main"),
     "expansion-docs": ("text_pipeline.expansion_documents", "main"),
     "expansion-out": ("text_pipeline.expansion_outputs", "main"),
-    "llm": ("text_pipeline.llm_annotate", "main"),
     "mongo-load": ("text_pipeline.mongo_store", "main_load"),
     "mongo-verify": ("text_pipeline.mongo_store", "main_verify"),
     "mongo-backup": ("text_pipeline.mongo_backup", "main"),

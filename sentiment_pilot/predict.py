@@ -1,9 +1,4 @@
-"""Try a trained baseline on a company-specific headline.
-
-The input text is prepared the same way as during training: original or
-masked company names. Newer models record this in the saved bundle; for the
-two saved October 2026 models (which do not) pass --preprocessing.
-"""
+"""Label one headline with the saved pilot model."""
 import argparse
 from pathlib import Path
 import joblib

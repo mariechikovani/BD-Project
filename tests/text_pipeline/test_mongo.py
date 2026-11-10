@@ -1,8 +1,4 @@
-"""Idempotent loading and annotation history against a throwaway test database.
-
-Uses a uniquely named database created and removed by this test only.
-Skipped automatically when no local MongoDB is running.
-"""
+"""Tests for MongoDB loading. Skipped if MongoDB is not running."""
 import uuid
 
 import pytest
@@ -20,7 +16,7 @@ def db():
         pytest.skip("local MongoDB not running")
     name = f"bd_text_unittest_{uuid.uuid4().hex[:8]}"
     yield client[name]
-    client.drop_database(name)  # only the database this test created
+    client.drop_database(name)
     client.close()
 
 

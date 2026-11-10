@@ -1,23 +1,8 @@
-"""Relevance screening v2: review routing for every development-period post.
+"""Sort every 2023-2024 post by how it mentions crypto, to pick posts for review.
 
-Approved by Jade (2026-10-31) as a REVIEW-ROUTING tool, not final relevance
-labels. v1 (src/screen_social_posts.py) is preserved unchanged.
-
-Each post gets exactly one route (priority order):
-  1 explicit_crypto_text            explicit crypto term in the post body
-                                    (handles and URLs removed); includes Dogecoin
-  2 doge_government_wording         'doge' with explicit government wording
-  3 doge_government_handle_only     'doge' only as the @DOGE handle (NOT treated
-                                    as definitely government-related)
-  4 doge_token_unresolved           bare 'DOGE' token, context unclear
-  5 crypto_cue_only_in_handle_or_url  crypto term only inside a handle/URL
-  6 context_dependent_term          ambiguous term (coin, token, wallet, mining...)
-  7 no_crypto_cue                   none of the above
-Routes 1-6 are "cue present" and go to human review; route 7 is audited by a
-random sample to look for missed relevant content.
-
-Target candidates (for review, not final): BTC, ETH, DOGE_COIN, crypto_general.
-A post can name more than one. Nothing is assigned BTC/ETH unless named.
+Routes: explicit crypto text, DOGE government wording, @DOGE handle only,
+unclear DOGE, crypto only in a handle or link, ambiguous words (coin, wallet...),
+or no crypto cue.
 """
 import csv
 import hashlib
@@ -27,8 +12,6 @@ from collections import Counter
 
 from . import config, textclean
 
-# 2.1 = same routing rules as 2.0; context_flags corrected after Truth Social
-# "RT: <url>" posts were reclassified as quotes (2026-10-31). 2.0 stays in MongoDB as history.
 METHOD = dict(method_id="crypto_relevance_routing", method_version="2.1",
               annotator="src/text_pipeline/relevance_v2.py")
 
@@ -52,7 +35,6 @@ TARGET_RULES = [
     ("BTC", re.compile(r"\bbitcoins?\b|\bbitcoiners?\b|\bbtc\b|\$btc\b|\bsatoshi\b|lightning\s+network", re.I)),
     ("ETH", re.compile(r"\bethereum\b|\beth\b|\$eth\b", re.I)),
     ("DOGE_COIN", re.compile(r"\bdogecoin\b|\$doge\b|#dogecoin", re.I)),
-    # NFTs/collectibles are kept apart: not Bitcoin- or Ethereum-specific.
     ("NFT_COLLECTIBLES", re.compile(r"\bnfts?\b|digital\s+trading\s+cards?", re.I)),
 ]
 
@@ -124,7 +106,6 @@ def compare(out=None):
             docs[d["document_id"]] = d
     cross = Counter((v1[k]["label"], v2[k]["label"]) for k in v2)
     by_actor = Counter((docs[k]["actor"]["actor_id"], v2[k]["label"]) for k in v2)
-    # DOGE reconciliation: population = development posts whose v1 terms include 'doge'.
     doge_pop = [k for k, a in v1.items() if "doge" in a["matched_terms"]]
     doge_only = [k for k in doge_pop if v1[k]["matched_terms"] == ["doge"]]
     doge_table = Counter(v2[k]["label"] for k in doge_only)

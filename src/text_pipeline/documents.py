@@ -1,15 +1,6 @@
-"""Steps 2-3: standardised documents, targets, annotations and quality reports.
+"""Build documents, targets and annotations for the social posts and news pilot.
 
-Outputs go to data/processed/text/<PROCESSING_VERSION>/ :
-  documents_development.jsonl   one record per source document, 2023-2024
-  documents_holdout_2025.jsonl  2025 records, stored separately and not analysed
-  document_targets.jsonl        document -> company/asset/topic links
-  annotations.jsonl             provenance-tagged relevance/sentiment decisions
-  quality_summary.json, coverage_monthly.csv, coverage_daily.csv
-  build_info.json               counts and input checksums for reconciliation
-
-Large .jsonl files are git-ignored; rerun this step to rebuild them.
-Outputs are deterministic: the same inputs give byte-identical files.
+Writes data/processed/text/<version>/, with 2023-2024 and 2025 in separate files.
 """
 import csv
 import hashlib
@@ -35,7 +26,6 @@ def short_hash(*parts, n=16) -> str:
 
 
 def parse_count(value):
-    """'1,422' -> 1422; blank/None -> None (kept explicit, not zero)."""
     if value is None:
         return None
     s = str(value).replace(",", "").strip()
@@ -60,16 +50,12 @@ def relationship_x(text: str) -> dict:
 def relationship_truth(text: str) -> dict:
     m = RT_TS_LINK.match(text)
     if m:
-        # "RT: <status URL><comment>" is a QUOTE: the text after the URL is the
-        # author's own comment on the quoted post (confirmed against trumpstruth.org
-        # post types, 2026-10-31). The quoted post's text is not in this archive.
+        # "RT: <url><text>" is a quote: the text after the URL is the author's own comment
         return dict(post_type="quote", quoted_handle=m.group(2), quoted_handle_certain=True,
                     parent_url=m.group(1), parent_source_record_id=m.group(3),
                     parent_document_id=f"truthsocial:{m.group(3)}")
     m = RT_TS_HANDLE.match(text)
     if m:
-        # The archive joins handle and text with no separator ("RT @catturd2Traitors."),
-        # so where the handle ends is uncertain.
         return dict(post_type="repost", reposted_handle=m.group(1),
                     reposted_handle_certain=False)
     if LEADING_MENTION.match(text):
@@ -78,7 +64,6 @@ def relationship_truth(text: str) -> dict:
 
 
 def build_social_documents(source_key: str, src: dict, manifest_entry: dict):
-    """Yield standardised documents for every record (all periods)."""
     rows = sources.read_records(src)
     seen = {}
     for r in rows:
@@ -86,8 +71,6 @@ def build_social_documents(source_key: str, src: dict, manifest_entry: dict):
         core = sources.core_fields(src["platform"], rec)
         rid = core["source_record_id"]
         if rid in seen:
-            # Duplicate ID within the archive: keep the first row as the document and
-            # attach the later copy as a variant (nothing is deleted).
             seen[rid]["source"]["duplicate_rows"].append(dict(
                 source_row=r["source_row"],
                 identical_record=rec == seen[rid]["source_record"],
@@ -109,7 +92,7 @@ def build_social_documents(source_key: str, src: dict, manifest_entry: dict):
         else:
             rel = relationship_truth(text or "")
             items = rec.get("media") or []
-            if isinstance(items, str):          # input CSV stores the media list as JSON text
+            if isinstance(items, str):
                 items = json.loads(items or "[]")
             media = dict(status="present" if items else "none_listed", count=len(items))
             engagement = dict(replies=parse_count(rec.get("replies_count")),
@@ -123,8 +106,6 @@ def build_social_documents(source_key: str, src: dict, manifest_entry: dict):
             media_only=flags["blank_text"] and media["status"] == "present",
             blank_without_listed_media=flags["blank_text"] and media["status"] != "present",
             ends_with_ellipsis=bool(ENDS_ELLIPSIS.search(t)),
-            # A repost ending in "…" is only SUSPECTED truncated; confirmation needs a
-            # source comparison or archive documentation (truncation_confirmed stays None).
             suspected_truncation=bool(ENDS_ELLIPSIS.search(t)) and rel["post_type"] == "repost",
             truncation_confirmed=None,
             trailing_null_token=bool(TRAILING_NULL.search(t)),
@@ -183,7 +164,6 @@ def build_social_documents(source_key: str, src: dict, manifest_entry: dict):
 
 
 def build_news_documents(manifest_entry: dict):
-    """176 article documents + 177 target links + 2 annotations per observation."""
     with config.NEWS_PILOT_LABELS.open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     articles, targets, annotations = {}, [], []
@@ -275,12 +255,6 @@ def build_news_documents(manifest_entry: dict):
 
 
 def attach_news_metadata(news_docs):
-    """Store page publication/modification metadata with provenance (approved 2026-10-31).
-
-    Primary (strict) features stay date-only-excluded. An *exploratory* boundary is
-    added only when the page date agrees with the pilot date and the URL belongs to
-    the listed publisher. Neither condition verifies the original wording.
-    """
     path = config.ROOT / "data/input/news_pilot_page_metadata.csv"
     with path.open(encoding="utf-8", newline="") as f:
         meta = {r["article_id"]: r for r in csv.DictReader(f)}
@@ -335,7 +309,6 @@ def attach_news_metadata(news_docs):
 
 
 def merge_archive_versions(hold_docs, original_ids):
-    """Merge the approved newer Trump copy into the 2025 holdout by post ID."""
     spec = config.ARCHIVE_VERSIONS["trump_truthsocial"]
     path = config.ROOT / spec["path"]
     if not path.exists():
@@ -383,17 +356,15 @@ EXPANDED_NEWS = {
         publisher="The Guardian", collection="Guardian Open Platform search, queries v1.0",
         collection_version="guardian-api-1.0", id_field="guardian_id"),
 }
-# Fields that were empty strings (not missing) in the original records.
 KEEP_EMPTY_STRING = {"company_in_headline", "company_in_body_only", "crypto_terms_headline",
                      "crypto_terms_description", "slug_company_terms"}
-KEEP_STRING_BOOL = {"slug_crypto_term"}          # stored as text in the original records
+KEEP_STRING_BOOL = {"slug_crypto_term"}
 INT_FIELDS = {"body_chars"}
 NEWS_RULE = dict(method_id="news_headline_eligibility", method_version="1.0",
                  annotator="src/text_pipeline/news_ars.py:classify")
 
 
 def build_expanded_news(pilot_docs):
-    """Documents, targets and eligibility annotations for systematically collected news."""
     pilot_by_url = {(d["source_url"] or "").rstrip("/"): d["document_id"] for d in pilot_docs}
     docs, targets, anns, stats = [], [], [], Counter()
     for key, spec in EXPANDED_NEWS.items():
@@ -406,7 +377,7 @@ def build_expanded_news(pilot_docs):
         with path.open(encoding="utf-8", newline="") as fh:
             rows = list(csv.DictReader(fh))
         for r in rows:
-            for k, v in list(r.items()):          # CSV stores booleans/empties as text
+            for k, v in list(r.items()):
                 if k in INT_FIELDS and v.isdigit():
                     r[k] = int(v)
                 elif v in ("True", "False") and k not in KEEP_STRING_BOOL:
@@ -502,13 +473,6 @@ CONTEXT_SPLIT = re.compile(r"\n(Quoted|Reposted) ")
 
 
 def attach_crosscheck_versions(dev_docs):
-    """Store trumpstruth.org's version of each dev Trump post as a separate source version.
-
-    Context policy: the actor's own text (primary archive) is what humans and
-    models judge. Text that trumpstruth.org appends from a quoted/reposted post
-    is kept separately as `appended_context_text` and is never attributed to the
-    actor. 'removed' and 'post_type' are values SUPPLIED by trumpstruth.org.
-    """
     from . import inputs
     if not inputs.path("trumpstruth").exists():
         return dict(status="no_crosscheck_input")
@@ -519,7 +483,7 @@ def attach_crosscheck_versions(dev_docs):
                                     published_at_utc=timeutils.parse_iso_utc(r["published_at_utc"])["published_at_utc"])
         retrieved[r["source_file"]] = r["retrieved_at_utc"]
 
-    class run:                                   # provenance label for the stored versions
+    class run:
         name = "trumpstruth-rss-20261031T111027Z"
     stats = Counter()
     for d in dev_docs:
@@ -560,7 +524,6 @@ def attach_crosscheck_versions(dev_docs):
 
 
 def add_exact_text_groups(docs):
-    """Group identical non-trivial cleaned texts per actor (flag only, nothing removed)."""
     groups = defaultdict(list)
     for d in docs:
         t = re.sub(r"\s+", " ", (d["text_clean"] or "")).strip().lower()
@@ -654,7 +617,7 @@ def build(out_dir: Path | None = None, replace: bool = False) -> dict:
         if d["source"]["source_key"] == "musk_x":
             d["relationship"]["authorship"] = ("repost_of_other_account" if d["relationship"]["post_type"] == "repost"
                                                else "own_text_unverified")
-            d["relationship"]["quoted_context_available"] = None   # unknown: archive has no quote data
+            d["relationship"]["quoted_context_available"] = None
     n_groups = add_exact_text_groups(dev)
     add_exact_text_groups(hold)
     dev_all = dev + news_docs + [d for d in exp_docs if d["period"] == "development"]

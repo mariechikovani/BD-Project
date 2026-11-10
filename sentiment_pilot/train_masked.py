@@ -1,4 +1,4 @@
-"""Train a reproducible baseline on approved, AI-assisted sentiment labels."""
+"""Train and cross-validate the pilot model with company names hidden."""
 from __future__ import annotations
 
 import argparse
@@ -29,7 +29,6 @@ SEED = 42
 
 
 def text_input(headline: str, ticker: str) -> str:
-    """Include the named target without giving the classifier any label metadata."""
     import re
     pattern = r"\b(?:" + re.escape(TARGETS[ticker]) + "|" + re.escape(ticker) + r")\b"
     masked = re.sub(pattern, "TARGET_COMPANY", headline, flags=re.IGNORECASE)
@@ -37,7 +36,7 @@ def text_input(headline: str, ticker: str) -> str:
 
 
 def make_pipeline() -> Pipeline:
-    # A fresh vectorizer is fitted inside each training fold to avoid leakage.
+    # fit the vectorizer inside each fold (no leakage)
     return Pipeline([
         ('tfidf', TfidfVectorizer(ngram_range=(1, 2), min_df=1,
                                 max_features=10000, sublinear_tf=True)),

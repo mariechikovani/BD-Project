@@ -1,14 +1,5 @@
-"""Step 9: export the project database and test restoring it elsewhere.
-
-1. `mongodump` writes one gzip archive of the project database to
-   data/backups/mongodb/<timestamp>/ (git-ignored; record its checksum).
-2. `mongorestore` restores that archive into a *separate* test database
-   (default: bd_text_pipeline_restore_test). The source database is untouched.
-3. Every collection is compared: counts, and a hash over all records sorted by _id.
-
-The test database must not already exist. If it does (from an earlier test),
-pass --replace-test-db: this drops only that test database, and only if it
-carries the marker this script writes after a successful restore.
+"""Back up the MongoDB database, restore the backup into a separate test
+database, and compare every collection.
 """
 import hashlib
 import json

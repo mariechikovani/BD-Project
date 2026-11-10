@@ -1,14 +1,9 @@
-"""Evaluate returned human ratings (run only after raters return workbooks).
+"""Compare returned human ratings with each other and with the model labels.
 
-  python src/run_text_pipeline.py evaluate agreement    # human agreement, both splits
-  python src/run_text_pipeline.py evaluate methods      # methods vs adjudicated labels
+  python src/run_text_pipeline.py evaluate agreement
+  python src/run_text_pipeline.py evaluate methods
 
-Inputs:
-  data/review/review_batch_v1/returned/review_R*.xlsx  (raters' files, unchanged)
-  data/review/review_batch_v1/adjudication.csv         (item_id, question, final_label,
-                                                        adjudicators, note) - optional
-Original ratings are never edited; adjudicated labels live in their own file.
-Method comparison uses ONLY the 'evaluation' split and is meant to be run once.
+Raters' files go in data/review/review_batch_v1/returned/.
 """
 import csv
 import json
@@ -85,7 +80,7 @@ def main(argv=None):
         final = defaultdict(dict)
         for r in csv.DictReader(adj_path.open(encoding="utf-8")):
             final[r["item_id"]][r["question"]] = r["final_label"]
-        for i, k in key.items():   # agreed items need no adjudication
+        for i, k in key.items():
             ra, rb = ratings[i][k["rater_a"]], ratings[i][k["rater_b"]]
             for q in QUESTIONS:
                 if ra[q] == rb[q] and q not in final[i]:

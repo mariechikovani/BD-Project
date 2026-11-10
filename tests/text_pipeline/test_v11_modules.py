@@ -1,5 +1,4 @@
-"""Relevance v2 routing, news eligibility, cross-check text handling and the
-review-sample design (all inputs SYNTHETIC)."""
+"""Tests for relevance routing, news eligibility and the review sample."""
 import random
 
 import pytest
@@ -15,7 +14,6 @@ from text_pipeline import news_ars, relevance_v2 as rv, review_sample as rs
     ("@SenX @DOGE Great", "doge_government_handle_only"),
     ("Who let the DOGE out?", "doge_token_unresolved"),
     ("@crypto yes", "crypto_cue_only_in_handle_or_url"),
-    # A crypto-like username alone is not a cue; such posts go to the risk-enriched audit.
     ("@CryptoWhale yes", "no_crypto_cue"),
     ("see https://example.com/bitcoin-news", "crypto_cue_only_in_handle_or_url"),
     ("Nice coin collection", "context_dependent_term"),

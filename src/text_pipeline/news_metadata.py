@@ -1,19 +1,5 @@
-"""Step 8a: retrieve current publication metadata for news-pilot articles.
-
-Approved by Jade (2026-10-31). Each article page is fetched once, politely,
-and saved unchanged (gzip) as evidence. The pilot headline and date are never
-replaced; page metadata is stored as a separate, timestamped observation.
-
-Important limits (recorded in every output row):
-- A current page's publication timestamp does not prove that today's headline
-  or text existed at that time.
-- Fetch time is the genuine retrieval time; it is not a publication time.
-
-Outputs:
-  data/raw/news_metadata/<run_id>/<article_id>.html.gz   (git-ignored)
-  data/raw/news_metadata/<run_id>/fetch_log.jsonl         (git-ignored)
-  data/processed/text/news_metadata/<run_id>/news_page_metadata.csv
-  data/processed/text/news_metadata/<run_id>/run_summary.json
+"""Fetch the publication time of each news pilot article from its page.
+The pilot data itself is not changed.
 """
 import csv
 import gzip
@@ -54,7 +40,7 @@ def fetch(url: str) -> dict:
     except urllib.error.HTTPError as exc:
         return dict(ok=False, status=exc.code, error=f"HTTP {exc.code}",
                     retrieved_at_utc=timeutils.iso_z(started))
-    except Exception as exc:  # network errors are logged, never hidden
+    except Exception as exc:
         return dict(ok=False, status=None, error=f"{type(exc).__name__}: {exc}",
                     retrieved_at_utc=timeutils.iso_z(started))
 
@@ -117,7 +103,7 @@ def _utc(value):
         p = timeutils.parse_iso_utc(value)
     except timeutils.TimestampError:
         return None, None, "unparseable_or_no_offset"
-    offset_date = value[:10]  # calendar date in the offset the page states
+    offset_date = value[:10]
     return timeutils.iso_z(p["published_at_utc"]), offset_date, p["precision"]
 
 
