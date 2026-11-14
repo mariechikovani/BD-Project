@@ -79,6 +79,8 @@ python src/run_text_pipeline.py sentiment-v2 social
 python src/run_text_pipeline.py sentiment-v2 telegram
 python src/run_text_pipeline.py sentiment-v2 reddit
 python src/run_text_pipeline.py sentiment-v2-validate
+python src/run_text_pipeline.py sentiment-v2-public
+python src/run_text_pipeline.py sentiment-v2-fng
 python src/run_text_pipeline.py sentiment-v2-hourly
 python src/run_text_pipeline.py whale-hourly
 ```

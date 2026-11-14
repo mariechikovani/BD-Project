@@ -1,0 +1,90 @@
+{
+  "all_texts": {
+    "level_same_day": {
+      "n": 730,
+      "spearman": 0.44,
+      "p": 5.9e-36
+    },
+    "level_next_day": {
+      "n": 729,
+      "spearman": 0.468,
+      "p": 6.7e-41
+    },
+    "change_same_day": {
+      "n": 729,
+      "spearman": 0.139,
+      "p": 0.00017
+    },
+    "change_next_day": {
+      "n": 728,
+      "spearman": 0.125,
+      "p": 0.00073
+    }
+  },
+  "no_price_commentary": {
+    "level_same_day": {
+      "n": 730,
+      "spearman": 0.417,
+      "p": 4.2e-32
+    },
+    "level_next_day": {
+      "n": 729,
+      "spearman": 0.435,
+      "p": 6e-35
+    },
+    "change_same_day": {
+      "n": 729,
+      "spearman": 0.07,
+      "p": 0.06
+    },
+    "change_next_day": {
+      "n": 728,
+      "spearman": 0.103,
+      "p": 0.0056
+    }
+  },
+  "telegram": {
+    "level_same_day": {
+      "n": 730,
+      "spearman": 0.394,
+      "p": 1.8e-28
+    },
+    "level_next_day": {
+      "n": 729,
+      "spearman": 0.433,
+      "p": 1.1e-34
+    },
+    "change_same_day": {
+      "n": 729,
+      "spearman": -0.02,
+      "p": 0.59
+    },
+    "change_next_day": {
+      "n": 728,
+      "spearman": 0.171,
+      "p": 3.7e-06
+    }
+  },
+  "news": {
+    "level_same_day": {
+      "n": 726,
+      "spearman": 0.383,
+      "p": 9.6e-27
+    },
+    "level_next_day": {
+      "n": 725,
+      "spearman": 0.392,
+      "p": 5.6e-28
+    },
+    "change_same_day": {
+      "n": 725,
+      "spearman": 0.247,
+      "p": 1.7e-11
+    },
+    "change_next_day": {
+      "n": 724,
+      "spearman": 0.044,
+      "p": 0.24
+    }
+  }
+}
