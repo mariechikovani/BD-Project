@@ -2,45 +2,45 @@
   "all_texts": {
     "level_same_day": {
       "n": 730,
-      "spearman": 0.44,
-      "p": 5.9e-36
+      "spearman": 0.078,
+      "p": 0.036
     },
     "level_next_day": {
       "n": 729,
-      "spearman": 0.468,
-      "p": 6.7e-41
+      "spearman": 0.125,
+      "p": 0.00074
     },
     "change_same_day": {
       "n": 729,
-      "spearman": 0.139,
-      "p": 0.00017
+      "spearman": 0.038,
+      "p": 0.3
     },
     "change_next_day": {
       "n": 728,
-      "spearman": 0.125,
-      "p": 0.00073
+      "spearman": 0.195,
+      "p": 1.1e-07
     }
   },
   "no_price_commentary": {
     "level_same_day": {
       "n": 730,
-      "spearman": 0.417,
-      "p": 4.2e-32
+      "spearman": 0.029,
+      "p": 0.44
     },
     "level_next_day": {
       "n": 729,
-      "spearman": 0.435,
-      "p": 6e-35
+      "spearman": 0.075,
+      "p": 0.043
     },
     "change_same_day": {
       "n": 729,
-      "spearman": 0.07,
-      "p": 0.06
+      "spearman": -0.001,
+      "p": 0.97
     },
     "change_next_day": {
       "n": 728,
-      "spearman": 0.103,
-      "p": 0.0056
+      "spearman": 0.186,
+      "p": 4.5e-07
     }
   },
   "telegram": {
@@ -85,6 +85,28 @@
       "n": 724,
       "spearman": 0.044,
       "p": 0.24
+    }
+  },
+  "reddit": {
+    "level_same_day": {
+      "n": 730,
+      "spearman": -0.054,
+      "p": 0.14
+    },
+    "level_next_day": {
+      "n": 729,
+      "spearman": -0.01,
+      "p": 0.79
+    },
+    "change_same_day": {
+      "n": 729,
+      "spearman": -0.012,
+      "p": 0.74
+    },
+    "change_next_day": {
+      "n": 728,
+      "spearman": 0.179,
+      "p": 1.1e-06
     }
   }
 }

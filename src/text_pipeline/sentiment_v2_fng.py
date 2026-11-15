@@ -41,7 +41,8 @@ def main(argv=None):
     out = {}
     for name, sub in {"all_texts": items, "no_price_commentary": items[~items.price_commentary],
                       "telegram": items[items.source_group == "telegram"],
-                      "news": items[items.source_group == "news_official"]}.items():
+                      "news": items[items.source_group == "news_official"],
+                      "reddit": items[items.source_group == "reddit"]}.items():
         daily = sub.groupby("date_utc").score.mean()
         j = fng.join(daily.rename("sentiment"), how="inner")
         out[name] = dict(level_same_day=corr(j.sentiment, j.fear_greed),

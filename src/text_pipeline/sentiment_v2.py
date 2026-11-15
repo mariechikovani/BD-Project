@@ -21,8 +21,7 @@ OUT = config.ROOT / "data/processed/text/sentiment-v2"
 BATCH = 64
 MAX_TOKENS = 128
 TARGETS = ("BTC", "ETH", "crypto_general")
-SUBREDDIT_DEFAULT = {"Bitcoin": "BTC", "btc": "BTC", "ethereum": "ETH", "ethfinance": "ETH",
-                     "CryptoCurrency": "crypto_general", "CryptoMarkets": "crypto_general"}
+SUBREDDIT_DEFAULT = {"Bitcoin": "BTC", "btc": "BTC", "ethereum": "ETH", "ethfinance": "ETH"}
 
 _loaded = {}
 
@@ -177,10 +176,16 @@ def run_telegram():
 def run_reddit():
     folder = config.ROOT / "data/raw/social/reddit"
     path = OUT / "reddit.csv.gz"
-    if path.exists():
-        path.unlink()
+    done_file = OUT / "reddit_done.txt"
+    done = set(done_file.read_text().split()) if done_file.exists() and path.exists() else set()
+    if not done:
+        path.unlink(missing_ok=True)
+        done_file.unlink(missing_ok=True)
     total = 0
     for f in sorted(folder.glob("*/*.jsonl.gz")):
+        key = f"{f.parent.name}/{f.name}"
+        if key in done:
+            continue
         base, texts = [], []
         for line in gzip.open(f, "rt", encoding="utf-8"):
             p = json.loads(line)
@@ -189,17 +194,23 @@ def run_reddit():
             if body in ("[removed]", "[deleted]"):
                 body = ""
             text = " ".join(x for x in (p.get("title"), body[:400]) if x)
+            found = [t for t in targets_for(text) if t in ("BTC", "ETH")]
+            default = SUBREDDIT_DEFAULT.get(p["subreddit"])
+            if not found and not default:
+                continue
             base.append(dict(
                 doc_id=f"reddit:{p['id']}", source="reddit", sub_source=p["subreddit"],
                 actor_type="reddit_user", content_type="post", published_at_utc=ts,
-                timestamp_precision="second", period=period(ts),
-                targets=keep_targets(targets_for(text), SUBREDDIT_DEFAULT.get(p["subreddit"])),
+                timestamp_precision="second", period=period(ts), targets=";".join(found or [default]),
                 influence=p.get("score")))
             texts.append(text)
-        rows, rate = scored(base, texts)
-        write("reddit", rows, append=True)
-        total += len(rows)
-        print(f"reddit {f.parent.name}/{f.name}: {len(rows):,} posts ({rate:.0f}/s), total {total:,}", flush=True)
+        if texts:
+            rows, rate = scored(base, texts)
+            write("reddit", rows, append=True)
+            total += len(rows)
+            print(f"reddit {key}: {len(rows):,} posts ({rate:.0f}/s), total {total:,}", flush=True)
+        with open(done_file, "a") as fh:
+            fh.write(key + "\n")
     return path
 
 

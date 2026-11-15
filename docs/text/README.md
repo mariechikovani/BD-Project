@@ -87,7 +87,9 @@ python src/run_text_pipeline.py whale-hourly
 
 Outputs are in `data/processed/text/sentiment-v2/`. `score` is the average of FinBERT and
 Twitter-RoBERTa. CryptoBERT was tested and dropped: it rated almost every text as positive and
-matched real price moves far less well. Telegram messages that name no coin are left out.
+matched real price moves far less well. Telegram messages that name no coin are left out. Reddit posts from
+r/Bitcoin and r/btc count as BTC, r/ethereum and r/ethfinance as ETH; r/CryptoCurrency and r/CryptoMarkets
+posts are kept only if they name BTC or ETH.
 Whale Alert transfers are counted per hour (not scored), from $50M up, the alert size used since April 2024.
 
 ## 5. MongoDB
