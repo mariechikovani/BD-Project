@@ -226,5 +226,6 @@ data/market/*
 
 # Optional: common large data formats
 *.parquet
+database/platform.duckdb
 
 .vscode/
