@@ -99,7 +99,8 @@ Whale Alert transfers are counted per hour (not scored), from $50M up, the alert
 
 - **Open:** MongoDB Compass, connect to `mongodb://127.0.0.1:27017`, database `bd_text_pipeline`.
 - **Example queries:** `docs/text/mongodb_queries.js`, or `python src/run_text_pipeline.py mongo-queries`.
-- **Backup:** `bd_text_pipeline_v2.archive.gz` on the team drive (128 MB, too large for Git). It holds the Part 1
+- **Backup:** `bd_text_pipeline_v2.archive.gz` (128 MB, too large for Git), attached to the GitHub release
+  [`database-backups-v2`](https://github.com/mariechikovani/BD-Project/releases/tag/database-backups-v2). It holds the Part 1
   collections and the sentiment v2 collections (`v2_texts`, `v2_sentiment_hourly`, `v2_sentiment_daily`,
   `v2_hourly_prices`, `v2_whale_alerts`, `v2_whale_hourly`, `v2_fear_greed`, `v2_validation`).
 - **Back up:**
