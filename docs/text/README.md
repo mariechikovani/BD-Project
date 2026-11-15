@@ -68,18 +68,48 @@ python -m pytest tests -q
 Boundary t counts text published in [t − 1 day, t). 2025 is the holdout year.
 Days with no text are left empty, not counted as neutral.
 
+## Sentiment v2 (hourly)
+
+```bash
+python src/run_text_pipeline.py telegram collect
+python src/run_text_pipeline.py reddit collect
+python src/run_text_pipeline.py hourly-prices
+python src/run_text_pipeline.py sentiment-v2 news
+python src/run_text_pipeline.py sentiment-v2 social
+python src/run_text_pipeline.py sentiment-v2 telegram
+python src/run_text_pipeline.py sentiment-v2 reddit
+python src/run_text_pipeline.py sentiment-v2-validate
+python src/run_text_pipeline.py sentiment-v2-public
+python src/run_text_pipeline.py sentiment-v2-fng
+python src/run_text_pipeline.py sentiment-v2-hourly
+python src/run_text_pipeline.py sentiment-v2-daily
+python src/run_text_pipeline.py whale-hourly
+python src/run_text_pipeline.py sentiment-v2-mongo load
+python src/run_text_pipeline.py sentiment-v2-mongo queries
+```
+
+Outputs are in `data/processed/text/sentiment-v2/`. `score` is the average of FinBERT and
+Twitter-RoBERTa. CryptoBERT was tested and dropped: it rated almost every text as positive and
+matched real price moves far less well. Telegram messages that name no coin are left out. Reddit posts from
+r/Bitcoin and r/btc count as BTC, r/ethereum and r/ethfinance as ETH; r/CryptoCurrency and r/CryptoMarkets
+posts are kept only if they name BTC or ETH.
+Whale Alert transfers are counted per hour (not scored), from $50M up, the alert size used since April 2024.
+
 ## 5. MongoDB
 
 - **Open:** MongoDB Compass, connect to `mongodb://127.0.0.1:27017`, database `bd_text_pipeline`.
 - **Example queries:** `docs/text/mongodb_queries.js`, or `python src/run_text_pipeline.py mongo-queries`.
-- **Backup:** on the team drive (92 MB, too large for Git).
+- **Backup:** `bd_text_pipeline_v2.archive.gz` (128 MB, too large for Git), attached to the GitHub release
+  [`database-backups-v2`](https://github.com/mariechikovani/BD-Project/releases/tag/database-backups-v2). It holds the Part 1
+  collections and the sentiment v2 collections (`v2_texts`, `v2_sentiment_hourly`, `v2_sentiment_daily`,
+  `v2_hourly_prices`, `v2_whale_alerts`, `v2_whale_hourly`, `v2_fear_greed`, `v2_validation`).
 - **Back up:**
   ```bash
-  mongodump --db=bd_text_pipeline --archive=bd_text_pipeline.archive.gz --gzip
+  mongodump --db=bd_text_pipeline --archive=bd_text_pipeline_v2.archive.gz --gzip
   ```
 - **Restore into a new database name:**
   ```bash
-  mongorestore --archive=bd_text_pipeline.archive.gz --gzip --nsFrom='bd_text_pipeline.*' --nsTo='bd_text_copy.*'
+  mongorestore --archive=bd_text_pipeline_v2.archive.gz --gzip --nsFrom='bd_text_pipeline.*' --nsTo='bd_text_copy.*'
   ```
 
 ## 6. Join keys
