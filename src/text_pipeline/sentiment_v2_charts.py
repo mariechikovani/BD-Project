@@ -57,9 +57,47 @@ def effects_chart():
     plt.close(fig)
 
 
-def event_chart():
-    e = pd.read_csv(DIR / "event_study_dev.csv")
-    n = pd.read_csv(DIR / "event_counts_dev.csv").set_index(["source", "asset", "event"]).n_events
+def comparison_chart():
+    tables = {tag: pd.read_csv(DIR / f"effects_{tag}.csv").query("test == 'sentiment'")
+              for tag in ("dev", "holdout2025")}
+    fig, axes = plt.subplots(1, 3, figsize=(10, 4.8), sharey=True, facecolor=SURFACE)
+    labels = [f"{NAMES[s]} · {a}" for s, a in ROWS]
+    base = list(range(len(ROWS)))[::-1]
+    for ax, h in zip(axes, [1, 4, 24]):
+        style(ax)
+        ax.axvline(0, color=INK2, linewidth=1)
+        lim = 0
+        for tag, color, shift, name in (("dev", BLUE, 0.17, "2023–24 (method fixed)"),
+                                        ("holdout2025", ORANGE, -0.17, "2025 (tested once)")):
+            sub = tables[tag][tables[tag].horizon_h == h].set_index(["source", "asset"]).loc[ROWS]
+            lo, hi = sub.effect_bp_per_sd - 1.96 * sub.se_bp, sub.effect_bp_per_sd + 1.96 * sub.se_bp
+            y = [b + shift for b in base]
+            ax.hlines(y, lo, hi, color=color, linewidth=2)
+            ax.plot(sub.effect_bp_per_sd, y, "o", color=color, markersize=6.5, markeredgecolor=SURFACE,
+                    markeredgewidth=2, label=name)
+            lim = max(lim, abs(lo).max(), abs(hi).max())
+        ax.set_xlim(-lim * 1.1, lim * 1.1)
+        ax.set_title(f"Next {h} hour{'s' if h > 1 else ''}", color=INK, fontsize=11, loc="left")
+        ax.set_xlabel("basis points", color=INK2, fontsize=9)
+    axes[0].set_yticks(base, labels, color=INK, fontsize=10)
+    handles, names = axes[0].get_legend_handles_labels()
+    fig.legend(handles, names, loc="upper right", bbox_to_anchor=(0.98, 0.97), frameon=False, ncol=2,
+               fontsize=9.5, labelcolor=INK)
+    fig.suptitle("2025 confirms it: no reliable effect", x=0.02, ha="left", color=INK, fontsize=14,
+                 fontweight="bold")
+    fig.text(0.02, 0.885, "Change in future return per 1 standard deviation more positive sentiment, with 95% range. "
+             "In neither period does any test stay significant after allowing for 18 tests.", color=INK2, fontsize=9.5)
+    fig.text(0.02, 0.02, "Controls: past returns, hour of day, weekday. Source: project data, Binance hourly prices.",
+             color=INK2, fontsize=8)
+    fig.subplots_adjust(left=0.15, right=0.98, top=0.8, bottom=0.16, wspace=0.12)
+    fig.savefig(OUT / "effects_2023_24_vs_2025.png", dpi=200, facecolor=SURFACE)
+    plt.close(fig)
+
+
+def event_chart(tag="dev", period="2023–24", file="event_study_reddit_2023_24.png",
+                title="Price moves first, Reddit mood follows (2023–24)"):
+    e = pd.read_csv(DIR / f"event_study_{tag}.csv")
+    n = pd.read_csv(DIR / f"event_counts_{tag}.csv").set_index(["source", "asset", "event"]).n_events
     e = e[e.source == "reddit"]
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.6), sharey=True, facecolor=SURFACE)
     for ax, asset in zip(axes, ["BTC", "ETH"]):
@@ -83,14 +121,14 @@ def event_chart():
     handles, names = axes[0].get_legend_handles_labels()
     fig.legend(handles[::-1], names[::-1], loc="upper right", bbox_to_anchor=(0.98, 0.97), frameon=False, ncol=2,
                fontsize=9.5, labelcolor=INK)
-    fig.suptitle("Price moves first, Reddit mood follows (2023–24)", x=0.02, ha="left",
+    fig.suptitle(title, x=0.02, ha="left",
                  color=INK, fontsize=14, fontweight="bold")
     fig.text(0.02, 0.885, "Average price path around hours when Reddit sentiment was 2+ standard deviations above "
              "or below normal (at least 3 posts), with 95% range.", color=INK2, fontsize=9.5)
-    fig.text(0.02, 0.02, "Returns net of the 2023–24 average hourly return. Source: project data, Binance hourly prices.",
+    fig.text(0.02, 0.02, f"Returns net of the {period} average hourly return. Source: project data, Binance hourly prices.",
              color=INK2, fontsize=8)
     fig.subplots_adjust(left=0.08, right=0.98, top=0.8, bottom=0.15, wspace=0.08)
-    fig.savefig(OUT / "event_study_reddit_2023_24.png", dpi=200, facecolor=SURFACE)
+    fig.savefig(OUT / file, dpi=200, facecolor=SURFACE)
     plt.close(fig)
 
 
@@ -99,4 +137,7 @@ def main(argv=None):
     plt.rcParams["font.family"] = "Helvetica"
     effects_chart()
     event_chart()
+    comparison_chart()
+    event_chart("holdout2025", "2025", "event_study_reddit_2025.png",
+                "2025: ETH fell before negative spikes; BTC rose after positive ones")
     print(f"charts written to {OUT.relative_to(config.ROOT)}")
