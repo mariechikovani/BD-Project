@@ -68,6 +68,30 @@ python -m pytest tests -q
 Boundary t counts text published in [t − 1 day, t). 2025 is the holdout year.
 Days with no text are left empty, not counted as neutral.
 
+## Sentiment v2 (hourly)
+
+```bash
+python src/run_text_pipeline.py telegram collect
+python src/run_text_pipeline.py reddit collect
+python src/run_text_pipeline.py hourly-prices
+python src/run_text_pipeline.py sentiment-v2 news
+python src/run_text_pipeline.py sentiment-v2 social
+python src/run_text_pipeline.py sentiment-v2 telegram
+python src/run_text_pipeline.py sentiment-v2 reddit
+python src/run_text_pipeline.py sentiment-v2-validate
+python src/run_text_pipeline.py sentiment-v2-public
+python src/run_text_pipeline.py sentiment-v2-fng
+python src/run_text_pipeline.py sentiment-v2-hourly
+python src/run_text_pipeline.py whale-hourly
+```
+
+Outputs are in `data/processed/text/sentiment-v2/`. `score` is the average of FinBERT and
+Twitter-RoBERTa. CryptoBERT was tested and dropped: it rated almost every text as positive and
+matched real price moves far less well. Telegram messages that name no coin are left out. Reddit posts from
+r/Bitcoin and r/btc count as BTC, r/ethereum and r/ethfinance as ETH; r/CryptoCurrency and r/CryptoMarkets
+posts are kept only if they name BTC or ETH.
+Whale Alert transfers are counted per hour (not scored), from $50M up, the alert size used since April 2024.
+
 ## 5. MongoDB
 
 - **Open:** MongoDB Compass, connect to `mongodb://127.0.0.1:27017`, database `bd_text_pipeline`.

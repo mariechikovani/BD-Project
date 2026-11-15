@@ -1,0 +1,36 @@
+{
+  "twitter_financial_news": {
+    "n": 2388,
+    "finbert": {
+      "accuracy": 0.673,
+      "macro_f1": 0.632
+    },
+    "twitter": {
+      "accuracy": 0.641,
+      "macro_f1": 0.613
+    },
+    "average": {
+      "accuracy": 0.647,
+      "macro_f1": 0.621
+    },
+    "majority_class_accuracy": 0.656
+  },
+  "stocktwits_crypto": {
+    "n": 20000,
+    "finbert": {
+      "auc": 0.643,
+      "sign_accuracy": 0.689,
+      "share_not_neutral": 0.281
+    },
+    "twitter": {
+      "auc": 0.706,
+      "sign_accuracy": 0.697,
+      "share_not_neutral": 0.734
+    },
+    "average": {
+      "auc": 0.707,
+      "sign_accuracy": 0.711,
+      "share_not_neutral": 0.636
+    }
+  }
+}

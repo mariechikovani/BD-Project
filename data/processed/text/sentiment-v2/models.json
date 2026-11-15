@@ -1,0 +1,13 @@
+{
+  "finbert": {
+    "name": "ProsusAI/finbert",
+    "revision": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+    "device": "mps"
+  },
+  "twitter": {
+    "name": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+    "revision": "3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7",
+    "device": "mps"
+  },
+  "max_tokens": 128
+}

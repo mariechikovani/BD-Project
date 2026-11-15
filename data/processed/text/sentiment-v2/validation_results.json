@@ -1,0 +1,69 @@
+{
+  "sample": {
+    "headlines": 3482,
+    "by_asset": {
+      "BTC": 2969,
+      "ETH": 513
+    }
+  },
+  "models": {
+    "finbert": {
+      "past_24h": {
+        "spearman": 0.222,
+        "p_value": 3.8e-40,
+        "n": 3482,
+        "sign_accuracy": 0.685,
+        "n_big_moves": 1124,
+        "passes": true
+      },
+      "past_4h": {
+        "spearman": 0.079,
+        "p_value": 2.7e-06,
+        "n": 3481,
+        "sign_accuracy": 0.631,
+        "n_big_moves": 233,
+        "passes": true
+      }
+    },
+    "twitter": {
+      "past_24h": {
+        "spearman": 0.208,
+        "p_value": 1.7e-35,
+        "n": 3482,
+        "sign_accuracy": 0.7,
+        "n_big_moves": 1071,
+        "passes": true
+      },
+      "past_4h": {
+        "spearman": 0.079,
+        "p_value": 2.7e-06,
+        "n": 3481,
+        "sign_accuracy": 0.634,
+        "n_big_moves": 235,
+        "passes": true
+      }
+    }
+  },
+  "passing_models": [
+    "finbert",
+    "twitter"
+  ],
+  "ensemble_of_passing": {
+    "past_24h": {
+      "spearman": 0.231,
+      "p_value": 3.2e-43,
+      "n": 3482,
+      "sign_accuracy": 0.695,
+      "n_big_moves": 1136,
+      "passes": true
+    },
+    "past_4h": {
+      "spearman": 0.087,
+      "p_value": 2.9e-07,
+      "n": 3481,
+      "sign_accuracy": 0.643,
+      "n_big_moves": 238,
+      "passes": true
+    }
+  }
+}
