@@ -86,6 +86,9 @@ python src/run_text_pipeline.py sentiment-v2-daily
 python src/run_text_pipeline.py whale-hourly
 python src/run_text_pipeline.py sentiment-v2-mongo load
 python src/run_text_pipeline.py sentiment-v2-mongo queries
+python src/run_text_pipeline.py sentiment-v2-effects development
+python src/run_text_pipeline.py sentiment-v2-effects holdout
+python src/run_text_pipeline.py sentiment-v2-charts
 ```
 
 Outputs are in `data/processed/text/sentiment-v2/`. `score` is the average of FinBERT and

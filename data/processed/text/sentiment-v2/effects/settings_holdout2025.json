@@ -1,0 +1,45 @@
+{
+  "period": "holdout_2025",
+  "assets": [
+    "BTC",
+    "ETH"
+  ],
+  "horizons_h": [
+    1,
+    4,
+    24
+  ],
+  "sources": {
+    "reddit": [
+      "reddit"
+    ],
+    "telegram": [
+      "telegram"
+    ],
+    "news": [
+      "news_official",
+      "official"
+    ]
+  },
+  "controls": [
+    "log_n",
+    "r0",
+    "r1",
+    "r2",
+    "r3",
+    "past24",
+    "hour",
+    "weekday"
+  ],
+  "hac_maxlags": "max(24, horizon)",
+  "granger_lags": 6,
+  "event_z": 2.0,
+  "event_min_n": 3,
+  "event_window_h": [
+    -12,
+    24
+  ],
+  "placebo_runs": 1000,
+  "seed": 42,
+  "standardised_with": "2023-24 mean and sd"
+}

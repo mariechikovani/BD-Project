@@ -1,0 +1,13 @@
+source,asset,event,n_events
+reddit,BTC,positive,361
+reddit,BTC,negative,393
+telegram,BTC,positive,0
+telegram,BTC,negative,2
+news,BTC,positive,0
+news,BTC,negative,0
+reddit,ETH,positive,97
+reddit,ETH,negative,110
+telegram,ETH,positive,0
+telegram,ETH,negative,1
+news,ETH,positive,0
+news,ETH,negative,0
