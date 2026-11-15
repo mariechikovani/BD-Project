@@ -29,6 +29,8 @@ STEPS = {
     "sentiment-v2-hourly": ("text_pipeline.sentiment_v2_hourly", "main"),
     "sentiment-v2-daily": ("text_pipeline.sentiment_v2_daily", "main"),
     "sentiment-v2-mongo": ("text_pipeline.sentiment_v2_mongo", "main"),
+    "sentiment-v2-effects": ("text_pipeline.sentiment_v2_effects", "main"),
+    "sentiment-v2-charts": ("text_pipeline.sentiment_v2_charts", "main"),
     "whale-hourly": ("text_pipeline.whale_alert", "main"),
     "sentiment-v2-public": ("text_pipeline.sentiment_v2_public", "main"),
     "sentiment-v2-fng": ("text_pipeline.sentiment_v2_fng", "main"),

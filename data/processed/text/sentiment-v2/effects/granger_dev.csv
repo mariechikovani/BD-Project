@@ -1,0 +1,13 @@
+source,asset,direction,lags_h,n_hours,F,p
+reddit,BTC,sentiment -> returns,6,17400,1.5696,0.1515
+reddit,BTC,returns -> sentiment,6,17381,13.919,0.0
+telegram,BTC,sentiment -> returns,6,337,,
+telegram,BTC,returns -> sentiment,6,203,,
+news,BTC,sentiment -> returns,6,13,,
+news,BTC,returns -> sentiment,6,3,,
+reddit,ETH,sentiment -> returns,6,9883,0.6997,0.6498
+reddit,ETH,returns -> sentiment,6,9102,1.95,0.0691
+telegram,ETH,sentiment -> returns,6,11,,
+telegram,ETH,returns -> sentiment,6,4,,
+news,ETH,sentiment -> returns,6,1,,
+news,ETH,returns -> sentiment,6,0,,
