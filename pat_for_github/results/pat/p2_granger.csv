@@ -1,0 +1,57 @@
+asset,source,cause,effect,lag_aic,F,p,n,sig_5pct
+BTC,all,net_sent_all,ret,24.0,1.6272701698957002,0.027013978000376748,17518.0,True
+BTC,all,ret,net_sent_all,24.0,16.768064267490818,6.644809071430398e-70,17518.0,True
+BTC,all,news_count_all,logrv,24.0,12.811566948307316,9.320551724533898e-51,17517.0,True
+BTC,all,logrv,news_count_all,24.0,11.175553026224824,6.073200879331766e-43,17517.0,True
+BTC,news_official,net_sent_news_official,ret,24.0,0.9763865700549106,0.49438436495204774,17518.0,False
+BTC,news_official,ret,net_sent_news_official,24.0,2.3484835346826602,0.00020622926125762913,17518.0,True
+BTC,news_official,news_count_news_official,logrv,24.0,3.685078613167431,2.690748171576348e-09,17517.0,True
+BTC,news_official,logrv,news_count_news_official,24.0,4.78809610993988,8.22984736537444e-14,17517.0,True
+BTC,official,net_sent_official,ret,1.0,9.193545900383304,0.0024304723042547593,17541.0,True
+BTC,official,ret,net_sent_official,1.0,7.531399583379345,0.006066361470277297,17541.0,True
+BTC,official,news_count_official,logrv,24.0,4.146327306973096,3.799268483247474e-11,17517.0,True
+BTC,official,logrv,news_count_official,24.0,6.533460266586921,2.0329652738639208e-21,17517.0,True
+BTC,price_commentary,net_sent_price_commentary,ret,24.0,1.016404610609032,0.439324858180397,17518.0,False
+BTC,price_commentary,ret,net_sent_price_commentary,24.0,11.68652879854772,2.2461565457845488e-45,17518.0,True
+BTC,price_commentary,news_count_price_commentary,logrv,24.0,8.627024577268157,5.736324572722692e-31,17517.0,True
+BTC,price_commentary,logrv,news_count_price_commentary,24.0,13.43759401926679,9.127990804499786e-54,17517.0,True
+BTC,reddit,net_sent_reddit,ret,24.0,1.896404662724655,0.005083197115816003,17518.0,True
+BTC,reddit,ret,net_sent_reddit,24.0,12.29790647507781,2.6981454407563986e-48,17518.0,True
+BTC,reddit,news_count_reddit,logrv,24.0,11.444883183327832,3.181326040606919e-44,17517.0,True
+BTC,reddit,logrv,news_count_reddit,24.0,9.907735695531795,5.983813237516784e-37,17517.0,True
+BTC,telegram,net_sent_telegram,ret,24.0,1.0302345176785095,0.4208441330725774,17518.0,False
+BTC,telegram,ret,net_sent_telegram,24.0,11.205240835347949,4.388785807343841e-43,17518.0,True
+BTC,telegram,news_count_telegram,logrv,24.0,15.603413267462747,3.069872251430992e-64,17517.0,True
+BTC,telegram,logrv,news_count_telegram,24.0,11.709452179112716,1.7464408678912498e-45,17517.0,True
+BTC,ADF,ret,unit root?,,,0.0,,True
+BTC,ADF,logrv,unit root?,,,5.543030460281166e-18,,True
+BTC,ADF,net_sent_all,unit root?,,,8.851633738900464e-30,,True
+BTC,ADF,news_count_all,unit root?,,,1.0522310337598248e-15,,True
+ETH,all,net_sent_all,ret,24.0,1.2335763318798127,0.19827346698990198,17518.0,False
+ETH,all,ret,net_sent_all,24.0,5.731335671137045,7.201555953733414e-18,17518.0,True
+ETH,all,news_count_all,logrv,24.0,8.285344848734125,2.183574697285117e-29,17517.0,True
+ETH,all,logrv,news_count_all,24.0,8.637142093932436,5.149013324604545e-31,17517.0,True
+ETH,news_official,net_sent_news_official,ret,24.0,1.1059402882700533,0.32630570712392437,17518.0,False
+ETH,news_official,ret,net_sent_news_official,24.0,2.4906876610010573,6.940877273453964e-05,17518.0,True
+ETH,news_official,news_count_news_official,logrv,24.0,3.3472845368636333,5.514448993822097e-08,17517.0,True
+ETH,news_official,logrv,news_count_news_official,24.0,2.8539156311947984,3.7467378015928666e-06,17517.0,True
+ETH,official,net_sent_official,ret,2.0,6.376026295147806,0.0017038457790865727,17540.0,True
+ETH,official,ret,net_sent_official,2.0,0.39552363331682805,0.6733303737931917,17540.0,False
+ETH,official,news_count_official,logrv,24.0,4.178498582151782,2.808296162311195e-11,17517.0,True
+ETH,official,logrv,news_count_official,24.0,5.831116423396562,2.631751524029239e-18,17517.0,True
+ETH,price_commentary,net_sent_price_commentary,ret,24.0,0.4933456787626775,0.9816297800948699,17518.0,False
+ETH,price_commentary,ret,net_sent_price_commentary,24.0,7.502563485913583,8.523593974419189e-26,17518.0,True
+ETH,price_commentary,news_count_price_commentary,logrv,24.0,7.617092612655483,2.5583305992432259e-26,17517.0,True
+ETH,price_commentary,logrv,news_count_price_commentary,24.0,7.064450050200148,8.32043169507676e-24,17517.0,True
+ETH,reddit,net_sent_reddit,ret,24.0,1.1868906976283042,0.24020667392424383,17518.0,False
+ETH,reddit,ret,net_sent_reddit,24.0,2.35304439075638,0.00019925640053487548,17518.0,True
+ETH,reddit,news_count_reddit,logrv,24.0,5.264162122827176,7.680530145671956e-16,17517.0,True
+ETH,reddit,logrv,news_count_reddit,24.0,6.917345803620436,3.8407052019714164e-23,17517.0,True
+ETH,telegram,net_sent_telegram,ret,24.0,1.2788887318150919,0.16293822239305844,17518.0,False
+ETH,telegram,ret,net_sent_telegram,24.0,3.118677691515949,4.0196061407439304e-07,17518.0,True
+ETH,telegram,news_count_telegram,logrv,24.0,10.897566834235533,1.2670551034751538e-41,17517.0,True
+ETH,telegram,logrv,news_count_telegram,24.0,8.916734687537412,2.5885427493418333e-32,17517.0,True
+ETH,ADF,ret,unit root?,,,0.0,,True
+ETH,ADF,logrv,unit root?,,,4.633830174732508e-14,,True
+ETH,ADF,net_sent_all,unit root?,,,3.4986905298425775e-30,,True
+ETH,ADF,news_count_all,unit root?,,,1.035305341282015e-27,,True
