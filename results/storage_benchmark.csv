@@ -1,0 +1,8 @@
+dataset,format,rows_processed,average_query_time_seconds,file_size_mb
+sentiment_items,CSV/GZ,310414,0.2701,9.52
+sentiment_items,Parquet,310414,0.0025,8.15
+sentiment_items,PostgreSQL,310414,0.0951,76.68
+reddit,CSV/GZ,267806,0.2360,12.46
+reddit,Parquet,267806,0.0043,10.96
+hourly_prices,CSV/GZ,35086,0.0608,1.98
+hourly_prices,Parquet,35086,0.0023,1.65
