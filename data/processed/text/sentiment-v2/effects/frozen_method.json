@@ -1,0 +1,6 @@
+{
+  "script": "src/text_pipeline/sentiment_v2_effects.py",
+  "sha256": "3554e8e445b97bbcd9fedb1aaf1dfb617c5381ee0e4f5be2889747fdb2e0fa0c",
+  "frozen_at_utc": "2026-11-15T17:43:43Z",
+  "note": "method fixed on 2023-24 before the 2025 run"
+}
