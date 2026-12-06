@@ -11,6 +11,7 @@ pip install pandas                       # skip if the project environment alrea
 python src/collect_crypto_data.py        # 1. download + verify 78 ZIPs  -> data/raw/crypto/
 python src/clean_crypto_data.py          # 2. parse + clean               -> crypto_daily_clean.csv
 python src/create_crypto_targets.py      # 3. targets + checks + report    -> crypto_targets.csv, quality_report.md
+python src/create_crypto_period_targets.py  # 4. weekly and bi-weekly        -> crypto_weekly_targets.csv, crypto_biweekly_targets.csv
 ```
 
 Run from the repository root. Each script exits with a non-zero code and a clear message if anything is wrong, so do not continue to the next step after a failure.
@@ -20,6 +21,9 @@ Run from the repository root. Each script exits with a non-zero code and a clear
 | Collect | `data/raw/crypto/{BTCUSDT,ETHUSDT}/*.zip` (+ `.CHECKSUM`), `data/raw/crypto/collection_log.csv` |
 | Clean | `data/processed/crypto/crypto_daily_clean.csv` |
 | Targets | `data/processed/crypto/crypto_targets.csv`, `docs/crypto/quality_report.md` |
+| Weekly / bi-weekly | `data/processed/crypto/crypto_weekly_targets.csv`, `data/processed/crypto/crypto_biweekly_targets.csv` |
+
+Weekly boundaries are every Monday 00:00 UTC from 2023-01-09, bi-weekly every second Monday from 2023-01-16. Each row has the return over the past period (input) and over the next period (`target`, an outcome). `period` is `crosses_into_2025` when the target ends in 2025, so those rows are left out of both development and holdout.
 
 The ZIP archives are **not committed** (see `.gitignore`); rerun step 1 to recreate them. The collection log records the exact URL, retrieval time and checksum result for every file.
 

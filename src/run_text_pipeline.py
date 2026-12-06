@@ -46,6 +46,7 @@ STEPS = {
     "mongo-verify": ("text_pipeline.mongo_store", "main_verify"),
     "mongo-backup": ("text_pipeline.mongo_backup", "main"),
     "mongo-queries": ("text_pipeline.mongo_queries", "main"),
+    "weekly-text": ("text_pipeline.weekly_text_features", "main"),
 }
 
 if __name__ == "__main__":
