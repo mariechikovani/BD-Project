@@ -1,0 +1,13 @@
+freq,period,asset,n,mean_return,sd_return,share_up,persistence_rho,persistence_p,btc_eth_rho
+biweekly,development,BTC,51,0.0345,0.1011,0.5882,-0.1813,0.203,0.8568
+biweekly,development,ETH,51,0.0207,0.107,0.5294,-0.1831,0.1985,0.8568
+biweekly,holdout_2025,BTC,26,0.0014,0.076,0.4615,0.0277,0.8932,0.6431
+biweekly,holdout_2025,ETH,26,0.0088,0.1492,0.5385,0.1672,0.4143,0.6431
+daily,development,BTC,731,0.0027,0.0255,0.5144,-0.0665,0.0725,0.7959
+daily,development,ETH,731,0.0018,0.0296,0.513,-0.0776,0.0361,0.7959
+daily,holdout_2025,BTC,365,0.0001,0.0218,0.5014,-0.0376,0.4741,0.7793
+daily,holdout_2025,ETH,365,0.0004,0.0392,0.4986,-0.0093,0.8587,0.7793
+weekly,development,BTC,103,0.019,0.0709,0.5243,0.0469,0.6384,0.7417
+weekly,development,ETH,103,0.0124,0.0797,0.5243,0.0598,0.5486,0.7417
+weekly,holdout_2025,BTC,52,-0.0001,0.0517,0.5,-0.0405,0.7758,0.7631
+weekly,holdout_2025,ETH,52,0.0023,0.105,0.4808,0.0699,0.6223,0.7631
