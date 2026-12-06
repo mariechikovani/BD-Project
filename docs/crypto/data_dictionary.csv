@@ -33,3 +33,14 @@ collection_log.csv,retrieved_at_utc,timestamp UTC,,-,When the file was retrieved
 collection_log.csv,local_filename,string,,-,Path of the saved ZIP relative to the repository root
 collection_log.csv,checksum_verified,boolean,,-,True if the ZIP's SHA-256 matched Binance's .CHECKSUM
 collection_log.csv,download_status,string,,-,"downloaded, already_present_verified, or the error encountered"
+crypto_weekly_targets.csv / crypto_biweekly_targets.csv,asset,string,BTC or ETH,-,Asset code
+crypto_weekly_targets.csv / crypto_biweekly_targets.csv,prediction_time_utc,datetime,Mondays 00:00 UTC,-,Boundary; inputs use data up to this time
+crypto_weekly_targets.csv / crypto_biweekly_targets.csv,period,string,"development, crosses_into_2025, holdout_2025",-,"Sample the row belongs to, by boundary and target end"
+crypto_weekly_targets.csv / crypto_biweekly_targets.csv,n_candles,integer,7 or 14,days,Daily candles inside the past period
+crypto_weekly_targets.csv / crypto_biweekly_targets.csv,reference_price,float,>0,USDT,Close of the candle that ends at the boundary
+crypto_weekly_targets.csv / crypto_biweekly_targets.csv,past_return,float,-,fraction,Return over the past week or two weeks (input)
+crypto_weekly_targets.csv / crypto_biweekly_targets.csv,realized_volatility,float,>=0,log return,Standard deviation of daily log returns in the past period (input)
+crypto_weekly_targets.csv / crypto_biweekly_targets.csv,volume_quote,float,>=0,USDT,Traded volume in the past period (input)
+crypto_weekly_targets.csv / crypto_biweekly_targets.csv,target_end_utc,datetime,-,-,Boundary plus 7 or 14 days
+crypto_weekly_targets.csv / crypto_biweekly_targets.csv,future_price,float,>0,USDT,Close of the candle ending at target_end_utc (outcome)
+crypto_weekly_targets.csv / crypto_biweekly_targets.csv,target,float,-,fraction,"future_price / reference_price - 1 (outcome, never an input)"

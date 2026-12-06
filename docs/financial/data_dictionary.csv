@@ -12,4 +12,9 @@ session_date,date,Calendar date of the stock trading session
 ticker,string,Stock identifier such as AAPL MSFT NVDA or SPY
 daily_return,float,Daily percentage change in adjusted closing price stored as a decimal
 volatility_20d,float,Rolling standard deviation of the previous 20 daily returns including the current session
-available_at_utc,datetime,Conservative assumed availability time at 00:00 UTC on the day after the trading session
+available_at_utc,datetime,Conservative assumed availability time at 00:00 UTC on the day after the trading sessionprediction_time_utc,datetime,"Weekly or bi-weekly boundary, Monday 00:00 UTC (equity_weekly_features.csv, equity_biweekly_features.csv)"
+period,string,development (2023-24) or holdout_2025
+<ticker>_session_date,date,Latest trading session available at the boundary
+<ticker>_return,float,Adjusted-close return over the past week or two weeks
+<ticker>_volatility,float,Standard deviation of daily returns available inside the period
+<ticker>_n_sessions,integer,Trading sessions that became available inside the period

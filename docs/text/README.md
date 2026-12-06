@@ -53,6 +53,7 @@ python src/run_text_pipeline.py expansion-out mongo-load
 python src/run_text_pipeline.py expansion-out mongo-verify
 python src/run_text_pipeline.py handover-export
 python src/run_text_pipeline.py mongo-queries
+python src/run_text_pipeline.py weekly-text
 python -m pytest tests -q
 ```
 
@@ -62,6 +63,7 @@ python -m pytest tests -q
 - **Daily features:**
   - `data/processed/text/text-expansion-1.0/exports/daily_text_features_expansion.csv` (news and official sources)
   - `data/processed/text/text-pipeline-1.1.0/exports/daily_social_crypto_features.csv` (Musk/Trump)
+- **Weekly and bi-weekly features:** `data/processed/text/text-expansion-1.0/exports/weekly_text_features.csv` and `biweekly_text_features.csv`, one row per BTC/ETH and Monday boundary, built by summing the daily counts. Labelled text covers 2023–24; 2025 rows are marked `not_labelled_in_midterm`.
 - **Tables for PostgreSQL:** `data/output/handover/sentiment_handover.zip`
 - **Human validation sample:** `data/review/`
 

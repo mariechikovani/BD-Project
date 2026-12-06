@@ -25,6 +25,9 @@ The financial processing produced two files:
 
 - `data/processed/financial/equity_daily_clean.csv` — Cleaned financial dataset.
 - `data/processed/financial/equity_features.csv` — Financial dataset with additional features.
+- `data/processed/financial/equity_weekly_features.csv` and `equity_biweekly_features.csv` — Weekly and bi-weekly returns and volatility per stock (`python src/weekly_financial_features.py`).
+
+A weekly row at Monday 00:00 UTC uses only sessions with `available_at_utc` up to that time: the return is the latest adjusted close against the one available a week (or two weeks) earlier, and the volatility is the standard deviation of the daily returns that became available inside the period.
 
 ## 6. Integration With the Rest of the Project
 
