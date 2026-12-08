@@ -2,6 +2,20 @@
 -- DAILY INTEGRATION
 -- ============================================================
 
+\set ON_ERROR_STOP on
+
+BEGIN;
+
+DO $$
+BEGIN
+    IF current_database() NOT LIKE 'bd_project_midterm%'
+       OR RIGHT(current_database(), 3) = '_v2' THEN
+        RAISE EXCEPTION
+            'Refusing to apply the midterm integration outside an isolated midterm database';
+    END IF;
+END;
+$$;
+
 
 -- ============================================================
 -- 1. CRYPTO PREDICTION BASE
@@ -76,7 +90,7 @@ SELECT
         AS aapl_volatility_20d,
 
     (
-        cpb.prediction_time_utc::date
+        (cpb.prediction_time_utc AT TIME ZONE 'UTC')::date
         - latest_aapl.session_date
     ) AS aapl_session_age_days
 
@@ -178,7 +192,7 @@ LEFT JOIN LATERAL (
             AS aapl_volatility_20d,
 
         MAX(
-            cpb.prediction_time_utc::date - session_date
+            (cpb.prediction_time_utc AT TIME ZONE 'UTC')::date - session_date
         ) FILTER (WHERE symbol = 'AAPL')
             AS aapl_session_age_days,
 
@@ -197,7 +211,7 @@ LEFT JOIN LATERAL (
             AS msft_volatility_20d,
 
         MAX(
-            cpb.prediction_time_utc::date - session_date
+            (cpb.prediction_time_utc AT TIME ZONE 'UTC')::date - session_date
         ) FILTER (WHERE symbol = 'MSFT')
             AS msft_session_age_days,
 
@@ -216,7 +230,7 @@ LEFT JOIN LATERAL (
             AS nvda_volatility_20d,
 
         MAX(
-            cpb.prediction_time_utc::date - session_date
+            (cpb.prediction_time_utc AT TIME ZONE 'UTC')::date - session_date
         ) FILTER (WHERE symbol = 'NVDA')
             AS nvda_session_age_days,
 
@@ -235,7 +249,7 @@ LEFT JOIN LATERAL (
             AS spy_volatility_20d,
 
         MAX(
-            cpb.prediction_time_utc::date - session_date
+            (cpb.prediction_time_utc AT TIME ZONE 'UTC')::date - session_date
         ) FILTER (WHERE symbol = 'SPY')
             AS spy_session_age_days
 
@@ -362,68 +376,6 @@ SELECT
     MAX(nvda_session_age_days) AS max_nvda_age_days,
     MAX(spy_session_age_days)  AS max_spy_age_days
 FROM integrated_daily_predictors;
-
--- ============================================================
--- 9. FINAL INTEGRATED DAILY DATASET
--- Predictors + target outcomes
---
--- IMPORTANT:
--- integrated_daily_predictors remains the predictor-only view.
--- Future prices and target returns are attached here only as
--- outcome variables for modelling/evaluation.
--- ============================================================
-
-CREATE OR REPLACE VIEW integrated_daily_dataset AS
-
-SELECT
-    p.*,
-
-    -- ========================================================
-    -- OUTCOMES / TARGETS
-    -- NEVER USE THESE AS PREDICTORS
-    -- ========================================================
-
-    ct.target_end_1d_utc,
-    ct.target_end_7d_utc,
-    ct.target_end_30d_utc,
-
-    ct.future_price_1d,
-    ct.future_price_7d,
-    ct.future_price_30d,
-
-    ct.target_1d,
-    ct.target_7d,
-    ct.target_30d
-
-FROM integrated_daily_predictors p
-
-JOIN crypto_targets ct
-    ON p.crypto_asset_id = ct.asset_id
-    AND p.prediction_time_utc = ct.prediction_time_utc;
-
--- ============================================================
--- 10. VALIDATE FINAL DATASET
--- ============================================================
-
-SELECT
-    COUNT(*) AS final_dataset_rows
-FROM integrated_daily_dataset;
-
-
-SELECT
-    crypto_asset,
-    COUNT(*) AS rows_per_asset
-FROM integrated_daily_dataset
-GROUP BY crypto_asset
-ORDER BY crypto_asset;
-
-
-SELECT
-    COUNT(*) AS missing_target_rows
-FROM integrated_daily_dataset
-WHERE target_1d IS NULL
-   OR target_7d IS NULL
-   OR target_30d IS NULL;
 
 -- ============================================================
 -- SENTIMENT INTEGRATION
@@ -743,3 +695,197 @@ FROM integrated_daily_predictors_with_text p
 JOIN crypto_targets ct
     ON p.crypto_asset_id = ct.asset_id
     AND p.prediction_time_utc = ct.prediction_time_utc;
+
+
+-- ============================================================
+-- PERIOD INTEGRATION
+-- Exact Monday UTC boundary joins; crypto period labels prevail.
+-- Future outcomes are added only in the final dataset views.
+-- Period, text_coverage, asset identifiers and prediction timestamps
+-- are metadata; they are not automatically model features.
+-- ============================================================
+
+CREATE OR REPLACE VIEW integrated_weekly_predictors AS
+
+SELECT
+    c.asset_id AS crypto_asset_id,
+    a.symbol AS crypto_asset,
+    c.prediction_time_utc,
+    c.period,
+    c.n_candles,
+    c.reference_price AS crypto_reference_price,
+    c.past_return,
+    c.realized_volatility,
+    c.volume_quote,
+
+    e.aapl_session_date,
+    e.aapl_return,
+    e.aapl_volatility,
+    e.aapl_n_sessions,
+    e.msft_session_date,
+    e.msft_return,
+    e.msft_volatility,
+    e.msft_n_sessions,
+    e.nvda_session_date,
+    e.nvda_return,
+    e.nvda_volatility,
+    e.nvda_n_sessions,
+    e.spy_session_date,
+    e.spy_return,
+    e.spy_volatility,
+    e.spy_n_sessions,
+
+    t.text_coverage,
+    t.target_text_n_documents,
+    t.target_text_n_scored,
+    t.target_text_n_positive,
+    t.target_text_n_negative,
+    t.target_text_n_neutral,
+    t.target_text_n_unclear,
+    t.target_text_n_not_processed,
+    t.target_text_share_positive,
+    t.target_text_share_negative,
+    t.target_text_net_tone,
+    t.general_text_n_documents,
+    t.general_text_n_scored,
+    t.general_text_n_positive,
+    t.general_text_n_negative,
+    t.general_text_n_neutral,
+    t.general_text_n_unclear,
+    t.general_text_n_not_processed,
+    t.general_text_share_positive,
+    t.general_text_share_negative,
+    t.general_text_net_tone,
+    t.musk_n_posts_in_archive,
+    t.musk_n_explicit_crypto_posts,
+    t.musk_n_explicit_own_or_comment_text,
+    t.trump_n_posts_in_archive,
+    t.trump_n_explicit_crypto_posts,
+    t.trump_n_explicit_own_or_comment_text
+
+FROM crypto_period_targets c
+
+JOIN assets a
+    ON a.asset_id = c.asset_id
+    AND a.asset_type = 'crypto'
+
+JOIN equity_period_features e
+    ON e.frequency = c.frequency
+    AND e.prediction_time_utc = c.prediction_time_utc
+
+JOIN text_period_features t
+    ON t.frequency = c.frequency
+    AND t.asset_id = c.asset_id
+    AND t.prediction_time_utc = c.prediction_time_utc
+
+WHERE c.frequency = 'weekly';
+
+
+CREATE OR REPLACE VIEW integrated_weekly_dataset AS
+
+SELECT
+    p.*,
+    c.target_end_utc,
+    c.future_price,
+    c.target
+
+FROM integrated_weekly_predictors p
+
+JOIN crypto_period_targets c
+    ON c.asset_id = p.crypto_asset_id
+    AND c.prediction_time_utc = p.prediction_time_utc
+    AND c.frequency = 'weekly';
+
+
+CREATE OR REPLACE VIEW integrated_biweekly_predictors AS
+
+SELECT
+    c.asset_id AS crypto_asset_id,
+    a.symbol AS crypto_asset,
+    c.prediction_time_utc,
+    c.period,
+    c.n_candles,
+    c.reference_price AS crypto_reference_price,
+    c.past_return,
+    c.realized_volatility,
+    c.volume_quote,
+
+    e.aapl_session_date,
+    e.aapl_return,
+    e.aapl_volatility,
+    e.aapl_n_sessions,
+    e.msft_session_date,
+    e.msft_return,
+    e.msft_volatility,
+    e.msft_n_sessions,
+    e.nvda_session_date,
+    e.nvda_return,
+    e.nvda_volatility,
+    e.nvda_n_sessions,
+    e.spy_session_date,
+    e.spy_return,
+    e.spy_volatility,
+    e.spy_n_sessions,
+
+    t.text_coverage,
+    t.target_text_n_documents,
+    t.target_text_n_scored,
+    t.target_text_n_positive,
+    t.target_text_n_negative,
+    t.target_text_n_neutral,
+    t.target_text_n_unclear,
+    t.target_text_n_not_processed,
+    t.target_text_share_positive,
+    t.target_text_share_negative,
+    t.target_text_net_tone,
+    t.general_text_n_documents,
+    t.general_text_n_scored,
+    t.general_text_n_positive,
+    t.general_text_n_negative,
+    t.general_text_n_neutral,
+    t.general_text_n_unclear,
+    t.general_text_n_not_processed,
+    t.general_text_share_positive,
+    t.general_text_share_negative,
+    t.general_text_net_tone,
+    t.musk_n_posts_in_archive,
+    t.musk_n_explicit_crypto_posts,
+    t.musk_n_explicit_own_or_comment_text,
+    t.trump_n_posts_in_archive,
+    t.trump_n_explicit_crypto_posts,
+    t.trump_n_explicit_own_or_comment_text
+
+FROM crypto_period_targets c
+
+JOIN assets a
+    ON a.asset_id = c.asset_id
+    AND a.asset_type = 'crypto'
+
+JOIN equity_period_features e
+    ON e.frequency = c.frequency
+    AND e.prediction_time_utc = c.prediction_time_utc
+
+JOIN text_period_features t
+    ON t.frequency = c.frequency
+    AND t.asset_id = c.asset_id
+    AND t.prediction_time_utc = c.prediction_time_utc
+
+WHERE c.frequency = 'biweekly';
+
+
+CREATE OR REPLACE VIEW integrated_biweekly_dataset AS
+
+SELECT
+    p.*,
+    c.target_end_utc,
+    c.future_price,
+    c.target
+
+FROM integrated_biweekly_predictors p
+
+JOIN crypto_period_targets c
+    ON c.asset_id = p.crypto_asset_id
+    AND c.prediction_time_utc = p.prediction_time_utc
+    AND c.frequency = 'biweekly';
+
+COMMIT;
