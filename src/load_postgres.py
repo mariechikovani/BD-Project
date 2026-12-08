@@ -1,3 +1,5 @@
+import os
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -9,6 +11,75 @@ import psycopg
 # ============================================================
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DATABASE_NAME = os.environ.get(
+    "BD_PROJECT_DATABASE",
+    "bd_project_midterm_resubmission",
+)
+
+if (
+    not DATABASE_NAME.startswith("bd_project_midterm")
+    or DATABASE_NAME.endswith("_v2")
+):
+    raise RuntimeError(
+        "Refusing to load data into a Part 2 database; "
+        "use the isolated midterm database"
+    )
+
+PERIOD_EXPECTATIONS = {
+    "weekly": {
+        "crypto": 312,
+        "equity": 156,
+        "text": 312,
+        "per_asset": 156,
+        "period_counts": {
+            "development": 103,
+            "crosses_into_2025": 1,
+            "holdout_2025": 52,
+        },
+        "days": 7,
+    },
+    "biweekly": {
+        "crypto": 156,
+        "equity": 78,
+        "text": 156,
+        "per_asset": 78,
+        "period_counts": {
+            "development": 51,
+            "crosses_into_2025": 1,
+            "holdout_2025": 26,
+        },
+        "days": 14,
+    },
+}
+
+TEXT_PERIOD_NUMERIC_COLUMNS = (
+    "target_text_n_documents",
+    "target_text_n_scored",
+    "target_text_n_positive",
+    "target_text_n_negative",
+    "target_text_n_neutral",
+    "target_text_n_unclear",
+    "target_text_n_not_processed",
+    "target_text_share_positive",
+    "target_text_share_negative",
+    "target_text_net_tone",
+    "general_text_n_documents",
+    "general_text_n_scored",
+    "general_text_n_positive",
+    "general_text_n_negative",
+    "general_text_n_neutral",
+    "general_text_n_unclear",
+    "general_text_n_not_processed",
+    "general_text_share_positive",
+    "general_text_share_negative",
+    "general_text_net_tone",
+    "musk_n_posts_in_archive",
+    "musk_n_explicit_crypto_posts",
+    "musk_n_explicit_own_or_comment_text",
+    "trump_n_posts_in_archive",
+    "trump_n_explicit_crypto_posts",
+    "trump_n_explicit_own_or_comment_text",
+)
 
 EQUITY_DAILY_FILE = (
     PROJECT_ROOT
@@ -60,6 +131,38 @@ def sql_value(value):
         return None
     return value
 
+
+def validate_numeric_columns(
+    frame,
+    columns,
+    context,
+    nullable_columns=(),
+    integer_columns=(),
+):
+    nullable_columns = set(nullable_columns)
+    integer_columns = set(integer_columns)
+    for column in columns:
+        for index, value in frame[column].items():
+            if pd.isna(value):
+                if column not in nullable_columns:
+                    raise ValueError(f"{context}: missing required {column} at row {index}")
+                continue
+            try:
+                number = Decimal(str(value))
+            except (InvalidOperation, ValueError) as error:
+                raise ValueError(
+                    f"{context}: invalid numeric {column} at row {index}: {value!r}"
+                ) from error
+            if not number.is_finite():
+                raise ValueError(
+                    f"{context}: non-finite {column} at row {index}: {value!r}"
+                )
+            if column in integer_columns and number != number.to_integral_value():
+                raise ValueError(
+                    f"{context}: non-integer count {column} at row {index}: {value!r}"
+                )
+
+
 def read_sentiment_handover(filename):
     with ZipFile(SENTIMENT_HANDOVER_ZIP) as archive:
         with archive.open(filename) as file:
@@ -71,7 +174,7 @@ def read_sentiment_handover(filename):
 
 print("Connecting to PostgreSQL...")
 
-with psycopg.connect("dbname=bd_project") as conn:
+with psycopg.connect(dbname=DATABASE_NAME) as conn:
     with conn.cursor() as cur:
 
         # ----------------------------------------------------
@@ -815,7 +918,503 @@ with psycopg.connect("dbname=bd_project") as conn:
         )
 
         # ====================================================
-        # 10. VERIFY DATABASE COUNTS
+        # 10. LOAD WEEKLY AND BI-WEEKLY SOURCE FEATURES
+        # ====================================================
+
+        period_sources = {
+            "weekly": {
+                "crypto": PROJECT_ROOT / "data" / "processed" / "crypto"
+                / "crypto_weekly_targets.csv",
+                "equity": PROJECT_ROOT / "data" / "processed" / "financial"
+                / "equity_weekly_features.csv",
+                "text": PROJECT_ROOT / "data" / "processed" / "text"
+                / "text-expansion-1.0" / "exports" / "weekly_text_features.csv",
+            },
+            "biweekly": {
+                "crypto": PROJECT_ROOT / "data" / "processed" / "crypto"
+                / "crypto_biweekly_targets.csv",
+                "equity": PROJECT_ROOT / "data" / "processed" / "financial"
+                / "equity_biweekly_features.csv",
+                "text": PROJECT_ROOT / "data" / "processed" / "text"
+                / "text-expansion-1.0" / "exports" / "biweekly_text_features.csv",
+            },
+        }
+        period_source_keys = {}
+
+        for frequency, paths in period_sources.items():
+            print(f"\nLoading {frequency} integration sources...")
+
+            crypto_period = pd.read_csv(
+                paths["crypto"],
+                dtype={
+                    "reference_price": str,
+                    "future_price": str,
+                    "volume_quote": str,
+                },
+            )
+            equity_period = pd.read_csv(paths["equity"])
+            text_period = pd.read_csv(paths["text"])
+
+            for frame in (crypto_period, equity_period, text_period):
+                frame["prediction_time_utc"] = pd.to_datetime(
+                    frame["prediction_time_utc"],
+                    utc=True,
+                    errors="raise",
+                )
+
+            for ticker in ("aapl", "msft", "nvda", "spy"):
+                date_column = f"{ticker}_session_date"
+                equity_period[date_column] = pd.to_datetime(
+                    equity_period[date_column],
+                    errors="raise",
+                ).dt.date
+
+            crypto_period["target_end_utc"] = pd.to_datetime(
+                crypto_period["target_end_utc"],
+                utc=True,
+                errors="raise",
+            )
+            if crypto_period["target_end_utc"].isna().any():
+                raise ValueError(f"{frequency}: crypto has missing target endpoints")
+
+            expected = PERIOD_EXPECTATIONS[frequency]
+            for source_name, frame in (
+                ("crypto", crypto_period),
+                ("equity", equity_period),
+                ("text", text_period),
+            ):
+                if len(frame) != expected[source_name]:
+                    raise ValueError(
+                        f"{frequency}: expected {expected[source_name]} "
+                        f"{source_name} rows, found {len(frame)}"
+                    )
+                if frame["prediction_time_utc"].isna().any():
+                    raise ValueError(
+                        f"{frequency}: {source_name} has missing prediction timestamps"
+                    )
+
+            if set(crypto_period["asset"]) != {"BTC", "ETH"}:
+                raise ValueError(f"{frequency}: crypto assets must be exactly BTC and ETH")
+            if set(text_period["crypto_asset"]) != {"BTC", "ETH"}:
+                raise ValueError(f"{frequency}: text assets must be exactly BTC and ETH")
+            for source_name, frame, asset_column in (
+                ("crypto", crypto_period, "asset"),
+                ("text", text_period, "crypto_asset"),
+            ):
+                counts = frame[asset_column].value_counts().to_dict()
+                if counts != {
+                    "BTC": expected["per_asset"],
+                    "ETH": expected["per_asset"],
+                }:
+                    raise ValueError(
+                        f"{frequency}: unexpected {source_name} asset counts: {counts}"
+                    )
+            if not {"BTC", "ETH"}.issubset(asset_map):
+                raise ValueError(f"{frequency}: BTC and ETH are missing from assets")
+
+            validate_numeric_columns(
+                crypto_period,
+                (
+                    "n_candles",
+                    "reference_price",
+                    "past_return",
+                    "realized_volatility",
+                    "volume_quote",
+                    "future_price",
+                    "target",
+                ),
+                f"{frequency} crypto",
+                integer_columns=("n_candles",),
+            )
+            equity_numeric_columns = [
+                f"{ticker}_{suffix}"
+                for ticker in ("aapl", "msft", "nvda", "spy")
+                for suffix in ("return", "volatility", "n_sessions")
+            ]
+            validate_numeric_columns(
+                equity_period,
+                equity_numeric_columns,
+                f"{frequency} equity",
+                integer_columns=(
+                    "aapl_n_sessions",
+                    "msft_n_sessions",
+                    "nvda_n_sessions",
+                    "spy_n_sessions",
+                ),
+            )
+            text_integer_columns = {
+                column for column in TEXT_PERIOD_NUMERIC_COLUMNS
+                if "_n_" in column
+            }
+            validate_numeric_columns(
+                text_period,
+                TEXT_PERIOD_NUMERIC_COLUMNS,
+                f"{frequency} text",
+                nullable_columns=TEXT_PERIOD_NUMERIC_COLUMNS,
+                integer_columns=text_integer_columns,
+            )
+
+            holdout_start = pd.Timestamp("2025-01-01", tz="UTC")
+            expected_period_counts = expected["period_counts"]
+            for row in crypto_period.itertuples(index=False):
+                prediction_time = row.prediction_time_utc.to_pydatetime()
+                target_end = row.target_end_utc.to_pydatetime()
+                if (
+                    prediction_time.weekday() != 0
+                    or prediction_time.time() != pd.Timestamp("00:00:00").time()
+                ):
+                    raise ValueError(
+                        f"{frequency}: prediction boundary is not Monday 00:00 UTC"
+                    )
+                if (
+                    target_end - prediction_time
+                ).total_seconds() != expected["days"] * 86400:
+                    raise ValueError(f"{frequency}: invalid crypto target horizon")
+                if target_end <= holdout_start:
+                    expected_period = "development"
+                elif prediction_time < holdout_start:
+                    expected_period = "crosses_into_2025"
+                else:
+                    expected_period = "holdout_2025"
+                if row.period != expected_period:
+                    raise ValueError(
+                        f"{frequency}: incorrect crypto period for "
+                        f"{row.asset} at {prediction_time}"
+                    )
+
+            for asset in ("BTC", "ETH"):
+                asset_rows = crypto_period[crypto_period["asset"] == asset]
+                actual_period_counts = (
+                    asset_rows["period"].value_counts().to_dict()
+                )
+                if actual_period_counts != expected_period_counts:
+                    raise ValueError(
+                        f"{frequency}: unexpected {asset} period counts: "
+                        f"{actual_period_counts}"
+                    )
+
+            for source_name, frame in (
+                ("equity", equity_period),
+                ("text", text_period),
+            ):
+                for row in frame.itertuples(index=False):
+                    prediction_time = row.prediction_time_utc
+                    expected_period = (
+                        "development"
+                        if prediction_time < holdout_start
+                        else "holdout_2025"
+                    )
+                    if row.period != expected_period:
+                        raise ValueError(
+                            f"{frequency}: {source_name} period does not match "
+                            f"prediction boundary {prediction_time}"
+                        )
+            for _, row in equity_period.iterrows():
+                prediction_date = row["prediction_time_utc"].date()
+                for ticker in ("aapl", "msft", "nvda", "spy"):
+                    if row[f"{ticker}_session_date"] >= prediction_date:
+                        raise ValueError(
+                            f"{frequency}: {ticker.upper()} session is not before "
+                            "its prediction boundary"
+                        )
+
+            crypto_keys = set(zip(
+                crypto_period["asset"],
+                crypto_period["prediction_time_utc"],
+            ))
+            equity_keys = set(equity_period["prediction_time_utc"])
+            text_keys = set(zip(
+                text_period["crypto_asset"],
+                text_period["prediction_time_utc"],
+            ))
+
+            if crypto_period.duplicated(["asset", "prediction_time_utc"]).any():
+                raise ValueError(f"{frequency}: duplicate crypto source keys")
+            if equity_period["prediction_time_utc"].duplicated().any():
+                raise ValueError(f"{frequency}: duplicate equity source keys")
+            if text_period.duplicated(
+                ["crypto_asset", "prediction_time_utc"]
+            ).any():
+                raise ValueError(f"{frequency}: duplicate text source keys")
+
+            expected_equity_keys = {
+                prediction_time for _, prediction_time in crypto_keys
+            }
+            if equity_keys != expected_equity_keys:
+                raise ValueError(
+                    f"{frequency}: unmatched equity source timestamps; "
+                    f"missing={len(expected_equity_keys - equity_keys)}, "
+                    f"extra={len(equity_keys - expected_equity_keys)}"
+                )
+            if text_keys != crypto_keys:
+                raise ValueError(
+                    f"{frequency}: unmatched crypto/text source keys; "
+                    f"missing={len(crypto_keys - text_keys)}, "
+                    f"extra={len(text_keys - crypto_keys)}"
+                )
+            period_source_keys[frequency] = {
+                "crypto": crypto_keys,
+                "equity": equity_keys,
+                "text": text_keys,
+            }
+
+            existing_key_queries = {
+                "crypto": (
+                    """
+                    SELECT a.symbol, p.prediction_time_utc
+                    FROM crypto_period_targets p
+                    JOIN assets a ON a.asset_id = p.asset_id
+                    WHERE p.frequency = %s
+                    """,
+                    crypto_keys,
+                    "crypto_period_targets",
+                ),
+                "equity": (
+                    """
+                    SELECT p.prediction_time_utc
+                    FROM equity_period_features p
+                    WHERE p.frequency = %s
+                    """,
+                    equity_keys,
+                    "equity_period_features",
+                ),
+                "text": (
+                    """
+                    SELECT a.symbol, p.prediction_time_utc
+                    FROM text_period_features p
+                    JOIN assets a ON a.asset_id = p.asset_id
+                    WHERE p.frequency = %s
+                    """,
+                    text_keys,
+                    "text_period_features",
+                ),
+            }
+            stale_records = {}
+            for source_name, (query, source_keys, table_name) in (
+                existing_key_queries.items()
+            ):
+                cur.execute(query, (frequency,))
+                fetched_keys = cur.fetchall()
+                if source_name == "equity":
+                    existing_keys = {
+                        (pd.Timestamp(row[0]),) for row in fetched_keys
+                    }
+                    normalized_source_keys = {
+                        (pd.Timestamp(key),) for key in source_keys
+                    }
+                else:
+                    existing_keys = {
+                        (row[0], pd.Timestamp(row[1])) for row in fetched_keys
+                    }
+                    normalized_source_keys = set(source_keys)
+                stale_records[source_name] = (
+                    existing_keys - normalized_source_keys
+                )
+                if source_name == "equity":
+                    for (prediction_time,) in stale_records[source_name]:
+                        cur.execute(
+                            """
+                            DELETE FROM equity_period_features
+                            WHERE frequency = %s AND prediction_time_utc = %s
+                            """,
+                            (frequency, prediction_time.to_pydatetime()),
+                        )
+                elif source_name == "crypto":
+                    for symbol, prediction_time in stale_records[source_name]:
+                        cur.execute(
+                            """
+                            DELETE FROM crypto_period_targets
+                            WHERE frequency = %s
+                              AND asset_id = %s
+                              AND prediction_time_utc = %s
+                            """,
+                            (
+                                frequency,
+                                asset_map[symbol],
+                                prediction_time.to_pydatetime(),
+                            ),
+                        )
+                else:
+                    for symbol, prediction_time in stale_records[source_name]:
+                        cur.execute(
+                            """
+                            DELETE FROM text_period_features
+                            WHERE frequency = %s
+                              AND asset_id = %s
+                              AND prediction_time_utc = %s
+                            """,
+                            (
+                                frequency,
+                                asset_map[symbol],
+                                prediction_time.to_pydatetime(),
+                            ),
+                        )
+                if stale_records[source_name]:
+                    print(
+                        f"Removed {len(stale_records[source_name])} stale "
+                        f"{frequency} {table_name} records."
+                    )
+
+            crypto_period_rows = []
+            for row in crypto_period.itertuples(index=False):
+                crypto_period_rows.append(
+                    (
+                        frequency,
+                        asset_map[row.asset],
+                        row.prediction_time_utc.to_pydatetime(),
+                        row.period,
+                        int(row.n_candles),
+                        row.reference_price,
+                        row.past_return,
+                        row.realized_volatility,
+                        row.volume_quote,
+                        row.target_end_utc.to_pydatetime(),
+                        row.future_price,
+                        row.target,
+                    )
+                )
+
+            cur.executemany("""
+                INSERT INTO crypto_period_targets (
+                    frequency, asset_id, prediction_time_utc, period,
+                    n_candles, reference_price, past_return,
+                    realized_volatility, volume_quote, target_end_utc,
+                    future_price, target
+                )
+                VALUES (
+                    %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s
+                )
+                ON CONFLICT (frequency, asset_id, prediction_time_utc)
+                DO UPDATE SET
+                    period = EXCLUDED.period,
+                    n_candles = EXCLUDED.n_candles,
+                    reference_price = EXCLUDED.reference_price,
+                    past_return = EXCLUDED.past_return,
+                    realized_volatility = EXCLUDED.realized_volatility,
+                    volume_quote = EXCLUDED.volume_quote,
+                    target_end_utc = EXCLUDED.target_end_utc,
+                    future_price = EXCLUDED.future_price,
+                    target = EXCLUDED.target;
+            """, crypto_period_rows)
+
+            equity_period_rows = []
+            for row in equity_period.itertuples(index=False):
+                equity_period_rows.append(
+                    (
+                        frequency,
+                        row.prediction_time_utc.to_pydatetime(),
+                        row.period,
+                        row.aapl_session_date,
+                        row.aapl_return,
+                        row.aapl_volatility,
+                        int(row.aapl_n_sessions),
+                        row.msft_session_date,
+                        row.msft_return,
+                        row.msft_volatility,
+                        int(row.msft_n_sessions),
+                        row.nvda_session_date,
+                        row.nvda_return,
+                        row.nvda_volatility,
+                        int(row.nvda_n_sessions),
+                        row.spy_session_date,
+                        row.spy_return,
+                        row.spy_volatility,
+                        int(row.spy_n_sessions),
+                    )
+                )
+
+            cur.executemany("""
+                INSERT INTO equity_period_features (
+                    frequency, prediction_time_utc, period,
+                    aapl_session_date, aapl_return, aapl_volatility,
+                    aapl_n_sessions, msft_session_date, msft_return,
+                    msft_volatility, msft_n_sessions, nvda_session_date,
+                    nvda_return, nvda_volatility, nvda_n_sessions,
+                    spy_session_date, spy_return, spy_volatility,
+                    spy_n_sessions
+                )
+                VALUES (
+                    %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
+                    %s, %s, %s, %s, %s, %s, %s, %s, %s
+                )
+                ON CONFLICT (frequency, prediction_time_utc)
+                DO UPDATE SET
+                    period = EXCLUDED.period,
+                    aapl_session_date = EXCLUDED.aapl_session_date,
+                    aapl_return = EXCLUDED.aapl_return,
+                    aapl_volatility = EXCLUDED.aapl_volatility,
+                    aapl_n_sessions = EXCLUDED.aapl_n_sessions,
+                    msft_session_date = EXCLUDED.msft_session_date,
+                    msft_return = EXCLUDED.msft_return,
+                    msft_volatility = EXCLUDED.msft_volatility,
+                    msft_n_sessions = EXCLUDED.msft_n_sessions,
+                    nvda_session_date = EXCLUDED.nvda_session_date,
+                    nvda_return = EXCLUDED.nvda_return,
+                    nvda_volatility = EXCLUDED.nvda_volatility,
+                    nvda_n_sessions = EXCLUDED.nvda_n_sessions,
+                    spy_session_date = EXCLUDED.spy_session_date,
+                    spy_return = EXCLUDED.spy_return,
+                    spy_volatility = EXCLUDED.spy_volatility,
+                    spy_n_sessions = EXCLUDED.spy_n_sessions;
+            """, equity_period_rows)
+
+            text_period_rows = []
+            text_integer_columns = {
+                column for column in TEXT_PERIOD_NUMERIC_COLUMNS
+                if "_n_" in column
+            }
+            for row in text_period.itertuples(index=False):
+                values = row._asdict()
+                numeric_values = []
+                for column in TEXT_PERIOD_NUMERIC_COLUMNS:
+                    value = values[column]
+                    if pd.isna(value):
+                        numeric_values.append(None)
+                    elif column in text_integer_columns:
+                        numeric_values.append(int(value))
+                    else:
+                        numeric_values.append(float(value))
+                text_period_rows.append(
+                    (
+                        frequency,
+                        asset_map[values["crypto_asset"]],
+                        values["prediction_time_utc"].to_pydatetime(),
+                        values["period"],
+                        values["text_coverage"],
+                        *numeric_values,
+                    )
+                )
+
+            text_columns = ", ".join(TEXT_PERIOD_NUMERIC_COLUMNS)
+            text_placeholders = ", ".join(
+                ["%s"] * (5 + len(TEXT_PERIOD_NUMERIC_COLUMNS))
+            )
+            text_updates = ", ".join(
+                f"{column} = EXCLUDED.{column}"
+                for column in [
+                    "period",
+                    "text_coverage",
+                    *TEXT_PERIOD_NUMERIC_COLUMNS,
+                ]
+            )
+            cur.executemany(f"""
+                INSERT INTO text_period_features (
+                    frequency, asset_id, prediction_time_utc, period,
+                    text_coverage, {text_columns}
+                )
+                VALUES ({text_placeholders})
+                ON CONFLICT (frequency, asset_id, prediction_time_utc)
+                DO UPDATE SET {text_updates};
+            """, text_period_rows)
+
+            print(
+                f"Loaded {len(crypto_period_rows)} crypto, "
+                f"{len(equity_period_rows)} equity and "
+                f"{len(text_period_rows)} text {frequency} rows."
+            )
+
+        # ====================================================
+        # 11. VERIFY DATABASE COUNTS
         # ====================================================
 
         cur.execute("""
@@ -876,6 +1475,104 @@ with psycopg.connect("dbname=bd_project") as conn:
         """)
         daily_social_count = cur.fetchone()[0]
 
+        cur.execute("""
+            SELECT frequency, COUNT(*)
+            FROM crypto_period_targets
+            GROUP BY frequency
+            ORDER BY frequency;
+        """)
+        period_crypto_counts = cur.fetchall()
+
+        cur.execute("""
+            SELECT frequency, COUNT(*)
+            FROM equity_period_features
+            GROUP BY frequency
+            ORDER BY frequency;
+        """)
+        period_equity_counts = cur.fetchall()
+
+        cur.execute("""
+            SELECT frequency, COUNT(*)
+            FROM text_period_features
+            GROUP BY frequency
+            ORDER BY frequency;
+        """)
+        period_text_counts = cur.fetchall()
+
+        expected_crypto_counts = {
+            frequency: values["crypto"]
+            for frequency, values in PERIOD_EXPECTATIONS.items()
+        }
+        expected_equity_counts = {
+            frequency: values["equity"]
+            for frequency, values in PERIOD_EXPECTATIONS.items()
+        }
+        expected_text_counts = {
+            frequency: values["text"]
+            for frequency, values in PERIOD_EXPECTATIONS.items()
+        }
+        for table_name, actual_rows, expected_counts in (
+            ("crypto_period_targets", period_crypto_counts, expected_crypto_counts),
+            ("equity_period_features", period_equity_counts, expected_equity_counts),
+            ("text_period_features", period_text_counts, expected_text_counts),
+        ):
+            if dict(actual_rows) != expected_counts:
+                raise ValueError(
+                    f"Unexpected {table_name} database counts: "
+                    f"{dict(actual_rows)}; expected {expected_counts}"
+                )
+
+        for frequency, source_keys in period_source_keys.items():
+            cur.execute(
+                """
+                SELECT a.symbol, p.prediction_time_utc
+                FROM crypto_period_targets p
+                JOIN assets a ON a.asset_id = p.asset_id
+                WHERE p.frequency = %s
+                """,
+                (frequency,),
+            )
+            database_crypto_keys = {
+                (symbol, pd.Timestamp(prediction_time))
+                for symbol, prediction_time in cur.fetchall()
+            }
+            cur.execute(
+                """
+                SELECT prediction_time_utc
+                FROM equity_period_features
+                WHERE frequency = %s
+                """,
+                (frequency,),
+            )
+            database_equity_keys = {
+                pd.Timestamp(row[0]) for row in cur.fetchall()
+            }
+            cur.execute(
+                """
+                SELECT a.symbol, p.prediction_time_utc
+                FROM text_period_features p
+                JOIN assets a ON a.asset_id = p.asset_id
+                WHERE p.frequency = %s
+                """,
+                (frequency,),
+            )
+            database_text_keys = {
+                (symbol, pd.Timestamp(prediction_time))
+                for symbol, prediction_time in cur.fetchall()
+            }
+            if database_crypto_keys != source_keys["crypto"]:
+                raise ValueError(
+                    f"{frequency}: crypto database keys differ from source keys"
+                )
+            if database_equity_keys != source_keys["equity"]:
+                raise ValueError(
+                    f"{frequency}: equity database keys differ from source keys"
+                )
+            if database_text_keys != source_keys["text"]:
+                raise ValueError(
+                    f"{frequency}: text database keys differ from source keys"
+                )
+
         print("\n--------------------------------")
         print("DATABASE CHECK")
         print("--------------------------------")
@@ -888,6 +1585,9 @@ with psycopg.connect("dbname=bd_project") as conn:
         print("text_sentiment_annotations:", annotation_count)
         print("text_daily_features:", daily_text_count)
         print("text_daily_social:", daily_social_count)
+        print("crypto_period_targets:", period_crypto_counts)
+        print("equity_period_features:", period_equity_counts)
+        print("text_period_features:", period_text_counts)
 
 
 print("\nPostgreSQL data load complete.")
