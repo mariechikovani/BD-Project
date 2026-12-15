@@ -12,11 +12,15 @@ Steps
    - the majority label per item (ties are left out);
    - Cohen's kappa and accuracy of the model against the majority label, for the
      combined score and for FinBERT and Twitter-RoBERTa on their own (same ±0.2 cut);
-   - the confusion matrix of the model against the majority.
+   - the confusion matrix of the model against the majority;
+   - checks reported only (nothing is retuned on these items): Spearman rank correlation
+     of each continuous score with the majority (-1, 0, +1), since the effect tests use
+     the continuous score; kappa against the majority for other label cuts; and
+     accuracy by source (NewsBTC or official sources).
 
 The model labels are read from batch1_key_DO_NOT_OPEN.csv, which raters should not open.
 Outputs in data/review/sentiment_v2_check/: agreement_summary.json, agreement_pairs.csv,
-agreement_items.csv.
+agreement_items.csv, agreement_cuts.csv.
 """
 import json
 import shutil
@@ -111,10 +115,32 @@ def agreement(raters, key):
         out[f"{name}_vs_majority"] = dict(
             accuracy=float((scored[name] == scored.majority).mean()) if len(scored) else None,
             cohen_kappa=cohen_kappa(scored[name], scored.majority) if len(scored) else None)
+    # rows: majority label, columns: model label
     out["confusion_model_vs_majority"] = (pd.crosstab(scored.majority, scored.model_label)
                                           .reindex(index=LABELS, columns=LABELS, fill_value=0)
-                                          .to_dict() if len(scored) else {})
+                                          .to_dict(orient="index") if len(scored) else {})
+    if len(scored) > 2:
+        ordinal = scored.majority.map({"negative": -1, "neutral": 0, "positive": 1})
+        out["spearman_vs_majority"] = {c: float(scored[c].corr(ordinal, method="spearman"))
+                                       for c in ["score", "finbert_score", "twitter_score"]}
+        group = np.where(scored.sub_source == "newsbtc", "newsbtc", "official")
+        out["model_label_by_source"] = {
+            g: dict(n=int((group == g).sum()),
+                    accuracy=float((scored.model_label[group == g] == scored.majority[group == g]).mean()))
+            for g in sorted(set(group))}
     return out, pairs, items
+
+
+def cut_sensitivity(items, cuts=(0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4)):
+    """Kappa of each score against the majority for several label cuts (reported, not tuned)."""
+    scored = items.dropna(subset=["majority"])
+    rows = []
+    for cut in cuts:
+        for c in ["score", "finbert_score", "twitter_score"]:
+            lab = to_label(scored[c], cut)
+            rows.append(dict(cut=cut, score=c, accuracy=float((lab == scored.majority).mean()),
+                             cohen_kappa=cohen_kappa(lab, scored.majority)))
+    return pd.DataFrame(rows)
 
 
 def prepare(names):
@@ -142,4 +168,5 @@ def main(argv=None):
     (DIR / "agreement_summary.json").write_text(json.dumps(out, indent=2, default=float))
     pairs.round(4).to_csv(DIR / "agreement_pairs.csv", index=False)
     items.to_csv(DIR / "agreement_items.csv")
+    cut_sensitivity(items).round(4).to_csv(DIR / "agreement_cuts.csv", index=False)
     print(json.dumps(out, indent=2, default=float))

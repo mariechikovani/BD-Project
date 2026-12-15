@@ -1,2 +1,7 @@
 *
 !.gitignore
+# Results of the human check. The workbooks and the key hold post text and stay local.
+!agreement_summary.json
+!agreement_pairs.csv
+!agreement_items.csv
+!agreement_cuts.csv

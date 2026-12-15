@@ -54,3 +54,9 @@ Rules shared by every step:
 Human validation: `python src/run_text_pipeline.py sentiment-v2-agreement --prepare R1 R2 R3 R4` makes one
 copy of the 100-item workbook per rater in `data/review/sentiment_v2_check/labels/`; after each rater
 fills `Your label`, the same command without `--prepare` reports the kappas.
+Result (four raters, 100 news and official items, December 2026): raters agree with each other
+(Fleiss' kappa 0.87, pairwise Cohen's kappa 0.81 to 0.95). The model agrees less with the majority
+label (91 items with a majority: Cohen's kappa 0.28, accuracy 53%; Spearman 0.54 for the continuous
+score). Most misses are texts the raters call neutral that the model scores as positive or negative.
+Other label cuts do not change this (`agreement_cuts.csv`), so the ±0.2 cut is kept. The workbooks
+hold post text and stay local; the result files are committed.
