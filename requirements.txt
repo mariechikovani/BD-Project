@@ -1,2 +1,14 @@
 duckdb==2.0.0
 psycopg==3.3.6
+pandas==2.2.3
+numpy==2.3.5
+pyarrow==26.0.1
+scikit-learn==1.8.0
+scipy==1.18.1
+statsmodels==0.15.0
+matplotlib==3.11.2
+openpyxl
+yfinance
+pytest
+# optional: apache-airflow (to run airflow/dags/bd_project_pipeline.py instead of src/run_pipeline.py)
+# text models: see docs/text/requirements-text.txt

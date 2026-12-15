@@ -86,6 +86,9 @@ python src/run_text_pipeline.py sentiment-v2-fng
 python src/run_text_pipeline.py sentiment-v2-hourly
 python src/run_text_pipeline.py sentiment-v2-daily
 python src/run_text_pipeline.py whale-hourly
+python src/run_text_pipeline.py sentiment-v2-periods
+python src/run_text_pipeline.py coverage-calendar
+python src/run_text_pipeline.py parquet-lake
 python src/run_text_pipeline.py sentiment-v2-mongo load
 python src/run_text_pipeline.py sentiment-v2-mongo queries
 python src/run_text_pipeline.py sentiment-v2-effects development
@@ -99,6 +102,10 @@ matched real price moves far less well. Telegram messages that name no coin are 
 r/Bitcoin and r/btc count as BTC, r/ethereum and r/ethfinance as ETH; r/CryptoCurrency and r/CryptoMarkets
 posts are kept only if they name BTC or ETH.
 Whale Alert transfers are counted per hour (not scored), from $50M up, the alert size used since April 2024.
+`sentiment-v2-periods` adds the weekly and bi-weekly versions (`sentiment_weekly.csv`, `sentiment_biweekly.csv`):
+the same tone and volume per channel over the 7 or 14 days before each Monday boundary, with Whale Alert
+totals and the Fear & Greed mean, last value and change. The final datasets that combine these with prices,
+equity and futures are described in the root `README.md`.
 
 ## 5. MongoDB
 
