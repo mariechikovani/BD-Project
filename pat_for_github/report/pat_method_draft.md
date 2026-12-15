@@ -12,7 +12,7 @@ For each asset and horizon *h* ∈ {1, 4, 24} hours we measure three outcomes:
 - log trading volume over the window.
 
 ## Sentiment per hour
-Each item carries three labels (FinBERT, CryptoBERT, Phi-3.5), mapped to −1/0/+1. The item score is the majority vote (ties = 0). Items about both assets count for both. For each asset-hour we record whether there was any news (a dummy), and the mean score, pooled and separately by source type (news, official sources, price commentary, crypto posts).
+Each item uses the sentiment v2 `score` (FinBERT and Twitter-RoBERTa combined, from −1 to +1), the same score as in the final datasets; the two models' separate scores and the positive/neutral/negative label are robustness checks. Items about both assets count for both. For each asset-hour we record whether there was any news (a dummy), and the mean score, pooled and separately by source type (Reddit, Telegram, news, official sources, price commentary).
 
 ## Event-study regressions
 For each asset, outcome and horizon:
@@ -40,8 +40,32 @@ All modelling choices were made on 2023–2024 only. On [date] the method was fr
 All other 2025 estimates are reported as exploratory.
 
 ## Limitations
-- Assigning news to the next full hour misses reactions within minutes.
+- Assigning news to the next full hour misses reactions within minutes. The intraday study below covers this for the sources with exact timestamps, but not for Reddit, Telegram or news, whose timestamps are too rough or whose posts arrive almost every hour.
 - News timestamps are only as accurate as the sources' own.
 - The sentiment labels are model output and contain errors, which pulls estimated effects toward zero.
 - Many tests are run; only the pre-registered 2025 tests carry confirmatory weight.
 - All results describe how news *relates to* market moves, not what causes them.
+
+## Reactions within the hour (intraday event study)
+The hourly study cannot see what happens in the minutes after a post. For the four sources with exact publication times (SEC press releases and speeches, the Kraken blog, and Elon Musk and Donald Trump posts) we therefore also look at Binance 5-minute candles, checked against Binance's SHA-256 checksums (`src/intraday_event_windows.py`). The reaction is measured from the open of the first 5-minute candle at or after publication, over 5 minutes, 15 minutes, 1 hour, 4 hours and 24 hours, plus the hour before publication as a check.
+
+For each window we compute four statistics:
+- **Abnormal return**: the window's log return minus the average return over windows of the same length in the 30 days before.
+- **Tone-signed abnormal return**: the abnormal return times +1 for a positive post and −1 for a negative one (neutral posts are left out). It is positive when the price moves the way the post's tone points; without the sign, positive and negative posts cancel out.
+- **Abnormal move size**: |return| divided by the median |return| of windows of the same length starting at the same time of day in the 30 days before.
+- **Excess move size**: the abnormal move size of the window minus that of the hour before publication. Posts tend to come out on days that are already volatile, so only a move larger than the one just before publication counts as a reaction.
+
+Main results use events from 2023–24 only (for BTC: Kraken 198, SEC 122, Trump 30, Musk 14; ETH also counts the 5 ETH-only Kraken posts); 2025 events are reported separately and were not used to choose any setting. The 5- and 15-minute windows use only timestamps given to the second, because timestamps given only to the minute (51 of the 122 SEC items, mostly on the hour or half hour) can be off by as much as the window itself.
+
+**Placebo.** Each event is moved to the same time of day on a random day 3 to 60 days away, 500 times. Events from the same source on the same day move together, so clusters of posts stay clusters and their overlapping windows are not counted as independent evidence (for BTC, Kraken's 198 posts fall on 164 days and SEC's 122 on 99). The p-value is the share of placebo averages at least as far from the placebo centre as the real one, (k + 1)/501. Because the study runs 40–48 tests per statistic, we also report Holm-corrected p-values.
+
+### Results (2023–24)
+- **Bigger moves, but no bigger than just before.** Prices move more than usual after SEC, Kraken and Musk posts (for example 2.3 times the usual 1-hour move for BTC after SEC items, placebo p = 0.01). But the hour *before* SEC posts is just as unusual (2.2 times for BTC, 2.4 for ETH). Compared with that hour, no source is followed by clearly larger moves: the only excess-size results with p < 0.05 are for Musk and ETH (14 posts; 5 minutes to 1 hour) and none survives the Holm correction. The large moves mostly reflect *when* these posts appear (on busy days), not a reaction to them.
+- **SEC tone and the next hour.** In the hour after an SEC item, BTC moved 0.20% and ETH 0.25% *against* the item's tone (placebo p = 0.008 and 0.002; Holm 0.31 and 0.08). In 2025 the sign was the same (BTC −0.13%, p = 0.15; ETH −0.29%, p = 0.04). The effect disappears by 4 hours. It is the one direction result consistent across assets and years, but it does not survive the correction for multiple tests, so we report it as a pattern to test, not a finding.
+- **Kraken, Trump and Musk.** No direction effect: tone-signed returns are close to zero at every window (all p > 0.2 for Kraken and Trump). Musk and Trump have too few posts to detect anything but very large effects.
+
+## How the two event studies fit together
+The hourly study is the main test: it covers every source, controls for past returns, volatility, volume and the equity market, has a placebo and smallest-detectable-effect check, and is the one with pre-registered 2025 tests. The intraday study is narrower — four sources with exact timestamps — but measures from minutes after publication, so it covers the reactions the hourly study cannot see. The two agree:
+- The hourly study finds that the pooled sentiment of all items relates positively to BTC returns over 1, 4 and 24 hours (p = 0.015, 0.012, 0.027), driven by Reddit; the sentiment of official sources (Kraken and SEC) is not significant and slightly negative at 1 and 4 hours (BTC −0.07 and −0.11, ETH −0.09 and −0.12). The intraday SEC result points the same way and shows that it is concentrated in the first hour, which partly falls before the next full hour that the hourly study starts from.
+- Neither study finds that an official post on its own is followed by unusually large moves once the timing of the post is taken into account.
+- The two "1-hour" results are not identical by design: the hourly study measures from the next full hour, the intraday study from the next 5-minute candle.

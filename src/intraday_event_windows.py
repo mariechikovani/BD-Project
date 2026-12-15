@@ -17,9 +17,30 @@ hour before it (a check for leaks or anticipation).
   length that started at the same time of day in the 30 days before. Above 1 means the
   price moved more than usual for that time of day.
 
+- excess_abs_ratio: abs_ratio of the window minus abs_ratio of the hour before the event.
+  Posts tend to appear on days that are already volatile (the pre-event hour is itself
+  abnormal), so only a move larger than the one just before publication is counted as a
+  reaction.
+- signed_car: CAR multiplied by the post's tone (+1 positive, -1 negative; neutral posts are
+  left out). Positive means the price moved in the direction of the tone; without the sign,
+  positive and negative posts cancel out.
+
+Samples: development (events in 2023-24, the main results) and holdout_2025, reported
+separately and never used to choose settings. Events on 31 December 2024 are dropped
+because their 24-hour window ends in 2025.
+
+Timestamps: the 5- and 15-minute windows use only events whose timestamp has seconds.
+Timestamps given only to the minute (mostly SEC items, often on :00 or :30) can be off by
+several minutes, which is as long as the window itself.
+
 Placebo: every event is moved to the same time of day on a random day at least 3 days
-away (500 draws), giving the distribution of each statistic when nothing happened.
-Two-sided p-values compare the actual mean with that distribution.
+away (500 draws), giving the distribution of each statistic when nothing happened. Events
+from the same source on the same calendar day move together by the same number of days,
+so clusters of posts (many Kraken and SEC posts come within an hour of each other) stay
+clusters and their overlapping windows are not counted as independent evidence.
+Two-sided p-values compare the actual mean with that distribution ((k + 1) / (500 + 1), so
+the smallest possible value is about 0.002); p_holm applies the
+Holm correction across all development tests for each statistic.
 
 Outputs data/processed/evaluation/final/event_windows_{events,summary}.csv and
 charts/event_paths.png.
@@ -51,6 +72,12 @@ SOURCES = {"sec_press_releases": "SEC", "sec_speeches_statements": "SEC", "krake
 N_PLACEBO = 500
 LOOKBACK_DAYS = 30
 SEED = 7
+DEV_END = pd.Timestamp("2024-12-31", tz="UTC")       # last day dropped: 24h window ends in 2025
+HOLDOUT_START = pd.Timestamp("2025-01-01", tz="UTC")
+SHORT_WINDOWS = ["5m", "15m"]                        # need second-precision timestamps
+POST = [w for w in WINDOWS if w != "pre_1h"]
+TONE = {"positive": 1.0, "negative": -1.0, "neutral": np.nan}
+STATS = ["car", "signed_car", "abs_ratio", "excess_abs_ratio"]
 
 
 def download(job):
@@ -96,7 +123,11 @@ def events():
     d["event_time"] = pd.to_datetime(d.published_at_utc, utc=True, format="ISO8601")
     d["source"] = d.sub_source.map(SOURCES)
     d["second_precision"] = d.event_time.dt.second != 0
-    return d[(d.event_time >= "2023-01-01") & (d.event_time < "2026-01-01")].reset_index(drop=True)
+    d["tone"] = d.label.map(TONE)
+    d["sample"] = np.where(d.event_time < DEV_END, "development",
+                           np.where(d.event_time >= HOLDOUT_START, "holdout_2025", "dropped"))
+    d = d[(d.event_time >= "2023-01-01") & (d.event_time < "2026-01-01") & (d["sample"] != "dropped")]
+    return d.reset_index(drop=True)
 
 
 def window_returns(log_open, log_close, start_idx, bars):
@@ -111,7 +142,9 @@ def window_returns(log_open, log_close, start_idx, bars):
     return np.where(ok, log_open[start_idx] - log_open[np.maximum(begin, 0)], np.nan)
 
 
-def stats_for(candles, times):
+def stats_for(candles, ev, times=None):
+    """Window statistics for the events in ev, measured at `times` (default: their own times)."""
+    times = ev.event_time if times is None else times
     idx = candles.index
     log_open, log_close = np.log(candles.open.values), np.log(candles.close.values)
     start = idx.searchsorted(pd.DatetimeIndex(times), side="left")
@@ -125,17 +158,40 @@ def stats_for(candles, times):
         out[f"ret_{name}"] = r
         out[f"car_{name}"] = r - np.nanmean(hist, axis=0)
         out[f"abs_ratio_{name}"] = np.abs(r) / np.nanmedian(np.abs(hist), axis=0)
-    return pd.DataFrame(out)
+    out = pd.DataFrame(out)
+    tone = ev.tone.to_numpy()
+    rough = ~ev.second_precision.to_numpy()
+    for name in POST:
+        out[f"signed_car_{name}"] = out[f"car_{name}"] * tone
+        out[f"excess_abs_ratio_{name}"] = out[f"abs_ratio_{name}"] - out["abs_ratio_pre_1h"]
+        if name in SHORT_WINDOWS:
+            for stat in STATS:
+                out.loc[rough, f"{stat}_{name}"] = np.nan
+    return out
 
 
 def placebo(candles, ev, rng):
+    """Shift each same-day cluster of events by one random number of days per draw."""
     draws = []
-    days = rng.choice(np.r_[-60:-2, 3:61], size=(N_PLACEBO, len(ev)))
+    cluster = pd.factorize(ev.event_time.dt.floor("D"))[0]
+    days = rng.choice(np.r_[-60:-2, 3:61], size=(N_PLACEBO, cluster.max() + 1))
     for k in range(N_PLACEBO):
-        shifted = ev.event_time + pd.to_timedelta(days[k], unit="D")
-        s = stats_for(candles, shifted)
-        draws.append(s.mean())
+        shifted = ev.event_time + pd.to_timedelta(days[k][cluster], unit="D")
+        draws.append(stats_for(candles, ev, shifted).mean())
     return pd.DataFrame(draws)
+
+
+def holm(p):
+    p = np.asarray(p, float)
+    ok = ~np.isnan(p)
+    out = np.full_like(p, np.nan)
+    q = p[ok]
+    order = np.argsort(q)
+    adj = np.maximum.accumulate((len(q) - np.arange(len(q))) * q[order])
+    res = np.empty_like(q)
+    res[order] = np.minimum(adj, 1)
+    out[ok] = res
+    return out
 
 
 def main():
@@ -147,32 +203,40 @@ def main():
         candles = load_candles(asset)
         relevant = ev[ev.asset.isin([asset, "crypto_general"]) | ev.source.isin(["SEC", "Trump", "Musk"])]
         relevant = relevant.drop_duplicates("doc_id").reset_index(drop=True)
-        s = pd.concat([relevant, stats_for(candles, relevant.event_time)], axis=1)
+        s = pd.concat([relevant, stats_for(candles, relevant)], axis=1)
         s["crypto_asset"] = asset
         rows.append(s)
-        for source, g in s.groupby("source"):
+        for (sample, source), g in s.groupby(["sample", "source"]):
+            g = g.reset_index(drop=True)
             p = placebo(candles, g, rng)
             for name in WINDOWS:
-                for stat in ("car", "abs_ratio"):
+                for stat in STATS:
                     col = f"{stat}_{name}"
+                    if col not in g:
+                        continue
                     actual = g[col].mean()
                     null = p[col].dropna()
                     centre = null.mean()
-                    pval = (np.abs(null - centre) >= abs(actual - centre)).mean() if len(null) else np.nan
-                    summary.append(dict(crypto_asset=asset, source=source, window=name, statistic=stat,
-                                        n_events=int(g[col].notna().sum()),
+                    pval = (((np.abs(null - centre) >= abs(actual - centre)).sum() + 1) / (len(null) + 1)
+                            if len(null) else np.nan)  # +1: a p-value is never 0 with 500 draws
+                    summary.append(dict(sample=sample, crypto_asset=asset, source=source, window=name,
+                                        statistic=stat, n_events=int(g[col].notna().sum()),
+                                        n_clusters=int(g.event_time.dt.floor("D").nunique()),
                                         n_second_precision=int(g.second_precision.sum()),
                                         mean=actual, placebo_mean=centre,
                                         placebo_p05=null.quantile(0.05), placebo_p95=null.quantile(0.95),
                                         p_value=pval))
     ev_out = pd.concat(rows, ignore_index=True)
     sm = pd.DataFrame(summary)
+    sm["p_holm"] = np.nan
+    for stat, g in sm[sm["sample"] == "development"].groupby("statistic"):
+        sm.loc[g.index, "p_holm"] = holm(g.p_value)
     num = sm.select_dtypes("number").columns
     sm[num] = sm[num].round(6)
     ev_out.to_csv(OUT / "event_windows_events.csv", index=False)
     sm.to_csv(OUT / "event_windows_summary.csv", index=False)
     chart(ev_out)
-    show = sm[sm.window.isin(["5m", "1h", "24h"])].pivot_table(
+    show = sm[(sm["sample"] == "development") & sm.window.isin(["5m", "1h", "24h"])].pivot_table(
         index=["crypto_asset", "source", "statistic"], columns="window", values=["mean", "p_value"])
     pd.set_option("display.width", 200)
     print(show.round(4).to_string())
@@ -187,12 +251,12 @@ def chart(ev_out):
     colors = {"SEC": "#2a78d6", "Kraken blog": "#8a8a8a", "Trump": "#eb6834", "Musk": "#1baf7a"}
     fig, axes = plt.subplots(1, 2, figsize=(11, 4), constrained_layout=True, sharey=True)
     for ax, asset in zip(axes, SYMBOLS):
-        sub = ev_out[ev_out.crypto_asset == asset]
+        sub = ev_out[(ev_out.crypto_asset == asset) & (ev_out["sample"] == "development")]
         for source, g in sub.groupby("source"):
             ax.plot(order, [g[f"abs_ratio_{w}"].median() for w in order], marker="o", label=f"{source} (n={len(g)})",
                     color=colors.get(source))
         ax.axhline(1, color="black", lw=0.8)
-        ax.set_title(f"{asset}: median move vs usual for that time of day", fontsize=10)
+        ax.set_title(f"{asset}, 2023-24: median move vs usual for that time of day", fontsize=10)
         ax.spines[["top", "right"]].set_visible(False)
     axes[0].set_ylabel("|return| / typical |return|")
     axes[0].legend(frameon=False, fontsize=8)
