@@ -229,3 +229,8 @@ data/market/*
 database/platform.duckdb
 
 .vscode/
+# Binance futures archives (re-downloaded by src/collect_derivatives_data.py)
+data/raw/derivatives/
+data/raw/crypto_5m/
+data/lake/
+data/processed/pipeline_runs.csv
