@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1000" height="260" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#5b6b82"/>
+    </marker>
+  </defs>
+  <g stroke="#5b6b82" stroke-width="2" marker-end="url(#a)">
+    <line x1="186" y1="125" x2="210" y2="125"/>
+    <line x1="386" y1="125" x2="410" y2="125"/>
+    <line x1="586" y1="125" x2="610" y2="125"/>
+    <line x1="786" y1="125" x2="810" y2="125"/>
+  </g>
+  <g fill="#eef3fb" stroke="#2f5d9e" stroke-width="1.5">
+    <rect x="16" y="40" width="168" height="170" rx="10"/>
+    <rect x="216" y="40" width="168" height="170" rx="10"/>
+    <rect x="416" y="40" width="168" height="170" rx="10" fill="#e8f5ee" stroke="#2e8b57"/>
+    <rect x="616" y="40" width="168" height="170" rx="10"/>
+    <rect x="816" y="40" width="168" height="170" rx="10"/>
+  </g>
+  <g font-size="17" font-weight="700" fill="#1d2b44" text-anchor="middle">
+    <text x="100" y="72">1 · Collect</text>
+    <text x="300" y="72">2 · Filter</text>
+    <text x="500" y="72">3 · Score</text>
+    <text x="700" y="72">4 · Aggregate</text>
+    <text x="900" y="72">5 · Store</text>
+  </g>
+  <g font-size="13" fill="#33415c" text-anchor="middle">
+    <text x="100" y="104">News and official sites</text>
+    <text x="100" y="124">Reddit (Arctic Shift)</text>
+    <text x="100" y="144">Telegram public pages</text>
+    <text x="100" y="164">Musk and Trump posts</text>
+
+    <text x="300" y="104">Clean text, flag</text>
+    <text x="300" y="124">duplicates</text>
+    <text x="300" y="148">Keep texts that name</text>
+    <text x="300" y="168">BTC, ETH or crypto</text>
+
+    <text x="500" y="104">FinBERT</text>
+    <text x="500" y="124">+ Twitter-RoBERTa</text>
+    <text x="500" y="148">score = mean of</text>
+    <text x="500" y="168">P(pos) − P(neg)</text>
+    <text x="500" y="192">label cut at ±0.2</text>
+
+    <text x="700" y="104">Per coin and channel:</text>
+    <text x="700" y="128">hourly · daily</text>
+    <text x="700" y="148">weekly · bi-weekly</text>
+    <text x="700" y="172">+ Whale Alert,</text>
+    <text x="700" y="192">Fear &amp; Greed</text>
+
+    <text x="900" y="104">MongoDB</text>
+    <text x="900" y="124">one document per text</text>
+    <text x="900" y="152">Parquet lake</text>
+    <text x="900" y="172">by source, year</text>
+    <text x="900" y="192">and month</text>
+  </g>
+  <text x="500" y="240" font-size="12" fill="#5b6b82" text-anchor="middle">GPU, batches of 64 · 465,187 texts scored · each step reads the previous step's file</text>
+</svg>

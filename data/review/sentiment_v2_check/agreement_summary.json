@@ -1,0 +1,52 @@
+{
+  "n_raters": 4,
+  "n_items_labelled": 100,
+  "mean_pairwise_cohen_kappa": 0.8692838768407826,
+  "fleiss_kappa": 0.8691099476439791,
+  "n_items_all_raters": 100,
+  "n_items_with_majority": 91,
+  "model_label_vs_majority": {
+    "accuracy": 0.5274725274725275,
+    "cohen_kappa": 0.2808307296452858
+  },
+  "finbert_label_vs_majority": {
+    "accuracy": 0.5824175824175825,
+    "cohen_kappa": 0.3801756587202008
+  },
+  "twitter_label_vs_majority": {
+    "accuracy": 0.6153846153846154,
+    "cohen_kappa": 0.42931374305679987
+  },
+  "confusion_model_vs_majority": {
+    "negative": {
+      "negative": 15,
+      "neutral": 2,
+      "positive": 0
+    },
+    "neutral": {
+      "negative": 11,
+      "neutral": 20,
+      "positive": 17
+    },
+    "positive": {
+      "negative": 2,
+      "neutral": 11,
+      "positive": 13
+    }
+  },
+  "spearman_vs_majority": {
+    "score": 0.5407604549849275,
+    "finbert_score": 0.45344903061007924,
+    "twitter_score": 0.6220434423200251
+  },
+  "model_label_by_source": {
+    "newsbtc": {
+      "n": 64,
+      "accuracy": 0.5
+    },
+    "official": {
+      "n": 27,
+      "accuracy": 0.5925925925925926
+    }
+  }
+}

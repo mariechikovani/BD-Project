@@ -6,7 +6,7 @@ import pandas as pd
 from sklearn.metrics import cohen_kappa_score
 
 from pipeline_graph import TASKS, downstream, order
-from text_pipeline.sentiment_v2_agreement import agreement, cohen_kappa, fleiss_kappa, majority
+from text_pipeline.sentiment_v2_agreement import agreement, cohen_kappa, cut_sensitivity, fleiss_kappa, majority
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -42,6 +42,11 @@ def test_agreement_report_on_made_up_labels():
     assert out["n_items_with_majority"] == 4
     assert out["model_label_vs_majority"]["accuracy"] == 1.0
     assert len(pairs) == 3
+    assert out["confusion_model_vs_majority"]["positive"]["positive"] == 1  # rows are the majority label
+    assert out["spearman_vs_majority"]["score"] > 0.5
+    cuts = cut_sensitivity(items)
+    assert set(cuts.score) == {"score", "finbert_score", "twitter_score"}
+    assert cuts.loc[(cuts.cut == 0.2) & (cuts.score == "score"), "accuracy"].item() == 1.0
 
 
 def test_graph_is_ordered_and_complete():

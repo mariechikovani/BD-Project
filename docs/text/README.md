@@ -72,6 +72,10 @@ Days with no text are left empty, not counted as neutral.
 
 ## Sentiment v2 (hourly)
 
+The fields of every final sentiment file (`data/processed/text/sentiment-v2/`) are defined in the
+rows of `docs/text/data_dictionary.csv` whose first column starts with `sentiment-v2/`. The other rows
+describe the midterm files and are kept for the midterm handover.
+
 ```bash
 python src/run_text_pipeline.py telegram collect
 python src/run_text_pipeline.py reddit collect
